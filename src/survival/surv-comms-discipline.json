@@ -63,7 +63,7 @@
           "p": "Except when you call for help in an emergency: then say where you are, plainly. Handheld radios quotes the ham rule that lets a station in distress “make known its condition and location”, and the MEDEVAC 9-line starts with the location (this app’s rule)."
         },
         {
-          "p": "Over the radio, positions travel only on the group’s private Meshtastic channel; meeting points are agreed face to face or on paper (this app’s rule)."
+          "p": "Apart from calling for help, over the radio positions travel only on the group’s private Meshtastic channel; meeting points are agreed face to face or on paper (this app’s rule)."
         },
         {
           "link": "s:surv-comms-channel-plan",

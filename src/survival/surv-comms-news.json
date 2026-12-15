@@ -20,9 +20,9 @@
   "summary": "Keep a battery-powered or hand-crank radio, preferably a NOAA weather radio, and extra batteries. Set a weather radio to your county’s SAME code and to the station the Weather Service lists for it: set to a louder or clearer station not listed as a SAME channel, it will not receive alerts. Emergency alerts go out on AM and FM radio, and FEMA’s warning stations have generators to keep broadcasting. Use a scanner only to listen: in normal times you may not pass on or profit from most of what you hear.",
   "doFirst": [
     "Switch on a battery or hand-crank radio: it still works when other ways of getting news fail (Ready.gov).",
-    "Tune to a local AM or FM station. Alerts go out on AM and FM radio (FEMA), and FEMA’s planners say AM/FM radio is best for news (FEMA, 2022).",
+    "Tune to a local AM or FM station. Alerts go out on AM and FM radio (FEMA), and FEMA’s nuclear-detonation planners say AM/FM radio is best for news (FEMA, 2022).",
     "A weather radio carries the nearest Weather Service office 24 hours a day. Poor reception? Move it to a window upstairs (National Weather Service).",
-    "Only a car radio? It gets AM and FM too (this app’s suggestion). If you run the engine, Carbon monoxide and burning fuel indoors says: “never run a car in an attached garage, even with the garage door open”."
+    "Only a car radio? It gets AM and FM too (this app’s suggestion). If you run the engine, Carbon monoxide and burning fuel indoors says: “never run a car in an attached garage, even with the garage door open”. Winter storms says: “Clear snow from the exhaust pipe before you run the engine, and keep it clear, to lower the risk of carbon monoxide poisoning (National Weather Service, CDC, Red Cross).”"
   ],
   "sections": [
     {
@@ -177,7 +177,7 @@
     },
     {
       "name": "Carbon monoxide and burning fuel indoors (a checked topic in this app)",
-      "used": "“never run a car in an attached garage, even with the garage door open”, quoted word for word (CDC, CPSC, as given there)"
+      "used": "“never run a car in an attached garage, even with the garage door open”, quoted word for word (CDC, CPSC, as given there); and from Winter storms, quoted word for word: “Clear snow from the exhaust pipe before you run the engine, and keep it clear, to lower the risk of carbon monoxide poisoning (National Weather Service, CDC, Red Cross).”"
     }
   ],
   "reviewed": "2026-12-15"

@@ -8,7 +8,8 @@
     sos: { label: 'SOS light', keywords: 'morse signal distress flash flashlight rescue screen light', draw: drawSos },
     daylight: { label: 'Daylight and moon', keywords: 'sunrise sunset sun moon moonrise moonset moon phase full moon new moon daylight day length twilight first light last light dawn dusk almanac', draw: drawDaylight },
     water: { label: 'Water planner', keywords: 'water how much water drinking water gallons litres liters storage store stock up emergency supply jugs containers drums barrels group people days calculator', draw: drawWater },
-    windchill: { label: 'Wind chill', keywords: 'wind chill windchill feels like how cold frostbite frostbite time exposed skin cold weather temperature wind speed mph freezing winter exposure chart national weather service', draw: drawWindChill }
+    windchill: { label: 'Wind chill', keywords: 'wind chill windchill feels like how cold frostbite frostbite time exposed skin cold weather temperature wind speed mph freezing winter exposure chart national weather service', draw: drawWindChill },
+    commscard: { label: 'Comms card', keywords: 'comms card comms plan pace plan', draw: drawCommsCard }
   };
 
   /* ---------- Water planner ----------
@@ -160,6 +161,83 @@
       const i = input(b.dataset.wstep), n = wholeNumber(i.value);
       i.value = String((n === null ? 0 : n) + Number(b.dataset.d));   // a blank or unreadable field starts from 0
       touch(b.dataset.wstep);
+    });
+  }
+
+  /* ---------- Comms card ----------
+     One card per phone: free text for how the group reaches each other, saved as fk.commsCard on every keystroke and so in a
+     backup like any other fk. key. It holds no key by design: text that looks like a Meshtastic channel key is warned about under
+     its field (and still saved: warn, never block). Stored strings only ever reach the page as a field value or textContent. */
+  const CC_FIELDS = [   // [stored name, label, multi-line]; the order the card shows and copies them
+    ['primary', 'Primary', false], ['alternate', 'Alternate', false], ['contingency', 'Contingency', false], ['emergency', 'Emergency', false],
+    ['meshChannel', 'Meshtastic channel name', false], ['handhelds', 'Handheld channels', true], ['checkIns', 'Check-in times', true],
+    ['silent', 'If someone goes silent', true], ['meeting', 'Meeting points', true], ['notes', 'Notes', true]
+  ];
+  const CC_MAX = 2000;
+  const CC_KEY_WARN = 'This looks like a channel key. Don’t keep keys here.';
+  const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  /* A Meshtastic channel key is 16 or 32 bytes, shown as base64 (often after "base64:"). A word counts when it is base64 in one
+     alphabet (+/ or the URL-safe -_), 22 or 43 characters with the padding that length takes or none, and its last character
+     leaves no bits over, as an encoder writes it. Words are split at anything that cannot be part of base64. */
+  function looksLikeKey(text) {
+    for (const w of String(text).split(/[^A-Za-z0-9+/=_-]+/)) {
+      const m = /^([A-Za-z0-9+/]{22}|[A-Za-z0-9_-]{22})(==)?$/.exec(w) || /^([A-Za-z0-9+/]{43}|[A-Za-z0-9_-]{43})(=)?$/.exec(w);
+      if (!m) continue;
+      const last = m[1].slice(-1), v = last === '+' || last === '-' ? 62 : last === '/' || last === '_' ? 63 : B64.indexOf(last);
+      if ((v & (m[1].length === 22 ? 15 : 3)) === 0) return true;
+    }
+    return false;
+  }
+  const readCard = () => {
+    const v = FK.store.get('commsCard', null), out = {};
+    for (const [k] of CC_FIELDS) out[k] = plain(v) && typeof v[k] === 'string' ? v[k].slice(0, CC_MAX) : '';
+    return out;
+  };
+  let ccFrozen = false;   // a restore is replacing storage: no save may land on top of it
+  FK.on('restoring', () => { ccFrozen = true; });
+  FK.on('restoreFailed', () => { ccFrozen = false; });
+
+  function drawCommsCard(el) {
+    const card = readCard();
+    const one = ([k, label, multi]) => {
+      const id = 'cc-' + k;
+      const attrs = ' id="' + id + '" data-cc="' + k + '" maxlength="' + CC_MAX + '" autocomplete="off" aria-describedby="' + id + 'Warn"';
+      return '<div class="cc-field"><label class="f" for="' + id + '">' + label + '</label>' +
+        (multi ? '<textarea' + attrs + ' rows="2"></textarea>' : '<input type="text"' + attrs + '>') +
+        '<p class="dl-err cc-warn" id="' + id + 'Warn" role="status"></p></div>';
+    };
+    el.innerHTML = '<p class="cc-help">Write down how the group reaches each other. Keep a paper copy too.</p>' +
+      '<p class="sv-warn cc-never">Never type a channel key or password here.</p>' +
+      '<p class="dl-err cc-save" role="status"></p>' +
+      '<fieldset class="sv-group cc-group"><legend>Ways to reach the group</legend>' + CC_FIELDS.slice(0, 4).map(one).join('') + '</fieldset>' +
+      CC_FIELDS.slice(4).map(one).join('') +
+      '<button type="button" class="btn full cc-copy">Copy</button>' +
+      '<p class="cc-copied" role="status"></p><div class="ps-text cc-out" hidden></div>';
+    const input = k => el.querySelector('[data-cc="' + k + '"]');
+    const saveMsg = el.querySelector('.cc-save'), copied = el.querySelector('.cc-copied'), out = el.querySelector('.cc-out');
+    const warn = k => { el.querySelector('#cc-' + k + 'Warn').textContent = looksLikeKey(input(k).value) ? CC_KEY_WARN : ''; };
+    for (const [k] of CC_FIELDS) { input(k).value = card[k]; warn(k); }
+
+    el.addEventListener('input', e => {
+      const i = e.target.closest('[data-cc]');
+      if (!i) return;
+      warn(i.dataset.cc);
+      copied.textContent = ''; out.hidden = true; out.textContent = '';   // any copy shown is now out of date
+      if (ccFrozen) return;
+      const next = {};
+      for (const [k] of CC_FIELDS) next[k] = input(k).value;
+      saveMsg.textContent = FK.store.set('commsCard', next) ? '' : FK.FULL_MSG;
+    });
+    el.querySelector('.cc-copy').addEventListener('click', async () => {
+      const lines = CC_FIELDS.map(([k, label]) => [label, input(k).value.trim()]).filter(([, v]) => v).map(([label, v]) => label + ': ' + v);
+      out.hidden = true; out.textContent = '';
+      if (!lines.length) { copied.textContent = 'The card is empty, so nothing was copied.'; return; }
+      const text = ['Comms card', ...lines].join('\n');
+      try { await navigator.clipboard.writeText(text); copied.textContent = 'Copied'; }
+      catch {   // no clipboard here, or it was refused: the text is shown to copy by hand
+        copied.textContent = 'Couldn’t copy. Press and hold the text below to select it, then copy it.';
+        out.textContent = text; out.hidden = false;
+      }
     });
   }
 

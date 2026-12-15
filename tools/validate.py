@@ -223,7 +223,7 @@ ITEM_KEYS = {'id', 'text', 'note', 'qty'}
 QTY_KEYS = {'amount', 'unit', 'per'}
 QTY_PER = ('person', 'personDay')
 # Survival tools the app registers (src/survival-tools.js); each one is a link target u:<name>.
-TOOL_NAMES = ('daylight', 'sos', 'water', 'windchill')
+TOOL_NAMES = ('daylight', 'sos', 'water', 'windchill', 'commscard')
 TOOLDATA_KEYS = {'id', 'title', 'values', 'grid', 'sources', 'reviewed', 'draft'}
 TOOLDATA_GRID_KEYS = {'temps', 'winds', 'chill', 'bands', 'bandMinutes'}
 TOOLDATA_VALUE_KEYS = {'value', 'unit', 'note'}

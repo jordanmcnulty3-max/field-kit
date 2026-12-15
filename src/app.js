@@ -678,7 +678,7 @@
     const when = new Date(b.saved);
     pendingRestore = file;
     msg.textContent = '';
-    $('#bkAsk').textContent = `Restore the backup${isNaN(when) ? '' : ' from ' + when.toLocaleString()}? It replaces the markers, routes and areas, tracks, profiles, patient logs and settings on this phone. Running tourniquet timers on this phone are kept.`;
+    $('#bkAsk').textContent = `Restore the backup${isNaN(when) ? '' : ' from ' + when.toLocaleString()}? It replaces the markers, routes and areas, tracks, profiles, patient logs, the comms card and settings on this phone. Running tourniquet timers on this phone are kept.`;
     paintRestore();
   });
   $('#bkGo').addEventListener('click', () => {

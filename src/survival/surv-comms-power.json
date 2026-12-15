@@ -21,7 +21,7 @@
           "list": [
             "Keep spare batteries and a car charger for your phone (US Department of Energy).",
             "Keep a power bank and the radio’s own charging cable with each radio (this app’s advice).",
-            "The ThinkNode M1 charges through its USB-C port at 5 V, 1 A, and its red light flashes while it charges. Its manual warns against an unsuitable power supply (ThinkNode M1 user manual).",
+            "The ThinkNode M1 charges through its USB-C port at 5 V, 1 A. Its red light flashes while it charges, and also as it powers on. Its manual warns against an unsuitable power supply (ThinkNode M1 user manual).",
             "Save phone battery: lower the screen brightness, use airplane mode and close apps you aren’t using (US Department of Energy). If the phone has to stay connected to the radio, check Bluetooth is still on after airplane mode (this app’s caution).",
             "A radio keeps working on the mesh when the phone disconnects; it just stops passing messages to the app (Meshtastic, iPhone app)."
           ]
@@ -32,7 +32,7 @@
       "h": "Charging from a car",
       "blocks": [
         {
-          "p": "Keep the car in a well-ventilated place, and take it out of the garage before charging, once any danger has passed (US Department of Energy). Read Carbon monoxide before you run any engine to charge."
+          "p": "Take the car out of the garage before you charge from it (US Department of Energy). Carbon monoxide and burning fuel indoors says: “never run a car in an attached garage, even with the garage door open”. Read it before you run any engine to charge."
         },
         {
           "link": "s:surv-carbon-monoxide",
@@ -86,7 +86,7 @@
       "h": "Solar",
       "blocks": [
         {
-          "p": "Meshtastic suggests Power Saving for radios on solar panels (Power configuration). No source opened gives a panel or battery size for a radio, or how well solar charges in a Central New York winter, so this app gives none."
+          "p": "Meshtastic suggests Power Saving for radios on solar panels (Power configuration). No source opened gives a panel or battery size for a radio, or how well solar charges in a northern winter, so this app gives none."
         },
         {
           "link": "s:surv-comms-range",
@@ -122,11 +122,11 @@
   "sources": [
     {
       "name": "US Department of Energy, Keeping Mobile Devices Charged (September 16, 2019)",
-      "used": "Spare batteries and a car charger for your phone; car in a well-ventilated place; remove the car from the garage before charging, once danger has passed; reduce brightness, airplane mode, close apps"
+      "used": "Spare batteries and a car charger for your phone; remove the car from the garage before charging; reduce brightness, airplane mode, close apps"
     },
     {
       "name": "Elecrow, ThinkNode M1 User Manual (undated; shows firmware 2.7.26)",
-      "used": "1200 mAh; battery life 100 hours maximum, 6 hours minimum, no conditions given; 5 V/1 A through Type-C; red light flashes while charging; unsuitable power supply; operating -10 to 50 °C, storage -20 to 60 °C; avoid damp or high-temperature areas; not after submersion; stop if damaged or swollen; rotary switch counter-clockwise to power off; hold any button 5 seconds to sleep, any button wakes"
+      "used": "1200 mAh; battery life 100 hours maximum, 6 hours minimum, no conditions given; 5 V/1 A through Type-C; red light flashes at power on and while charging; unsuitable power supply; operating -10 to 50 °C, storage -20 to 60 °C; avoid damp or high-temperature areas; not after submersion; stop if damaged or swollen; rotary switch counter-clockwise to power off; hold any button 5 seconds to sleep, any button wakes"
     },
     {
       "name": "Meshtastic, ThinkNode Series (docs version 2.8, undated)",
@@ -142,7 +142,7 @@
     },
     {
       "name": "Generators; Carbon monoxide and burning fuel indoors; Store fuel safely (other topics in this app)",
-      "used": "Generator, engine and fuel safety, linked rather than restated"
+      "used": "Generator, engine and fuel safety, linked rather than restated; the car rule quoted word for word from Carbon monoxide and burning fuel indoors"
     },
     {
       "name": "Meshtastic release notes: firmware releases list (github.com/meshtastic/firmware and api.meshtastic.org), Android app releases (github.com/meshtastic/Meshtastic-Android), iPhone app App Store listing; checked 2026-12-15",
@@ -150,6 +150,5 @@
     }
   ],
   "reviewed": "2026-12-15",
-  "asOf": "2026-12-15",
-  "draft": true
+  "asOf": "2026-12-15"
 }

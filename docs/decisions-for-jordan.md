@@ -1519,17 +1519,22 @@ Food from the land pack (v7.7), whole-branch review fixes: number 215.
    use a body-gripping or cage trap from this page alone. Say if you want the body-gripping steps researched further (for example a
    manufacturer's instructions) for a later release.
 
-Comms pack (v7.13), Meshtastic topics: numbers 220 to 227. All five pages are drafts and carry "As of 2026-12-15"; three say the
-steps have not yet been tried on the group's radios.
+Comms pack (v7.13), Meshtastic topics: numbers 220 to 229. All five pages carry "As of 2026-12-15" (drafts until the review's fix
+round); three say the steps have not yet been tried on the group's radios.
 
 220. **Reaching 20 to 50 miles, and a relay radio (surv-comms-range).** You asked what it takes to reach 20 to 50 miles. No Meshtastic
-   page promises it: Meshtastic describes a few miles (several kilometers), and the long contacts it lists (103 to 220 miles) used
-   towers, outdoor antennas, high sites or a weather effect over the sea. The page answers with what it would take (height at both ends
+   page promises it: Meshtastic describes a few miles (several kilometers), and the long contacts it lists (103 to 220 miles) were
+   made with towers, larger or outdoor antennas, or a weather effect over the sea; the page gives the sites for only one. The page answers with what it would take (height at both ends
    or a relay on high ground, a clear path checked with Meshtastic's Site Planner, relays in a chain within the hop limit, a test from
-   the real places) and says, as this app's caution, "Don't count on 20 to 50 miles" until tested. A relay raises a problem the sources
-   do not settle: Meshtastic says not to put private channels on radios left unattended, but a relay must share the group's region,
-   preset and frequency slot, and the slot comes from the primary channel's name. Today the page says not to put a relay up yet. Say
-   whether you want a fixed relay researched and tried once radios arrive (where, who owns the site, and whether it holds the key).
+   the real places) and says, as this app's caution, "Don't count on 20 to 50 miles" until tested. On a relay, the sources say more
+   than the first draft did (corrected after review): Meshtastic says not to put private channels on radios left unattended, that
+   radios relay traffic they can't decrypt, so an unattended router doesn't need the key, and that physical access makes a key easy to
+   extract (Encryption); a relay on the default Rebroadcast mode passes messages from other meshes with the same modem settings even
+   when their encryption differs (Device configuration). So a relay without the key can pass the group's messages, if it shares the
+   group's region, preset and frequency slot. What the sources do not settle is the slot: left at 0, it comes from the primary channel's
+   name (LoRa configuration), so a keyless relay would carry the group's channel name, or every radio's slot would have to be set to
+   the same number by hand, which has not been tried. Today the page states this and says, as this app's caution, not to put a relay up yet. Say
+   whether you want a fixed, keyless relay researched and tried once radios arrive (where, who owns the site, and how it gets the slot).
 221. **Which preset and which firmware (surv-comms-radio-setup).** Radios hear each other only on the same preset. Meshtastic's default
    is Long Fast, but a US radio first set up from its own screen starts on Long Turbo, the iPhone app 2.7.30 recommends Long Turbo, and
    the two can't hear each other. Stable firmware is 2.7.26; 2.8 is still a test release. Today the page says: agree one preset and set
@@ -1546,19 +1551,36 @@ steps have not yet been tried on the group's radios.
 224. **Sharing the QR code only face to face (surv-comms-private-channel).** No Meshtastic page opened says the code holds the key or
    warns against posting it; it follows from what the code does (it gives the other radio your channels) and that any radio holding a
    key can read the channel. Meshtastic's older Android page shows the Share button sending the link by chat, SMS or email. Today the
-   page says never post the code or its link and never send them by text, email or chat (this app's rule). Say if a member who can't
-   come in person may be sent the link some other way, and how.
-225. **Skipping "nearby meshes" in the Android guided set-up (surv-comms-radio-setup).** The Android app's first-time set-up offers to
-   join nearby meshes. No page says what joining does to the channel list. Today the page says to skip it (this app's advice), because
+   page says never post the code or its link and never send them by text, email or chat (this app's rule); after review it also says
+   never print the code on a label or write it to an NFC tag (the iPhone app offers both). Say if a member who can't come in person
+   may be sent the link some other way, and how.
+225. **Skipping "nearby meshes" in the guided set-up (surv-comms-radio-setup).** The first-time set-up can offer to join nearby meshes
+   (iPhone on firmware 2.8; Android on radios with the Mesh Beacon module). No page opened says what Join does to the channel list
+   (re-checked after review: Android Connections and iPhone Getting Started; iPhone says only that Add appears when the mesh uses your
+   preset and only needs its channel added). Today the page says to skip it (this app's advice), because
    the group's channel comes by QR code with Replace next. Say if you would rather it were left unsaid until a radio is tried.
 226. **A fixed Bluetooth PIN on radios with no screen (surv-comms-radio-setup).** A radio with no screen pairs with a published default
    PIN. Today the page says, as this app's caution, to set a fixed PIN of your own (six digits, 100000 to 999999), because anyone who
    pairs with the radio can reach its settings, and never to write it in Field Kit. The ThinkNode M1 has a screen, so this matters only
-   if the group buys screenless radios. Say if you agree.
+   if the group buys screenless radios. After review it also says, as this app's caution, never to choose the pairing mode No PIN
+   (Just Works), which the Android app offers. Say if you agree.
 227. **Radios in the cold (surv-comms-power).** The ThinkNode M1's manual rates it for use from 14°F to 122°F (-10 to 50°C) and gives
    battery life of 6 to 100 hours with no conditions. No source opened says how a radio's battery behaves below that. Today the page
    says, as this app's caution, to carry the radio inside your coat when it is colder than 14°F, and to time your own radio's battery.
    Say whether the group wants this tested when radios arrive (a night outside in January, timed).
+228. **Making the channel key with only iPhones (surv-comms-private-channel).** No Meshtastic iPhone page opened describes a control
+   that makes a new random key; the Android app has one (the refresh icon beside PSK). The iPhone label "Securely Encrypted" means only
+   that the key is 128 or 256 bits long, so a key someone makes up and types can pass and still be easy to guess. Today the page says,
+   as this app's caution: don't make up a key and type it in, and if no one in the group has an Android phone, wait until the iPhone
+   steps have been tried on a radio. Say whether someone in the group has an Android phone for setting up the channel, or whether the
+   iPhone steps should be tried first when the radios arrive.
+229. **Firmware updates on the ThinkNode M1 (surv-comms-radio-setup).** Meshtastic's Android guide says some radios' bootloaders can't
+   take a Bluetooth update (the app warns), and that a stock nRF bootloader can't reliably finish an interrupted over-the-air update;
+   the ThinkNode M1 is an nRF52840 radio, and its manual gives only one way to update it: by USB cable from a computer at
+   flasher.meshtastic.org. Today the page says to update the app first, to stop if the app warns that the radio can't take a Bluetooth
+   update, and, if an update fails and the radio won't start, not to keep retrying from the phone but to recover it by USB from a
+   computer. Say whether someone in the group has a computer to update and recover radios by USB, and whether the first update should
+   be tried on one radio before the others.
 235. **Emergency use of ham radios by people without a licence (surv-comms-handhelds).** The FCC's emergency rules for ham radio
    (§ 97.403 and § 97.405) speak of "an amateur station" and "a station"; no FCC page opened says a person without a licence may
    transmit on one. Today the page quotes the rules word for word and, as this app's caution, says: without a ham licence, don't
@@ -1606,7 +1628,8 @@ Comms pack (v7.13), plan, signals and hardening: numbers 250 to 261. All six pag
 253. **The Comms card's "Meshtastic channel name" field.** Set up the private channel says "Never type the channel key or the channel
    name into the Comms card", but the card has a "Meshtastic channel name" field. The group plan page avoids the question and only
    warns about keys and passwords. Say whether the channel name may go on the card (it is not the key, but it helps a stranger find the
-   channel) or the field should change.
+   channel) or the field should change. Resolved in the review fix round: the card drops its "Meshtastic channel name" field, so the
+   page's rule and the card agree. Say if you want the field back (and the page's rule changed).
 254. **Hand and arm signals from a 1987 manual (surv-comms-signals).** The newer Army visual signals manual (TC 3-21.60, 2017) could not
    be opened, so the five signals (halt, freeze, come here or follow me, assemble or rally, disregard) are worded from FM 21-60 (1987),
    named with its year, with no drawings. Say if the group wants other signals, or fewer, and whether the children should learn them.

@@ -8426,9 +8426,10 @@ below was opened on 2026-11-23; the rulings are in `docs/ballistics-rulings.md` 
 
 # Comms pack (v7.13): Batch A
 
-Meshtastic core: What a Meshtastic radio can and can’t do (`surv-comms-meshtastic`), Set up the private channel and share it by QR
-(`surv-comms-private-channel`), Radio set-up and housekeeping (`surv-comms-radio-setup`), Range and repeaters (`surv-comms-range`),
-Keeping radios powered (`surv-comms-power`). Writer's record, 2026-12-15. All five are drafts until review. Every page below was
+Meshtastic core: Meshtastic radios: strengths and limits (`surv-comms-meshtastic`), Set up the private channel and share it by QR
+(`surv-comms-private-channel`), Radio set-up and housekeeping (`surv-comms-radio-setup`), How far radios reach (`surv-comms-range`),
+Radio batteries and charging (`surv-comms-power`). (Titles as changed after Batch A; the writer's draft used the spec's titles.)
+Writer's record, 2026-12-15. All five were drafts until review; the fix round (end of this record) removed `draft`. Every page below was
 found with the built-in search and opened with fetch on the URL exactly as the search returned it; title and publisher were checked on
 each. Several fetches came back from the fetch tool's stored copy (retrieved 2026-12-02 to 2026-12-15; the firmware releases page
 copy is from 2026-10-27 and the App Store copy from 2026-11-27). Meshtastic doc pages show "docs version 2.8" and no date (only "Last
@@ -8496,7 +8497,7 @@ Failed: FCC, FCC-FEMA emergency tips (https://www.fcc.gov/fcc-fema-emergency-tip
 
 ## Item by item: every number, "never", step order and menu path
 
-### What a Meshtastic radio can and can’t do (`surv-comms-meshtastic`, new)
+### Meshtastic radios: strengths and limits (`surv-comms-meshtastic`, new)
 
 - "carries text messages and position reports across a wireless mesh of nodes ... and no internet or cellular service"; phones
   connect "over Bluetooth, Wi-Fi, Ethernet, or serial"; "A message reaches a distant node by being repeated from node to node along the
@@ -8622,7 +8623,7 @@ Failed: FCC, FCC-FEMA emergency tips (https://www.fcc.gov/fcc-fema-emergency-tip
 - Conflict: the older Android Application Usage page (no version) describes a "Channel" tab with a lock symbol and a "Region" dropdown
   in the top-right corner. The 2.8 Android guides describe Settings → Channels and Settings → LoRa. The 2.8 guides were used.
 
-### Range and repeaters (`surv-comms-range`, new; owner of range figures)
+### How far radios reach (`surv-comms-range`, new; owner of range figures)
 
 - Terrain: "Terrain is the number one limitation for Meshtastic signals"; "the terrain is ultimately the upper limit on range. The best
   way to increase it is to move your antenna higher" (Site Planner introduction).
@@ -8645,11 +8646,14 @@ Failed: FCC, FCC-FEMA emergency tips (https://www.fcc.gov/fcc-fema-emergency-tip
 - Range table (Range Tests, ground to ground): 354 km (220 miles), "tropospheric duct after sunset", path partly over the sea, Node B on
   a 90 m tower with a homemade J-pole (Node A stock antenna), Medium_Fast 915 MHz, firmware 2.7.26; 331 km (205 miles), Very Long Slow,
   868 MHz, 55 cm collinear antenna; 254 km (158 miles), Long_Fast 915 MHz, 5.8 dBi outdoor antenna (other end 2 dBi); 166 km (103 miles),
-  868 MHz, 5 dBi and 6 dBi vertical. Conversions on the page: 90 m = 295 ft; 55 cm = 22 in (the app's). "European band" = 868 MHz (not
-  stated as such on the page: the US band is 902 to 928 MHz per LoRa Configuration, so 868 MHz is not the US band; "European" is the
-  writer's label, logged as a ruling). Miles are the page's own figures.
+  868 MHz, 5 dBi and 6 dBi vertical. Conversions on the page: 90 m = 295 ft; 55 cm = 22 in (the app's). The table now says "868 MHz band (not
+  the US band)": the US band is 902 to 928 MHz per LoRa Configuration (fix round; the draft's "European band" was the writer's label
+  and is not on the page). Miles are the page's own figures. Fix round: both 354 km nodes were on towers (Node A on a tower with its
+  antenna about 65 m above sea level, no tower height given; Node B on a 90 m tower, 202 m above sea level); the page does not call
+  the 331 km antenna "outdoor" (it is "55 cm 868 MHz collinear"); it gives locations and heights only for the 354 km record.
 - 20 to 50 miles = 32 to 80 km (the app's conversion: 1 mile = 1.609 km). "Longer contacts ... only with high sites, outdoor antennas and
-  towers" summarises the four records above. Tower on a peak: "consider a tower on mountain peak rather than a tall building"
+  towers" overstated the page (fix round): the page gives sites only for the 354 km record and never says "only". The page now says
+  "The table shows what was used to go farther, and Meshtastic describes the sites for only one of those records". Tower on a peak: "consider a tower on mountain peak rather than a tall building"
   (Choosing the right device role). Hops: LoRa Configuration (3, 7); "If you need to increase the hop count, apply changes only to
   nodes at the network's edges, not those near the middle." (Configuration Tips). The warn "Don't count on 20 to 50 miles" is the app's
   caution (D220).
@@ -8661,23 +8665,37 @@ Failed: FCC, FCC-FEMA emergency tips (https://www.fcc.gov/fcc-fema-emergency-tip
   Configuration has no REPEATER role (consistent).
 - Relay warn: "Do not configure private channels on unattended nodes." (Encryption); Rebroadcast ALL "will rebroadcast ALL messages from
   its primary mesh as well as other meshes", LOCAL_ONLY "Ignores observed messages from foreign meshes that are open or that it cannot
-  decrypt" (Device Configuration); same preset and slot, slot from the primary channel name (LoRa Configuration). That a relay holding
-  no key would pass the group's messages is not stated by any page opened and has not been tried: the page says not to put one up yet
-  (D220).
+  decrypt" (Device Configuration); same preset and slot, slot from the primary channel name (LoRa Configuration). The draft's "That a relay holding
+  no key would pass the group's messages is not stated by any page opened" was wrong (fix round). Encryption, re-opened 2026-12-15:
+  "Do not configure private channels on unattended nodes." then "Nodes relay traffic they can't decrypt, so an unattended router doesn't
+  need the key," then "and physical access to a node makes the key easy to extract." (one bullet, copied in three exact pieces); also
+  "Nodes need it to relay packets, including packets they can't decrypt." and "The rebroadcast mode controls whether a node relays
+  those." (the header). The reviewer's wording "A relay doesn't need the key to forward traffic" is not on the page as opened in the fix
+  round; the sentence above says the same. Device Configuration, re-opened: "ALL (Default) - This setting will rebroadcast ALL messages
+  from its primary mesh as well as other meshes" "with the same modem settings, including when encryption settings differ." LoRa
+  Configuration, re-opened: "When it's left at 0, most regions pick the slot from a hash of the primary channel's name."; "Nodes must
+  use the same frequency slot to hear each other." So the sources say a keyless relay can pass the group's messages if it shares
+  region, preset and slot. Not stated anywhere: how to give a keyless relay the group's slot (with the slot at 0 it comes from the
+  primary channel's name). "Don't put one up yet" is labelled this app's caution on the page (D220).
 - Power for a relay: Power Saving "disables Bluetooth, Serial, Wi-Fi, and the device's screen"; "particularly beneficial for devices
   relying on low-current power sources, like solar panels" (Power Configuration); Router turns power saving on for ESP32 only and it
   cannot be turned off (Device Configuration footnote 3). Solar panel and battery sizes: looked for on Power Configuration, Range Tests,
   Choosing the right device role, ThinkNode Series; none given.
 - Not found: earth curvature, Fresnel zone, antenna height figures, a typical range table. Not written.
 
-### Keeping radios powered (`surv-comms-power`, new)
+### Radio batteries and charging (`surv-comms-power`, new)
 
 - US Department of Energy: "Keep spare batteries and a car charger for your phone."; "be sure your car is in a well-ventilated
-  place"; "Removing your car from the garage before charging, once danger has passed, is the safest option."; "Reduce the brightness of
+  place"; "Removing your car from the garage before charging, once danger has passed, is the safest option."; (fix round: the page now
+  uses only "take the car out of the garage before you charge from it" from this source, and quotes the checked topic Carbon monoxide
+  and burning fuel indoors word for word, "never run a car in an attached garage, even with the garage door open", from its list item
+  "A running vehicle: never run a car in an attached garage, even with the garage door open (CDC, CPSC)."; "well-ventilated" and "once
+  danger has passed" are no longer shown, so no carbon monoxide rule is restated in new words); "Reduce the brightness of
   your screen, place your phone in airplane mode, and close apps you are not using". The Bluetooth-after-airplane-mode line is the app's
   caution. Carbon monoxide is linked, not restated.
 - ThinkNode M1 manual: 1200 mAh; spec table battery life 100 hours maximum and 6 hours minimum, no conditions; current 85 mA maximum,
-  5.6 µA minimum (not shown); 5 V/1 A through Type-C; status light flashes red while powering on or charging; do not use an unsuitable
+  5.6 µA minimum (not shown); 5 V/1 A through Type-C; status light flashes red while powering on or charging (re-opened in the fix round: "Power on / Charging: Red LED
+  flashing"; the page now says it flashes as it powers on too); do not use an unsuitable
   power supply; operating -10 to 50 °C (shown 14°F to 122°F); storage -20 to 60 °C (shown -4°F to 140°F); avoid damp or high-temperature
   areas; do not use after submersion; stop if damaged or severely swollen; rotary switch counter-clockwise powers off; hold any button 5
   seconds to sleep, any button wakes. 1200 mAh also on Meshtastic ThinkNode Series.
@@ -8695,7 +8713,15 @@ Failed: FCC, FCC-FEMA emergency tips (https://www.fcc.gov/fcc-fema-emergency-tip
 
 ## Conflicts and which was used
 
-- Position Configuration: smart broadcast minimum interval 30 s (text) against 15 min (CLI table): neither shown.
+- Position Configuration: smart broadcast minimum interval 30 s (text) against 15 min (CLI table); the Android guide Settings — Radio &
+  User gives 5 minutes: none shown.
+- Broadcast interval with smart broadcast off (fix round): Position Configuration "Default of `0` is 15 minutes" (text and CLI table)
+  against Android Settings — Radio & User, Broadcast Interval "The longest the node goes without broadcasting its position", default
+  1 hour. Both now shown ("every 15 minutes (Position configuration), or at least once an hour (Meshtastic, Android app)"), with "Check
+  Broadcast Interval on your own radio".
+- Position menu paths (fix round): Position Configuration gives Android "Settings > Position" and Apple "Settings > Device Configuration
+  > Position"; the app guides give Android Settings → Device configuration → Position (Settings — Radio & User) and iPhone Settings →
+  Radio Configuration → Position (iPhone Settings). The app guides' paths are shown (the guides describe the apps' own screens).
 - ADC multiplier "2 and 6" against CLI "2-4" (Power Configuration): not used.
 - iPhone User path: Settings → Radio Configuration → User (Settings page) against "Settings → User" (Getting Started, call signs): the
   Settings page used.
@@ -8706,6 +8732,82 @@ Failed: FCC, FCC-FEMA emergency tips (https://www.fcc.gov/fcc-fema-emergency-tip
   shown.
 - Encryption page names AEAD channels and signing from 2.8 and 2.8.1; stable firmware 2.7.26 has neither: the pages say only what holds
   for both (header never encrypted, no forward secrecy, unsigned sender is a claim).
+
+## Fix round (2026-12-15)
+
+Against the independent review of Batch A (1 Critical, 8 Important, 11 Minor). Sources re-opened in this round, each found with the
+built-in search and fetched at the URL exactly as the search returned it (most came back as the fetch tool's stored copy of
+2026-12-15): Encryption (https://meshtastic.org/docs/overview/encryption), Device Configuration
+(https://meshtastic.org/docs/configuration/radio/device/), LoRa Configuration (https://meshtastic.org/docs/configuration/radio/lora),
+Range Tests (https://meshtastic.org/docs/overview/range-tests/), Android Firmware Updates
+(https://meshtastic.org/docs/software/android/user/firmware/), iPhone Firmware Updates
+(https://meshtastic.org/docs/software/apple/user/firmware/), ThinkNode M1 User Manual
+(https://elecrow.com/download/product/CIL12901M/ThinkNode-M1_User_Manual.pdf), iPhone Messages & Channels
+(https://meshtastic.org/docs/software/apple/user/messages/), Position Configuration
+(https://meshtastic.org/docs/configuration/radio/position/), Android Settings — Radio & User
+(https://meshtastic.org/docs/software/android/user/settings-radio-user/), Android Connections
+(https://meshtastic.org/docs/software/android/user/connections/), iPhone Getting Started
+(https://meshtastic.org/docs/software/apple/user/getting-started/), iPhone Settings (https://meshtastic.org/docs/software/apple/user/settings/).
+The fetch tool copies at most about 125 characters at a time; longer quotes below are joined from exact pieces.
+
+- C1 (home town): "a Central New York winter" became "a northern winter" (power, "Solar"). No other comms topic in this
+  worktree names the area.
+- I1 (channel name and the Comms card): the Comms card drops its "Meshtastic channel name" field (changed in parallel). The
+  private-channel sentence "Never type the channel key or the channel name into the Comms card, a note or a message (this app’s rule)."
+  stands and now agrees with the card. D253 notes this.
+- I2 (old titles): "is in Range and repeaters" became "is in How far radios reach" (meshtastic, radio-setup); the record headings and
+  intro above use the new titles.
+- I3 (relay): see the corrected "Relay warn" item under How far radios reach above. Warn rewritten from Encryption, Device
+  Configuration and LoRa Configuration; "A relay without the key has not been set up or tried: don’t put one up yet (this app’s
+  caution)." Summary: "Meshtastic keeps the Router role for a fixed radio in a very good spot, and a relay has not been tried yet." The
+  "What 20 to 50 miles takes" height item adds "(not yet tried: see A relay radio, below)". D220 corrected.
+- I4 (range claims): see the corrected range table and 20-to-50 items above.
+- I5 (firmware): Android Firmware Updates, re-opened: "Update the Meshtastic app itself, before or alongside firmware updates, to
+  ensure compatibility." (Pre-Update Checklist); the Update Warning dialog lists the pre-flight checks, read before tapping "I know what
+  I'm doing."; "Some boards ship with a bootloader that cannot take a Bluetooth update." with a warning card shown before you start;
+  "A stock nRF bootloader cannot reliably complete an interrupted over-the-air update."; recovery by connecting to a computer over USB
+  and re-flashing; "Battery above 50%, recommended." iPhone Firmware Updates, re-opened: "Some older radios do not support OTA
+  updates."; "If the radio appears bricked after a failed update, it can usually be recovered using the Meshtastic Flasher on a
+  computer." (the page says nothing about updating the app first). ThinkNode M1 manual, re-opened: its firmware section is a USB
+  procedure only (USB-A to Type-C cable, flasher.meshtastic.org, Select Target Device, elecrow, ThinkNode M1, a stable version, Flash,
+  Continue, Enter DFU Mode, Download UF2, copy to the ELECROWBOOT drive); it does not mention a Bluetooth update. ThinkNode M1 is
+  nRF52840 (ThinkNode Series, opened in Batch A). Page changes: step 1 "Update the Meshtastic app first"; the Android step reads the
+  warning's checks; a new Android step: if the app warns that the radio's bootloader can't take a Bluetooth update, "stop: don’t update
+  that radio from the phone (this app’s caution)"; the iPhone step adds "Some older radios can’t be updated this way"; a warn after
+  the steps gives the recovery (Meshtastic Flasher on a computer; USB re-flash; the M1 manual's one way). "Don't keep retrying from the
+  phone" is labelled this app's caution. D229.
+- I6 (iPhone-only key): iPhone Messages & Channels, re-opened: no control for making a random key is described; "Securely Encrypted —
+  the channel uses a 128-bit or 256-bit AES key." New warn: "Don’t make up a key and type it in ... If no one in the group has an
+  Android phone, wait until the iPhone steps have been tried on a radio (this app’s caution)." D228.
+- I7 (position interval): see Conflicts below; the page shows both figures.
+- I8 (car): see the corrected US Department of Energy item above. The page: "Take the car out of the garage before you charge from it
+  (US Department of Energy). Carbon monoxide and burning fuel indoors says: “never run a car in an attached garage, even with the garage
+  door open”. Read it before you run any engine to charge." The link stays.
+- M1 (what joining nearby meshes does): not confirmed. Android Connections, re-opened, says only that on a node with the Mesh Beacon
+  module you turn on "Listen for beacons" and tap Join or Add channel; the words "adds a channel from another mesh" are not on the page
+  as opened. iPhone Getting Started: Nearby Meshes is "Firmware 2.8 only"; Add appears when the mesh uses your preset and only needs its
+  channel added; it does not say what Join does. The advice to skip stays the app's advice (D225).
+- M2 (guided set-up): iPhone Getting Started, re-opened: the set-up opens by itself the first time a radio with no region connects, and
+  Set Up Radio reopens it; Nearby Meshes appears on both apps (iPhone on firmware 2.8; Android on nodes with the Mesh Beacon module). The
+  page now says "If it offers to join nearby meshes, skip that". The first-connect sentence was right and stays.
+- M3: the last update step adds "If the primary channel is back to the default, take Replace by QR code again, face to face, then
+  reset the node list (this app’s advice)."
+- M4: the QR warn adds "never print the code on a label or write it to an NFC tag, which the iPhone app offers (this app’s rule)".
+  iPhone Settings, re-opened: the share screen offers "Print Label" (Niimbot D110 label printer) and "a Write to NFC Tag button" (iOS 18
+  or later with NFC). Android NFC import was not confirmed: Android Connections mentions NFC only for connecting to a node.
+- M5: Android Settings — Radio & User, re-opened: Pairing Mode "Random PIN", "Fixed PIN", "No PIN (Just Works)". New item: "Never
+  choose the pairing mode No PIN (Just Works), which the Android app offers (this app’s caution)." (D226 note.)
+- M6: Device Configuration, re-opened: "The ROUTER role enables Power Saving by default (ESP32 only)."; "For the ROUTER role, the
+  power.is_power_saving behavior of sleep is enabled automatically and cannot be turned off." New sentence: "On an ESP32 radio, set
+  everything else before choosing Router (this app’s caution)."
+- M7: "European band" became "868 MHz band (not the US band)".
+- M8: "Check every radio" adds: if the Radio sheet says "Channel: unknown", Field Kit could not tell whether the main channel is
+  private, and sends and shows nothing (Field Kit: `src/mesh.js` sets the channel to unknown when channel 0 is not reported or its key
+  is not 16 or 32 bytes, holds what it hears until the verdict is private, and `canShare` needs private; `src/mesh-ui.js` shows
+  "Channel: " and the verdict).
+- M9: "(Overview: position reports)" became "(Overview)".
+- M10: see the corrected ThinkNode M1 item above.
+- `draft` removed from all five.
 
 # Comms pack (v7.13): Batch B
 
@@ -9243,4 +9345,4 @@ Every EMP claim on the page, with its source:
 - The Comms card has a "Meshtastic channel name" field; Set up the private channel (Batch A) says "Never type the channel key or the
   channel name into the Comms card". This batch does not mention the channel name; logged for Jordan (D253).
 - Meshtastic radios: strengths and limits still says "is in Range and repeaters" in its "What it can’t do" list after the retitle to "How
-  far radios reach" (Batch A text, not edited here; for Task 7).
+  far radios reach" (Batch A text, not edited here; for Task 7). Fixed in the Batch A fix round.

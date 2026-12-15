@@ -85,6 +85,9 @@
         },
         {
           "p": "Because the iPhone guide does not give every tap, set the channel up on an Android phone if the group has one (this app’s advice)."
+        },
+        {
+          "warn": "Don’t make up a key and type it in. “Securely Encrypted” means only that the key is 128 or 256 bits long (Meshtastic, iPhone app), so a key someone made up can pass and still be easy to guess. If no one in the group has an Android phone, wait until the iPhone steps have been tried on a radio (this app’s caution)."
         }
       ]
     },
@@ -103,7 +106,7 @@
           "p": "Don’t choose Add. Add keeps the radio’s own channels, public primary included, and puts yours after them (Meshtastic, Android and iPhone apps)."
         },
         {
-          "warn": "Never post the QR code or its link, and never send them by text, email or chat. Anyone who scans the code or opens the link gets your channels (Meshtastic: the code replaces or adds the sender’s channels), and any radio holding a channel’s key can read it (Overview)."
+          "warn": "Never post the QR code or its link, never send them by text, email or chat, and never print the code on a label or write it to an NFC tag, which the iPhone app offers (this app’s rule). Anyone who scans the code or opens the link gets your channels (Meshtastic: the code replaces or adds the sender’s channels), and any radio holding a channel’s key can read it (Overview)."
         }
       ]
     },
@@ -114,7 +117,7 @@
           "list": [
             "On each phone, the primary channel shows the group’s channel name with a green closed lock (Android) or “Securely Encrypted” (iPhone).",
             "Send a short message on the channel from each radio and see it arrive on the others (this app’s advice).",
-            "On Android with Field Kit’s “Radio link (testing)” switch on: close the Meshtastic app, connect in Field Kit, and the Radio sheet says “Channel: private”. If it says the main channel is public, the radio is still on a public primary (Field Kit).",
+            "On Android with Field Kit’s “Radio link (testing)” switch on: close the Meshtastic app, connect in Field Kit, and the Radio sheet says “Channel: private”. If it says the main channel is public, the radio is still on a public primary. If it says “Channel: unknown”, Field Kit could not tell whether the main channel is private, and sends and shows nothing: check the channel in the Meshtastic app, then connect again (Field Kit).",
             "Reset each radio’s node list, so radios heard on the old public channel don’t show as teammates."
           ]
         },
@@ -152,7 +155,7 @@
     },
     {
       "name": "Meshtastic, iPhone app guides: Messages & Channels; Settings (docs version 2.8, undated)",
-      "used": "Settings, Radio Configuration, Channels; channel form fields; Share QR Code; Replace Channels or Add Channels, Add appends; channel 0 is primary, broadcast packets are sent there; security labels Securely Encrypted, Not Securely Encrypted, Insecure with Location, Insecure with MQTT"
+      "used": "Settings, Radio Configuration, Channels; channel form fields; Share QR Code; Replace Channels or Add Channels, Add appends; channel 0 is primary, broadcast packets are sent there; security labels Securely Encrypted, Not Securely Encrypted, Insecure with Location, Insecure with MQTT; Securely Encrypted means a 128-bit or 256-bit AES key; the share screen offers Print Label and Write to NFC Tag"
     },
     {
       "name": "Meshtastic, Channel Settings page for shared links (meshtastic.org/e, undated)",
@@ -172,7 +175,7 @@
     },
     {
       "name": "Field Kit’s own radio link (this app, from version 7.11)",
-      "used": "The Radio link (testing) switch in Settings, off unless turned on; Android Chrome only, iPhone users use the Meshtastic app; nothing sent or shown unless the primary channel (channel 0) has a private key; the factory default key in any form, an empty or one-byte key and a public primary with a private second channel are refused; “Channel: private” on the Radio sheet; “Couldn’t connect. If the Meshtastic app is open, close it and try again.”; markers shared as Meshtastic waypoints and not stored by radios; radios heard only through the internet are never teammates; stale node list"
+      "used": "The Radio link (testing) switch in Settings, off unless turned on; Android Chrome only, iPhone users use the Meshtastic app; nothing sent or shown unless the primary channel (channel 0) has a private key; the factory default key in any form, an empty or one-byte key and a public primary with a private second channel are refused; “Channel: private” on the Radio sheet; “Couldn’t connect. If the Meshtastic app is open, close it and try again.”; markers shared as Meshtastic waypoints and not stored by radios; radios heard only through the internet are never teammates; stale node list; “Channel: unknown” when the main channel can’t be judged, nothing sent or shown"
     },
     {
       "name": "Meshtastic release notes: firmware releases list (github.com/meshtastic/firmware and api.meshtastic.org), Android app releases (github.com/meshtastic/Meshtastic-Android), iPhone app App Store listing; checked 2026-12-15",
@@ -180,6 +183,5 @@
     }
   ],
   "reviewed": "2026-12-15",
-  "asOf": "2026-12-15",
-  "draft": true
+  "asOf": "2026-12-15"
 }

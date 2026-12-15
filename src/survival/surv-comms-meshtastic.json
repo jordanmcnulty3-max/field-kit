@@ -36,7 +36,7 @@
         {
           "list": [
             "Send short text messages to everyone on the group’s channel, and direct messages to one radio (Meshtastic, iPhone app guide).",
-            "Share each radio’s position, so the group can see where everyone’s radio is (Overview: position reports).",
+            "Share each radio’s position, so the group can see where everyone’s radio is (Overview).",
             "Work with no phone network at all: the radios reach each other directly or through other radios (Overview).",
             "Hold up to eight channels (Overview). The group needs one: its own private primary channel."
           ]
@@ -49,7 +49,7 @@
         {
           "list": [
             "Voice: it carries text messages and position reports (Overview), not speech.",
-            "A fixed range: terrain is the number one limit (Meshtastic, Site Planner introduction). What to expect, and what it takes to go farther, is in Range and repeaters.",
+            "A fixed range: terrain is the number one limit (Meshtastic, Site Planner introduction). What to expect, and what it takes to go farther, is in How far radios reach.",
             "Store and forward a marker: radios do not store markers shared from Field Kit. A teammate whose radio was off or out of range when one went out does not get it until someone uses Send again (Field Kit).",
             "Hide that you are sending: only the message itself is encrypted. The packet header is never encrypted (Meshtastic, Encryption), and anyone can see how long each message is (Meshtastic, Known limitations of encryption).",
             "Keep anything private on the factory settings: the default primary channel uses a published key, and anything sent with it can be read by anyone (Encryption). Left unchanged, your location is shared with every radio in range on the default channel (Meshtastic, Configuration tips)."
@@ -162,6 +162,5 @@
     }
   ],
   "reviewed": "2026-12-15",
-  "asOf": "2026-12-15",
-  "draft": true
+  "asOf": "2026-12-15"
 }

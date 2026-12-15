@@ -17,7 +17,7 @@
     "short name",
     "bluetooth pin"
   ],
-  "summary": "Set each radio’s region to US first: a radio with no region does not transmit. Keep every radio on the stable firmware and the same preset. Leave the role at Client and the hop limit at 3. Give each radio a name the group knows. Once the private channel is set, reset each radio’s node list. Update firmware from the app with a charged battery, close to the phone, and never interrupt it.",
+  "summary": "Set each radio’s region to US first: a radio with no region does not transmit. Keep every radio on the stable firmware and the same preset. Leave the role at Client and the hop limit at 3. Give each radio a name the group knows. Once the private channel is set, reset each radio’s node list. Update the app first, then the firmware, with a charged battery and the radio close to the phone, and never interrupt it.",
   "sections": [
     {
       "h": "Before you start",
@@ -44,7 +44,7 @@
           "list": [
             "A new radio’s region is unset, and as long as it is unset the radio shows a message and does not transmit (Meshtastic, LoRa configuration).",
             "In the United States the region is US, 902.0 to 928.0 MHz (LoRa configuration).",
-            "The first time you connect a radio with no region, the app opens a short guided set-up: region, preset and names (Meshtastic, Android and iPhone apps). On Android it also offers to join nearby meshes: skip that, the group’s channel comes by QR code next (this app’s advice).",
+            "The first time you connect a radio with no region, the app opens a short guided set-up: region, preset and names (Meshtastic, Android and iPhone apps). If it offers to join nearby meshes, skip that: the group’s channel comes by QR code next (this app’s advice).",
             "To change it later: Android, Settings, LoRa, Region on the Options card. iPhone, Settings, Radio Configuration, LoRa, or Set Up Radio at the top of Radio Configuration."
           ]
         }
@@ -72,12 +72,17 @@
         },
         {
           "steps": [
+            "Update the Meshtastic app first: Meshtastic says to update it before or alongside the firmware (Firmware updates, Android).",
             "Charge the radio above 50 percent (Android guide).",
-            "Android: connect by Bluetooth, go to Settings, Advanced, Firmware Update. Choose the version from Stable, tap Update via BLE, then tap I know what I’m doing. Leave “Erase device during update” off: it removes all settings.",
-            "iPhone: check Settings, App Settings, Firmware Channel is Stable. Go to Settings, Firmware Updates and tap Update Firmware. Keep the radio within about 3 to 6 feet (1 to 2 m) of the phone and the Meshtastic app open on screen.",
+            "Android: some radios’ bootloaders can’t take a Bluetooth update, and the app shows a warning for them before you start (Firmware updates, Android). If it shows one for your radio, stop: don’t update that radio from the phone (this app’s caution).",
+            "Android: connect by Bluetooth, go to Settings, Advanced, Firmware Update. Choose the version from Stable and tap Update via BLE. Read the checks on the warning that opens, then tap I know what I’m doing. Leave “Erase device during update” off: it removes all settings.",
+            "iPhone: check Settings, App Settings, Firmware Channel is Stable. Go to Settings, Firmware Updates and tap Update Firmware. Keep the radio within about 3 to 6 feet (1 to 2 m) of the phone and the Meshtastic app open on screen. Some older radios can’t be updated this way (Firmware updates, iPhone).",
             "Wait until it finishes. Don’t disconnect, close the app or walk away.",
-            "Check the region, the channel and Position afterwards (this app’s advice)."
+            "Check the region, the channel and Position afterwards. If the primary channel is back to the default, take Replace by QR code again, face to face, then reset the node list (this app’s advice)."
           ]
+        },
+        {
+          "warn": "If an update fails and the radio won’t start, don’t keep retrying from the phone (this app’s caution). Meshtastic says such a radio “can usually be recovered using the Meshtastic Flasher on a computer” (Firmware updates, iPhone), and that a stock nRF bootloader “cannot reliably complete an interrupted over-the-air update”: re-flash it over USB from a computer (Firmware updates, Android). The ThinkNode M1 is an nRF52840 radio (Meshtastic, ThinkNode series), and its manual gives one way to update it: by USB cable from a computer, at flasher.meshtastic.org (ThinkNode M1 user manual)."
         }
       ]
     },
@@ -88,7 +93,7 @@
           "list": [
             "Leave the role at Client, the default. Meshtastic: “When in doubt about what role you should go with, simply sticking with Client is a safe bet.” (Choosing the right device role).",
             "One person carrying two radios: set one to Client and the other to Client Mute, which does not repeat other radios’ messages (Choosing the right device role, Device configuration).",
-            "Router is “ONLY suitable for stationary devices placed in extremely strategic locations” (Choosing the right device role). Its place is in Range and repeaters.",
+            "Router is “ONLY suitable for stationary devices placed in extremely strategic locations” (Choosing the right device role). Its place is in How far radios reach.",
             "Leave Max Hops at 3: “Really, 3 is fine.” The most is 7 (LoRa configuration). Field Kit sends with the radio’s own hop limit (Field Kit).",
             "Where: Android, Settings, Device configuration, Device (it asks you to confirm before Router). iPhone, Settings, Radio Configuration, Device."
           ]
@@ -117,7 +122,7 @@
         {
           "list": [
             "Smart broadcast is on by default: the radio sends its position more often only when it has moved far enough to matter, by default about 330 feet (100 m) (Meshtastic, Position configuration).",
-            "With smart broadcast off, the radio sends its position every 15 minutes by default (Position configuration).",
+            "With smart broadcast off, Meshtastic’s pages give different defaults for how often the radio sends its position: every 15 minutes (Position configuration), or at least once an hour (Meshtastic, Android app). Check Broadcast Interval on your own radio.",
             "The GPS tries for a fix every 2 minutes by default (Position configuration).",
             "How exact the position is, is set on the channel (Set up the private channel).",
             "Where: Android, Settings, Device configuration, Position. iPhone, Settings, Radio Configuration, Position (Broadcast Position, GPS Mode)."
@@ -132,6 +137,7 @@
           "list": [
             "Pairing: a radio with a screen shows a six-digit PIN to type in. A radio with no screen uses a published default PIN (Meshtastic, Android app).",
             "On a radio with no screen, set a fixed PIN of your own: six digits from 100000 to 999999, in Android Settings, Device configuration, Bluetooth, or iPhone Settings, Radio Configuration, Bluetooth (Meshtastic apps). Anyone who pairs with the radio can reach its settings (this app’s caution).",
+            "Never choose the pairing mode No PIN (Just Works), which the Android app offers (this app’s caution).",
             "Never write the PIN in Field Kit."
           ]
         }
@@ -178,11 +184,11 @@
     },
     {
       "name": "Meshtastic, Android app guides: Connections; Settings — Radio & User; Settings — Modules & Admin; Firmware Updates; Messages & Channels (docs version 2.8, undated)",
-      "used": "Guided set-up (region, preset, names, nearby meshes); Settings, LoRa, Region on the Options card; Device configuration, Device, Position, Bluetooth; Router confirmation; Settings, User, long name 24 bytes on 2.8 (39 older), short name four characters; PIN on screen, default PIN without screen; fixed PIN six digits 100000 to 999999; Settings, Administration, Device Actions, NodeDB reset with Preserve Favorites; Factory reset erases all settings, channels and keys, cannot be undone; Settings, Advanced, Firmware Update, Update via BLE, I know what I’m doing; battery above 50 percent; interrupting can leave the node unable to boot; settings may reset on major versions; Erase device during update; Replace applies LoRa settings"
+      "used": "Guided set-up (region, preset, names, nearby meshes); Settings, LoRa, Region on the Options card; Device configuration, Device, Position, Bluetooth; Router confirmation; Settings, User, long name 24 bytes on 2.8 (39 older), short name four characters; PIN on screen, default PIN without screen; fixed PIN six digits 100000 to 999999; Settings, Administration, Device Actions, NodeDB reset with Preserve Favorites; Factory reset erases all settings, channels and keys, cannot be undone; Settings, Advanced, Firmware Update, Update via BLE, I know what I’m doing; battery above 50 percent; interrupting can leave the node unable to boot; settings may reset on major versions; Erase device during update; Replace applies LoRa settings; update the app before or alongside firmware; read the Update Warning's pre-flight checks; some boards' bootloaders cannot take a Bluetooth update, with a warning card before you start; a stock nRF bootloader cannot reliably complete an interrupted over-the-air update, re-flash over USB; Position broadcast interval default 1 hour (the longest without a broadcast); pairing modes Random PIN, Fixed PIN, No PIN (Just Works)"
     },
     {
       "name": "Meshtastic, iPhone app guides: Getting Started; Settings; Firmware Updates (docs version 2.8, undated)",
-      "used": "Set Up Radio on the Connect screen or top of Radio Configuration; Settings, Radio Configuration, LoRa, Device, Position, Bluetooth, User; Settings, App Settings, Data Management, NodeDB Reset, Preserve Favorites; Settings, Firmware Updates, Update Firmware; App Settings, Firmware Channel; within 1 to 2 meters, app in the foreground, don’t close the app"
+      "used": "Set Up Radio on the Connect screen or top of Radio Configuration; Settings, Radio Configuration, LoRa, Device, Position, Bluetooth, User; Settings, App Settings, Data Management, NodeDB Reset, Preserve Favorites; Settings, Firmware Updates, Update Firmware; App Settings, Firmware Channel; within 1 to 2 meters, app in the foreground, don’t close the app; guided set-up opens on first connect with no region, Nearby Meshes on firmware 2.8; some older radios do not support OTA updates; a radio bricked after a failed update can usually be recovered using the Meshtastic Flasher on a computer"
     },
     {
       "name": "Meshtastic, Choosing The Right Device Role (blog, November 10, 2024, updated September 24, 2025)",
@@ -195,6 +201,14 @@
     {
       "name": "Meshtastic, Position Configuration (docs version 2.8, undated)",
       "used": "Smart broadcast on by default, minimum distance 100 meters; broadcast interval 15 minutes with smart broadcast off; GPS update interval 2 minutes"
+    },
+    {
+      "name": "Meshtastic, ThinkNode Series (docs version 2.8, undated)",
+      "used": "ThinkNode M1: nRF52840"
+    },
+    {
+      "name": "Elecrow, ThinkNode M1 User Manual (undated; shows firmware 2.7.26)",
+      "used": "Firmware flashed from a computer by USB-A to Type-C cable at flasher.meshtastic.org: ThinkNode M1, a stable version, Enter DFU Mode, Download UF2, copy to the ELECROWBOOT drive; no Bluetooth update described"
     },
     {
       "name": "Meshtastic, Channel Configuration (docs version 2.8, undated)",
@@ -218,6 +232,5 @@
     }
   ],
   "reviewed": "2026-12-15",
-  "asOf": "2026-12-15",
-  "draft": true
+  "asOf": "2026-12-15"
 }

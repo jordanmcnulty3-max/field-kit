@@ -1,6 +1,6 @@
 {
   "id": "surv-comms-meshtastic",
-  "title": "What a Meshtastic radio can and can’t do",
+  "title": "Meshtastic radios: strengths and limits",
   "category": "comms",
   "keywords": [
     "meshtastic",
@@ -57,7 +57,7 @@
         },
         {
           "link": "s:surv-comms-range",
-          "label": "Range and repeaters"
+          "label": "How far radios reach"
         }
       ]
     },
@@ -110,7 +110,7 @@
         },
         {
           "link": "s:surv-comms-power",
-          "label": "Keeping radios powered"
+          "label": "Radio batteries and charging"
         }
       ]
     }

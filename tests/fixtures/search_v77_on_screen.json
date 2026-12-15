@@ -588,9 +588,9 @@
  "range": [
   "a:ballistics",
   "s:surv-food-cooking-no-power",
+  "s:surv-comms-range",
   "s:surv-carbon-monoxide",
-  "s:surv-heat-out",
-  "s:surv-fallout-shelter-living"
+  "s:surv-heat-out"
  ],
  "rat": [
   "s:surv-garbage-and-greywater",

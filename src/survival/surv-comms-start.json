@@ -226,6 +226,22 @@
           "label": "Radio batteries and charging"
         },
         {
+          "link": "s:surv-comms-handhelds",
+          "label": "Handheld radios: FRS, GMRS, MURS, CB and ham"
+        },
+        {
+          "link": "s:surv-comms-channel-plan",
+          "label": "A channel plan for handhelds"
+        },
+        {
+          "link": "s:surv-comms-news",
+          "label": "News from outside"
+        },
+        {
+          "link": "s:surv-comms-procedure",
+          "label": "Talking on the radio"
+        },
+        {
           "link": "s:surv-comms-signals",
           "label": "Signals within the group"
         },

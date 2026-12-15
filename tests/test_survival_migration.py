@@ -58,7 +58,9 @@ PINNED_FIGS = {'surv-find-water': {'water-bend', 'water-bag'}, 'surv-make-water-
                  # land pack (v7.7) Task 6: the deer figures, drawn from their checked text; the deer field-dressing steps carry
                  # the step-by-step land-field-dressing (dress-deer removed; docs/v7.7-rulings.md, Diagrams)
                  'surv-land-big-game': {'land-deer-vitals'}, 'surv-field-dressing-game': {'land-field-dressing'},
-                 'surv-land-butchering': {'land-deer-cuts'}}
+                 'surv-land-butchering': {'land-deer-cuts'},
+                 # comms pack (v7.13) Task 6: terrain and height, drawn from the checked text (docs/v7.13-rulings.md, Task 6)
+                 'surv-comms-range': {'comms-line-of-sight'}}
 
 
 def new_topics():

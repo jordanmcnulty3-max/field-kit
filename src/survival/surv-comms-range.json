@@ -43,6 +43,10 @@
           ]
         },
         {
+          "fig": "comms-line-of-sight",
+          "cap": "Terrain is the number one limit, and the best way to increase range is to move your antenna higher."
+        },
+        {
           "warn": "Never switch a radio on without its antenna: a signal sent without one can reflect back and damage the radio (LoRa antenna selection)."
         },
         {

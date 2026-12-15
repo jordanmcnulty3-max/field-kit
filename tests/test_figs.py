@@ -1360,3 +1360,143 @@ def test_land_fishing_draws_a_fish_at_each_named_place_and_no_trap():
     for line in root.iter():
         if line.tag.split('}')[-1] == 'line' and line.get('marker-end') and 'a' in line.get('class', '').split():
             assert float(line.get('y2')) >= float(line.get('y1')) or float(line.get('x2')) > float(line.get('x1'))
+
+
+# ---- Comms pack (v7.13) Task 6: the line-of-sight diagram carries only what its topic carries ----
+# figure -> (topic, section heading it sits in, phrases drawn on it (each also in the topic's own text), wording that must
+#            not be drawn or in the alt text, phrases the caption carries). comms-shield-spares (surv-comms-emp) was not drawn:
+#            docs/v7.13-rulings.md, Task 6 (diagrams).
+COMMS_FIGS = {
+    'comms-line-of-sight': (
+        'surv-comms-range', 'What sets the range',
+        ['terrain is the number one limit', 'radios up high at both ends', 'a clear path between them'],
+        [r'\d', r'relay', r'router', r'repeater', r'tower', r'mountain', r'\bmiles?\b', r'\bkm\b', r'kilomet', r'\bhops?\b',
+         r'site planner', r'\bmast', r'\bpole', r'roof', r'building', r'\btrees?\b', r'\bsafe', r'antenna cable'],
+        ['terrain is the number one limit', 'move your antenna higher']),
+}
+
+
+@pytest.mark.parametrize('name', sorted(COMMS_FIGS))
+def test_comms_figure_sits_once_in_its_section(name):
+    tid, section = COMMS_FIGS[name][:2]
+    assert name in figs.F, name
+    assert topic_figs()[tid].count(name) == 1, (tid, name)
+    assert fig_section(tid, name) == [section]
+
+
+@pytest.mark.parametrize('name', sorted(COMMS_FIGS))
+def test_comms_figure_svg_parses(name):
+    root = ET.fromstring(figs.F[name][0])
+    assert root.get('viewBox').startswith('0 0 340 '), root.get('viewBox')
+    assert root.get('role') == 'img' and root.get('aria-label') == figs.F[name][1]
+
+
+@pytest.mark.parametrize('name', sorted(COMMS_FIGS))
+def test_comms_figure_draws_its_topics_words(name):
+    tid, _, words, _, _ = COMMS_FIGS[name]
+    d, topic = drawn_of(name), topic_text(tid)
+    for w in words:
+        assert w in d, f'{name}: missing {w!r} in drawn text: {d}'
+        assert w in topic, f'{name}: {w!r} is not in {tid}'
+
+
+@pytest.mark.parametrize('name', sorted(COMMS_FIGS))
+def test_comms_figure_every_drawn_line_is_in_the_text(name):
+    """Every text string drawn is word for word in the topic's own text (not its captions or sources)."""
+    tid = COMMS_FIGS[name][0]
+    source = topic_text(tid)
+    for s in _drawn_lines(name):
+        line = s.strip().rstrip(':,.').strip()
+        assert line and line in source, f'{name}: drawn {s!r} is not in {tid}'
+
+
+@pytest.mark.parametrize('name', sorted(COMMS_FIGS))
+def test_comms_figure_draws_no_unstated_wording(name):
+    banned = COMMS_FIGS[name][3]
+    for t in (' '.join(_drawn_lines(name)), alt_of(name)):
+        for pat in banned:
+            assert not re.search(pat, t), f'{name}: says {pat!r}: {t}'
+
+
+@pytest.mark.parametrize('name', sorted(COMMS_FIGS))
+def test_comms_figure_alt_and_caption(name):
+    """The caption is the topic's own sentences, word for word."""
+    tid, _, _, _, cap_words = COMMS_FIGS[name]
+    assert len(alt_of(name)) > 40
+    cap = topic_caption(tid, name)
+    for w in cap_words:
+        assert w in cap, f'{name}: caption missing {w!r}: {cap}'
+    for sentence in [x.strip() for x in re.split(r'(?<=[.?])\s', cap) if x.strip()]:
+        assert sentence.rstrip('.') in topic_text(tid), f'{name}: caption sentence not in the topic: {sentence!r}'
+
+
+def _panels(name):
+    """The figure's two panels (top, bottom): each a translated group holding the terrain."""
+    root = ET.fromstring(figs.F[name][0])
+    return [g for g in root if g.tag.split('}')[-1] == 'g' and any(e.get('data-part') == 'terrain' for e in g.iter())]
+
+
+def _parts(panel, part):
+    return [e for e in panel.iter() if e.get('data-part') == part]
+
+
+def _hill_y_at(d, x):
+    """y of the terrain outline at x, sampling every cubic of the path (absolute M, H, C, V commands only)."""
+    toks = re.findall(r'[MHCVZ]|-?\d+(?:\.\d+)?', d)
+    pts, cur, i, best = [], None, 0, None
+    while i < len(toks):
+        c = toks[i]; i += 1
+        if c == 'M':
+            cur = (float(toks[i]), float(toks[i + 1])); i += 2
+        elif c == 'H':
+            nxt = (float(toks[i]), cur[1]); i += 1; pts.append((cur, nxt)); cur = nxt
+        elif c == 'V':
+            cur = (cur[0], float(toks[i])); i += 1
+        elif c == 'C':
+            p = [cur] + [(float(toks[i + 2 * k]), float(toks[i + 2 * k + 1])) for k in range(3)]; i += 6
+            for n in range(400):
+                t0, t1 = n / 400, (n + 1) / 400
+                b = lambda t: tuple((1 - t) ** 3 * p[0][j] + 3 * (1 - t) ** 2 * t * p[1][j] + 3 * (1 - t) * t * t * p[2][j]
+                                    + t ** 3 * p[3][j] for j in (0, 1))
+                pts.append((b(t0), b(t1)))
+            cur = p[3]
+    for (x0, y0), (x1, y1) in pts:
+        if min(x0, x1) <= x <= max(x0, x1) and x0 != x1:
+            y = y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+            best = y if best is None else min(best, y)
+    return best
+
+
+def test_line_of_sight_same_ground_in_both_panels_and_no_relay():
+    """Both panels show the same ground; each holds exactly two radios, one each side of the hill, and nothing stands on the
+    hill between them (the topic says a relay has not been set up or tried)."""
+    top, bottom = _panels('comms-line-of-sight')
+    assert _parts(top, 'terrain')[0].get('d') == _parts(bottom, 'terrain')[0].get('d')
+    for panel in (top, bottom):
+        radios = _parts(panel, 'radio')
+        assert len(radios) == 2
+        xs = sorted(float(r.find('circle').get('cx')) for r in radios)  # each person's head
+        assert xs[0] < 118 and xs[1] > 222, xs  # outside the hill (x 118 to 222)
+
+
+def test_line_of_sight_top_blocked_at_the_hill_bottom_clear_above_it():
+    """Top: each line ends at the hill's face, with an X there, and the hill rises above it. Bottom: one line with arrowheads at
+    both ends, from radio to radio, above the hilltop, and the radios stand higher than the top panel's radios."""
+    top, bottom = _panels('comms-line-of-sight')
+    d = _parts(top, 'terrain')[0].get('d')
+    peak = min(_hill_y_at(d, x) for x in range(120, 221))
+    blocked = _parts(top, 'blocked')[0]
+    lines = [e for e in blocked if e.tag.split('}')[-1] == 'line']
+    assert len(lines) == 2
+    for ln in lines:
+        y = float(ln.get('y1'))
+        assert float(ln.get('y2')) == y and peak < y, (peak, y)
+        end = float(ln.get('x2'))
+        assert abs(_hill_y_at(d, end + (4 if end < 170 else -4)) - y) < 3, 'the line stops at the hill face'
+    assert len([e for e in blocked if e.tag.split('}')[-1] == 'path']) == 2  # the two Xs
+    clear = _parts(bottom, 'clear')[0]
+    assert clear.get('marker-start') and clear.get('marker-end')
+    y = float(clear.get('y1'))
+    assert float(clear.get('y2')) == y and y < peak - 40
+    assert float(clear.get('x1')) < 40 and float(clear.get('x2')) > 300
+    assert 'h' not in clear.get('class').split() and 'a' in clear.get('class').split()

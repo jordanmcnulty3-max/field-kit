@@ -9575,3 +9575,34 @@ Searches checked on screen at 360 x 640 after the fix: the 123 pinned first five
 "signal" shows Signal for rescue, Signals within the group, SOS light first to third. Unpinned searches that moved: "contact" (the group
 plan enters fourth; Eye injury leaves fifth place), "town" (the group plan enters second; Latrines leaves fifth place), "airplane" (the
 group plan enters second, after Phones).
+
+# Comms pack (v7.13): diagrams
+
+One figure, drawn from the checked text only; no source opened. Every drawn text line is word for word in the topic's own text
+(not its captions); no number is drawn. Rendered at 360 px, inline and enlarged, day and night, and viewed
+(/tmp/figs-shots/, not tracked).
+
+## comms-line-of-sight (surv-comms-range, "What sets the range", after the first list, before the antenna warning)
+
+- Draws the same ground twice, one panel above the other: a hill between two valleys, with high ground at the far left and right.
+- Top panel, titled "Terrain is the number one limit" (What sets the range, item 1: "Terrain is the number one limit, and the best
+  way to increase range is to move your antenna higher"): two people with radios, antennas on, down in the valleys either side of
+  the hill; each radio's line stops at the hill's face with an X.
+- Bottom panel, titled "Radios up high at both ends" (What 20 to 50 miles takes, item 1: "Height: radios up high at both ends, or a
+  relay radio between them on high ground"): the same two people up on the high ground at the ends, their antennas above the
+  hilltop, joined by one line with an arrowhead at each end, labelled "A clear path between them" (item 2: "A clear path between
+  them, checked first with Meshtastic's Site Planner").
+- The antennas are drawn on every radio ("Never switch a radio on without its antenna").
+- Not drawn: a relay radio (the topic says "a relay radio between them on high ground (not yet tried ...)" and "A relay without the
+  key has not been set up or tried: don't put one up yet"); a tower, mast, roof or building; any distance or mile figure; hops; the
+  Site Planner; buildings and trees (the text names them as blocking too, but the figure keeps to terrain); antenna cables.
+- Caption: "Terrain is the number one limit, and the best way to increase range is to move your antenna higher." (What sets the
+  range, item 1, word for word, without its source note.)
+
+## comms-shield-spares (surv-comms-emp): not drawn
+
+- Considered: a spare radio with its battery out, switched off, off the charger, and wrapped in aluminum foil or in a Faraday bag
+  ("Protect spares"). Not drawn: the topic says the copy of CISA's guide opened "stops just as it starts to say how to use the foil
+  or bags", and "this app gives no figures or instructions for them". A drawing of a wrapped radio or a closed bag would show a
+  method the text does not give, and without one the remaining parts (a battery beside a radio, an unplugged charger) say no more
+  than the list does and are not recognisable as EMP protection without the caption.

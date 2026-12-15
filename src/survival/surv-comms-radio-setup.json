@@ -14,8 +14,7 @@
     "nodedb reset",
     "device role",
     "long name",
-    "short name",
-    "bluetooth pin"
+    "short name"
   ],
   "summary": "Set each radio’s region to US first: a radio with no region does not transmit. Keep every radio on the stable firmware and the same preset. Leave the role at Client and the hop limit at 3. Give each radio a name the group knows. Once the private channel is set, reset each radio’s node list. Update the app first, then the firmware, with a charged battery and the radio close to the phone, and never interrupt it.",
   "sections": [

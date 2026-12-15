@@ -7,8 +7,7 @@
     "radio security",
     "opsec",
     "transmission security",
-    "radio silence",
-    "what radios give away"
+    "radio silence"
   ],
   "summary": "Radio signals can be intercepted, and a signal can show roughly where it was sent from. Transmit only when you need to, keep it short, use the lowest power that works, and never say where anyone is or what the group plans on a channel outsiders can hear. On the factory settings a Meshtastic radio shares its position with anyone in range.",
   "sections": [

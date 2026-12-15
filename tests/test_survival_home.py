@@ -368,7 +368,12 @@ ALWAYS = ['s:surv-dangerous-animals', 's:surv-priorities', 's:surv-make-water-sa
           # land pack (v7.7): every topic of Food from the land carries no tag (the three older ones lost theirs), so no filter can hide them
           's:surv-traps-and-fishing', 's:surv-field-dressing-game', 's:surv-food-and-wild-plants',
           's:surv-land-start', 's:surv-land-big-game', 's:surv-land-small-game', 's:surv-land-trapping', 's:surv-land-butchering',
-          's:surv-land-fish-cleaning', 's:surv-land-keeping-meat', 's:surv-land-ny-rules', 's:surv-land-after-fallout']
+          's:surv-land-fish-cleaning', 's:surv-land-keeping-meat', 's:surv-land-ny-rules', 's:surv-land-after-fallout',
+          # comms pack (v7.13): no comms topic carries a Where or When tag, so no filter can hide them
+          's:surv-comms-start', 's:surv-comms-channel-plan', 's:surv-comms-emp', 's:surv-comms-handhelds', 's:surv-comms-range',
+          's:surv-comms-meshtastic', 's:surv-comms-news', 's:surv-comms-phones', 's:surv-comms-power', 's:surv-comms-discipline',
+          's:surv-comms-radio-setup', 's:surv-comms-private-channel', 's:surv-comms-signals', 's:surv-comms-procedure',
+          's:surv-comms-group-plan']
 RADIATION = ['s:surv-fallout-warning', 's:surv-fallout-where-to-shelter', 's:surv-fallout-how-long', 's:surv-fallout-shelter-living',
              's:surv-fallout-coming-inside', 's:surv-fallout-water-and-food', 's:surv-fallout-leaving', 's:surv-dirty-bomb',
              's:surv-potassium-iodide', 's:surv-fallout-get-ready']   # named, so a later pack appending to ALWAYS cannot shift it
@@ -378,7 +383,12 @@ MOVED = ['s:surv-traps-and-fishing', 's:surv-field-dressing-game', 's:surv-food-
 LAND = ['s:surv-land-start', 's:surv-traps-and-fishing', 's:surv-land-fish-cleaning', 's:surv-land-trapping', 's:surv-land-big-game',
         's:surv-land-small-game', 's:surv-field-dressing-game', 's:surv-land-butchering', 's:surv-land-keeping-meat',
         's:surv-food-and-wild-plants', 's:surv-land-ny-rules', 's:surv-land-after-fallout']   # the hub first, then as the hub lists them
-assert set(RADIATION) <= set(ALWAYS) and set(FOOD) <= set(ALWAYS) and set(MOVED) <= set(LAND) <= set(ALWAYS)
+# the hub first, then the other fourteen by title (as the app sorts them: "A channel plan" before "EMP", "The group’s" last)
+COMMS = ['s:surv-comms-start', 's:surv-comms-channel-plan', 's:surv-comms-emp', 's:surv-comms-handhelds', 's:surv-comms-range',
+         's:surv-comms-meshtastic', 's:surv-comms-news', 's:surv-comms-phones', 's:surv-comms-power', 's:surv-comms-discipline',
+         's:surv-comms-radio-setup', 's:surv-comms-private-channel', 's:surv-comms-signals', 's:surv-comms-procedure',
+         's:surv-comms-group-plan']
+assert set(RADIATION) <= set(ALWAYS) and set(FOOD) <= set(ALWAYS) and set(MOVED) <= set(LAND) <= set(ALWAYS) and set(COMMS) <= set(ALWAYS)
 # Topics tagged when: cold: listed under Any and Cold, hidden under Warm, for every Where value.
 WHEN_COLD = ['s:surv-unheated-house', 's:surv-dress-for-cold', 's:surv-wind-chill', 's:surv-water-winter']
 WHERES = ('any', 'town', 'rural', 'woods', 'coast')
@@ -1386,3 +1396,139 @@ def test_whole_branch_review_minor_fixes():
     assert {'link': 's:surv-land-trapping', 'label': 'Trapping'} in first['blocks']
     # M10: Butchering names its Massachusetts source in full once, as the source list does
     assert 'Massachusetts deer processing workshop, instructor notes, called “Massachusetts notes” below' in ' '.join(_texts(topics['surv-land-butchering']))
+
+
+# ---------- Comms (v7.13): home, links and labels (comms plan, Task 7; Review Focus 6) ----------
+
+COMMS_CAT = 'Comms'
+
+
+def _comms_keys(page):
+    return page.evaluate("[...document.querySelectorAll('#survCats details[data-cat=\"comms\"] button[data-key]')].map(b => b.dataset.key)")
+
+
+def test_comms_topics_are_the_fifteen_and_carry_no_where_or_when_key_in_the_shipped_data():
+    comms = {i: t for i, t in _shipped('survival').items() if t.get('category') == 'comms'}
+    assert sorted('s:' + i for i in comms) == sorted(COMMS)
+    for i, t in comms.items():
+        assert 'where' not in t and 'when' not in t, i
+        assert not t.get('draft'), i
+
+
+def test_comms_sits_after_food_from_the_land_with_the_hub_first_then_the_other_fourteen_by_title(page, app_url):
+    shipped_home(page, app_url)
+    heads = page.evaluate("[...document.querySelectorAll('#survCats details[data-cat] > summary')].map(s => s.textContent.trim())")
+    assert COMMS_CAT in heads and heads.index(COMMS_CAT) == heads.index('Food from the land') + 1, heads
+    open_cat(page, COMMS_CAT)
+    assert _comms_keys(page) == COMMS
+    shown = titles(page, COMMS_CAT)
+    topics = _shipped('survival')
+    assert shown == [topics[k[2:]]['title'] for k in COMMS]
+    assert shown[0] == 'Comms: where to start'
+    assert shown[1:] == sorted(shown[1:], key=str.casefold), shown   # by title, after the hub
+
+
+def test_all_fifteen_comms_topics_are_listed_under_every_where_and_when_filter(page, app_url):
+    shipped_home(page, app_url)
+    open_cat(page, COMMS_CAT)
+    seen = 0
+    for where in WHERES:
+        for when in ('any', 'cold', 'warm'):
+            page.evaluate(f"FK.store.set('survFilter', {{ where: '{where}', when: '{when}' }}); FK.survival.refreshHome()")
+            assert _comms_keys(page) == COMMS, f'where={where} when={when}: {_comms_keys(page)}'
+            seen += 1
+    assert seen == 15
+
+
+def test_the_comms_card_is_listed_under_tools_on_the_survival_home(page, app_url):
+    shipped_home(page, app_url)
+    btn = page.locator('#survTools button[data-key="u:commscard"]')
+    expect(btn).to_have_count(1)
+    assert page.locator('#survTools h2').text_content() == 'Tools'
+    assert btn.inner_text().strip() == 'Comms card'
+    box = btn.bounding_box()
+    assert box['height'] >= 48 and box['x'] >= 0 and box['x'] + box['width'] <= 360, box
+    btn.click()
+    wait_hash(page, '#/survival/tool/commscard')
+
+
+def test_comms_category_header_and_its_fifteen_rows_fit_360px_day_and_night(page, app_url):
+    shipped_home(page, app_url)
+    open_cat(page, COMMS_CAT)
+    for night in (False, True):
+        if night:
+            page.click('#nightBtn')
+            assert page.evaluate('document.documentElement.dataset.theme') == 'night'
+        d = page.locator('#survCats details[data-cat="comms"]')
+        boxes = [d.locator('summary').bounding_box()] + [b.bounding_box() for b in d.locator('button[data-key]').all()]
+        assert len(boxes) == 16
+        for b in boxes:
+            assert b['x'] >= 0 and b['x'] + b['width'] <= 360, b
+        assert page.evaluate('document.documentElement.scrollWidth') <= 360
+        assert all(b['height'] >= 48 for b in boxes), [b['height'] for b in boxes]
+        spill = page.evaluate("""[...document.querySelectorAll('#survCats details[data-cat="comms"] button[data-key]')].filter(b => {
+            const r = b.getBoundingClientRect(), s = b.querySelector('span').getBoundingClientRect();
+            return s.left < r.left || s.right > r.right || b.scrollWidth > b.clientWidth + 1; }).map(b => b.textContent)""")
+        assert spill == []
+
+
+def _app_labels():
+    """The label the app itself gives each tool (u:), report (r:) and app screen (a:), read from the source that defines it."""
+    src = lambda name: open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src', name), encoding='utf-8').read()
+    labels = {'u:' + n: l for n, l in re.findall(r"^\s*(\w+): \{ label: '([^']+)'", src('survival-tools.js'), re.M)}
+    labels.update({'r:' + n: l for n, l in re.findall(r"FK\.tools\.register\('(\w+)', \{\s*label: '([^']+)'", src('reports.js'))})
+    screens = re.search(r'const SCREENS = \{(.*?)\n  \};', src('search.js'), re.S).group(1)
+    labels.update({'a:' + n: l for n, l in re.findall(r"(\w+): \{ title: '([^']+)'", screens)})
+    return labels
+
+
+# The two checked topics the comms pack may add one link block to (comms plan, Global Constraints), and the target of each
+COMMS_POINTERS = {'surv-signal-for-rescue': 's:surv-comms-signals', 'surv-fallout-get-ready': 's:surv-comms-group-plan'}
+
+
+def test_every_link_in_every_comms_topic_and_the_two_pointers_resolves_and_is_labelled_as_the_app_names_its_target():
+    topics, known, app = _shipped('survival'), _known_keys(), _app_labels()
+    assert (app['u:commscard'], app['u:sos'], app['r:9line'], app['r:mist']) == ('Comms card', 'SOS light', 'MEDEVAC 9-line', 'MIST report')
+    seen = 0
+    for tid in [k[2:] for k in COMMS]:
+        for sec in topics[tid]['sections']:
+            for b in sec['blocks']:
+                if 'link' not in b:
+                    continue
+                seen += 1
+                assert b['link'] in known, f'{tid} / {sec["h"]}: unknown link {b["link"]}'
+                want = _title_of(b['link']) if b['link'][:2] in ('p:', 's:', 'c:') else app[b['link']]
+                assert b['label'] == want, f'{tid} / {sec["h"]}: label {b["label"]!r} for {b["link"]} (the app calls it {want!r})'
+    assert seen > 60   # a handful would mean the walk found nothing
+    for tid, target in COMMS_POINTERS.items():
+        blocks = [b for b in _link_blocks(topics[tid]) if b['link'] == target]
+        assert blocks == [{'link': target, 'label': _title_of(target)}], (tid, blocks)
+        for b in _link_blocks(topics[tid]):
+            assert b['link'] in known, f'{tid}: unknown link {b["link"]}'
+
+
+def test_the_comms_hub_links_every_other_comms_topic_and_the_comms_card():
+    hub = _links(_shipped('survival')['surv-comms-start'])
+    for k in COMMS[1:] + ['u:commscard']:
+        assert k in hub, k
+
+
+COMMS_BASE = 'c9223bf'   # the comms pack's first commit: category lead and search pack, before any comms content
+
+
+@pytest.mark.parametrize('tid,target', sorted(COMMS_POINTERS.items()))
+def test_the_two_checked_topics_differ_from_before_the_comms_content_by_one_added_link_block(tid, target):
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    r = subprocess.run(['git', 'show', f'{COMMS_BASE}:src/survival/{tid}.json'], cwd=root, capture_output=True, text=True, encoding='utf-8')
+    if r.returncode != 0:   # a clone without the base commit must not pass this check by skipping it
+        pytest.fail(f'commit {COMMS_BASE} is not in this clone: fetch the full history and run again. git said: {r.stderr.strip()}')
+    was, now = json.loads(r.stdout), _shipped('survival')[tid]
+    assert {k: v for k, v in now.items() if k != 'sections'} == {k: v for k, v in was.items() if k != 'sections'}, tid
+    assert [s['h'] for s in now['sections']] == [s['h'] for s in was['sections']], tid
+    added = []
+    for sn, sw in zip(now['sections'], was['sections']):
+        if sn['blocks'] != sw['blocks']:
+            i = [i for i in range(len(sn['blocks'])) if sn['blocks'][:i] + sn['blocks'][i + 1:] == sw['blocks']]
+            assert i, f'{tid}: section {sn["h"]!r} differs by more than one block'
+            added.append(sn['blocks'][i[0]])
+    assert added == [{'link': target, 'label': _title_of(target)}], added

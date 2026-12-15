@@ -14,15 +14,28 @@ KEY = 'fk.commsCard'
 HELP = 'Write down how the group reaches each other. Keep a paper copy too.'
 NEVER = 'Never type a channel key or password here.'
 WARN = 'This looks like a channel key. Don’t keep keys here.'
+LINK_WARN = 'This is a channel share link. It holds the key. Don’t keep it here.'
 # (stored field name, visible label), in the order the card shows and copies them
 FIELDS = [('primary', 'Primary'), ('alternate', 'Alternate'), ('contingency', 'Contingency'), ('emergency', 'Emergency'),
-          ('meshChannel', 'Meshtastic channel name'), ('handhelds', 'Handheld channels'), ('checkIns', 'Check-in times'),
+          ('handhelds', 'Handheld channels'), ('checkIns', 'Check-in times'),
           ('silent', 'If someone goes silent'), ('meeting', 'Meeting points'), ('notes', 'Notes')]
 
 K16 = base64.b64encode(bytes(range(16))).decode()           # 24 characters, ends ==
 K32 = base64.b64encode(bytes(range(100, 132))).decode()     # 44 characters, ends =
 K16_URL = base64.urlsafe_b64encode(bytes(range(200, 216))).decode().rstrip('=')
 K24 = base64.b64encode(bytes(range(24))).decode()           # 24 bytes: not a Meshtastic key length
+KPLUS = base64.b64encode(bytes(range(240, 256))).decode()   # a 16-byte key with + and / in it
+HEX16, HEX32 = bytes(range(16)).hex(), bytes(range(100, 132)).hex().upper()   # 32 and 64 hex digits
+
+
+def share_link(psk):
+    """A Meshtastic channel share link: the base64url (no padding) of a ChannelSet whose one channel holds psk, as the app makes it."""
+    settings = b'\x12' + bytes([len(psk)]) + psk + b'\x1a\x05Group'          # ChannelSettings: psk (2), name (3)
+    cs = b'\x0a' + bytes([len(settings)]) + settings + b'\x12\x06\x08\x01\x38\x01\x40\x03'   # settings (1), lora_config (2)
+    return base64.urlsafe_b64encode(cs).decode().rstrip('=')
+
+
+FRAG16, FRAG32 = share_link(bytes(range(16))), share_link(bytes(range(100, 132)))
 
 
 def boot(page, app_url, hash_=CC, raw=None, night=False, init=''):
@@ -134,10 +147,14 @@ def test_storage_full_says_so_and_keeps_the_typing(page, app_url):
 @pytest.mark.parametrize('text', [
     K16, K16.rstrip('='), K32, K32.rstrip('='), 'base64:' + K32, 'base64:' + K16,
     f'Key is {K32} for now', f'({K16})', f'{K16}.', K16_URL, f'Main\n{K32}\nend',
-], ids=['16', '16-unpadded', '32', '32-unpadded', 'prefix-32', 'prefix-16', 'in-sentence', 'brackets', 'full-stop', 'url-safe', 'own-line'])
+    'psk=' + K16, 'psk=' + K32, 'psk=' + K16.rstrip('='), 'key-' + KPLUS, 'key-' + K16_URL, 'key=' + K16_URL, f'channel psk={K32}, slot 0',
+    HEX16, HEX32, '0x' + HEX16, '0X' + HEX32, f'--ch-set psk 0x{HEX32} --ch-index 1', f'psk={HEX16}',
+], ids=['16', '16-unpadded', '32', '32-unpadded', 'prefix-32', 'prefix-16', 'in-sentence', 'brackets', 'full-stop', 'url-safe', 'own-line',
+        'psk-16', 'psk-32', 'psk-16-unpadded', 'key-dash-plus-slash', 'key-dash-url-safe', 'key-equals-url-safe', 'psk-in-sentence',
+        'hex-32', 'hex-64', 'hex-0x-32', 'hex-0X-64', 'hex-cli', 'hex-psk'])
 def test_key_like_text_warns_under_that_field_and_still_saves(page, app_url, text):
     boot(page, app_url)
-    for label in ('Meshtastic channel name', 'Notes'):
+    for label in ('Alternate', 'Notes'):
         field(page, label).fill(text)
         expect(page.locator('#survPage')).to_contain_text(WARN)
         assert WARN in warning_of(page, label)
@@ -150,13 +167,120 @@ def test_key_like_text_warns_under_that_field_and_still_saves(page, app_url, tex
 @pytest.mark.parametrize('text', [
     'AQ==', K24, 'counterrevolutionaries', 'x' + K16, K16 + 'x', K32 + '==', 'Channel 3 at 7 pm, then every 2 hours',
     'abcdefghijklmnopqrstuv',   # 22 letters whose last one leaves bits over: not what a 16-byte key encodes to
-    K16.rstrip('=') + '=',
-], ids=['default-key', '24-bytes', 'long-word', 'glued-before', 'glued-after', 'extra-padding', 'plain-plan', 'not-canonical', 'one-pad'])
+    K16.rstrip('=') + '=', 'psk=AQ==', 'psk=' + K24, 'key-' + K24, HEX16[:-1], HEX16 + 'a', bytes(range(20)).hex(), 'x' + HEX16,
+    'https://meshtastic.org/docs/configuration/radio/channels/', 'https://meshtastic.org/e/', 'well-known-and-long-hyphenated-words here',
+], ids=['default-key', '24-bytes', 'long-word', 'glued-before', 'glued-after', 'extra-padding', 'plain-plan', 'not-canonical', 'one-pad',
+        'psk-default', 'psk-24-bytes', 'key-24-bytes', 'hex-31', 'hex-33', 'hex-40', 'hex-glued', 'docs-link', 'link-no-fragment', 'hyphens'])
 def test_ordinary_text_gives_no_warning(page, app_url, text):
     boot(page, app_url)
     field(page, 'Notes').fill(text)
     assert stored(page)['notes'] == text
     assert WARN not in page.inner_text('#survPage')
+
+
+@pytest.mark.parametrize('text', [
+    'https://meshtastic.org/e/#' + FRAG16, 'https://meshtastic.org/e/?add=true#' + FRAG32, 'http://www.meshtastic.org/e/#' + FRAG32,
+    'meshtastic.org/e/#' + FRAG16, 'HTTPS://Meshtastic.org/e/?add=true#' + FRAG16, f'Our channel: https://meshtastic.org/e/#{FRAG32} (scan it)',
+    'https://meshtastic.org/e/#CgMSAQESBggBOANAAw',   # a short fragment (default key) still is a share link
+], ids=['16', 'add-true-32', 'http-www', 'no-scheme', 'capitals', 'in-sentence', 'short'])
+def test_a_channel_share_link_warns_that_it_holds_the_key(page, app_url, text):
+    boot(page, app_url)
+    for label in ('Primary', 'Notes'):
+        field(page, label).fill(text)
+        expect(page.locator('#survPage')).to_contain_text(LINK_WARN)
+        assert LINK_WARN in warning_of(page, label) and WARN not in warning_of(page, label)
+        assert stored(page)[dict((lb, k) for k, lb in FIELDS)[label]] == text   # warned, still saved
+        field(page, label).fill('')
+        assert warning_of(page, label).strip() == ''
+
+
+def test_the_meshtastic_channel_name_field_is_gone_and_a_stored_one_is_dropped(page, app_url):
+    boot(page, app_url, raw={KEY: json.dumps({'primary': 'Radio', 'meshChannel': 'GrpNet'})})
+    text = page.inner_text('#survPage')
+    assert 'channel name' not in text.lower() and 'GrpNet' not in text
+    assert page.locator('#survPage input, #survPage textarea').count() == len(FIELDS) == 9
+    field(page, 'Notes').fill('n')
+    assert 'meshChannel' not in stored(page) and stored(page)['primary'] == 'Radio'
+
+
+@pytest.mark.parametrize('night', [False, True])
+def test_a_warning_is_marked_as_a_warning_not_a_label_in_day_and_night(page, app_url, night):
+    boot(page, app_url, night=night, raw={KEY: json.dumps({'notes': K32})})
+    assert (page.evaluate('document.documentElement.dataset.theme') == 'night') is night
+    w = page.locator('#survPage .cc-warn:not(:empty)')
+    expect(w).to_have_count(1)
+    assert w.inner_text().startswith('Warning:')
+    assert w.locator('strong').inner_text() == 'Warning:'
+    st = w.evaluate("e => { const c = getComputedStyle(e); return [c.borderTopWidth, c.borderTopStyle]; }")
+    lab = page.locator('#survPage label[for="cc-notes"]').evaluate("e => getComputedStyle(e).borderTopStyle")
+    assert st == ['2px', 'solid'] and lab == 'none', st
+
+
+def test_the_warning_and_save_lines_change_only_when_their_text_does(page, app_url):
+    boot(page, app_url, init="""
+      const set = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) { if (k === 'fk.commsCard' && window.__full) throw new DOMException('full', 'QuotaExceededError'); return set.call(this, k, v); };""")
+    field(page, 'Notes').fill(K32)
+    expect(page.locator('#cc-notesWarn')).to_contain_text(WARN)
+    page.evaluate("""window.__muts = 0; window.__full = true;
+      for (const s of ['#cc-notesWarn', '#survPage .cc-save'])
+        new MutationObserver(m => { window.__muts += m.length; }).observe(document.querySelector(s), { childList: true, characterData: true, subtree: true });""")
+    field(page, 'Notes').press('End')
+    page.keyboard.type(' ok now')
+    expect(page.locator('#survPage .cc-save')).to_contain_text('phone storage for Field Kit is full')
+    assert page.evaluate('window.__muts') == 1   # the storage-full line appeared once; the unchanged warning was left alone
+
+
+def test_a_new_warning_is_scrolled_above_the_tab_bar_with_the_keyboard_up(page, app_url):
+    page.set_viewport_size({'width': 360, 'height': 330})   # a phone with its keyboard open
+    boot(page, app_url)
+    for label in ('Notes', 'Primary', 'Meeting points'):
+        f = field(page, label)
+        f.click()
+        f.fill(K32)
+        page.wait_for_function("""id => { const w = document.getElementById(id).getBoundingClientRect(), bar = document.querySelector('.tabbar').getBoundingClientRect(),
+            top = document.querySelector('.top').getBoundingClientRect(); return w.height > 0 && w.bottom <= bar.top && w.top >= top.bottom; }""",
+                               arg=f.get_attribute('id') + 'Warn')
+        f.fill('')
+
+
+def test_the_page_leaves_room_below_the_last_line_for_the_tab_bar(page, app_url):
+    boot(page, app_url)
+    page.evaluate('scrollTo(0, document.documentElement.scrollHeight)')
+    gap = page.evaluate("""document.querySelector('.tabbar').getBoundingClientRect().top - document.querySelector('#survPage .cc-copy').getBoundingClientRect().bottom""")
+    assert gap >= 0
+
+
+def test_an_edit_in_another_tab_shows_here_without_losing_this_tabs_typing(page, app_url):
+    boot(page, app_url)
+    other = page.context.new_page()
+    other.goto(app_url + CC)
+    other.wait_for_function('window.FK && FK.survival && FK.survival.tools')
+    field(page, 'Notes').click()
+    page.keyboard.type('typing here')
+    field(other, 'Primary').fill('Radio from B')
+    field(other, 'Notes').fill('B notes')
+    expect(field(page, 'Primary')).to_have_value('Radio from B')   # not focused here: refreshed
+    expect(field(page, 'Notes')).to_have_value('typing here')       # focused here: kept
+    page.keyboard.type('!')
+    assert stored(page)['primary'] == 'Radio from B' and stored(page)['notes'] == 'typing here!'
+    field(other, 'Handheld channels').fill(K32)
+    expect(page.locator('#cc-handheldsWarn')).to_contain_text(WARN)   # a refreshed field is checked again
+    page.evaluate("FK.route.go('/survival')")   # leaving the card stops listening: a later edit elsewhere breaks nothing here
+    wait_hash(page, '#/survival')
+    field(other, 'Primary').fill('Later')
+    other.close()
+    page.evaluate("FK.route.go('/survival/tool/commscard')")
+    expect(field(page, 'Primary')).to_have_value('Later')
+
+
+def test_multi_line_fields_show_four_lines(page, app_url):
+    boot(page, app_url)
+    for label in ('Handheld channels', 'Check-in times', 'If someone goes silent', 'Meeting points', 'Notes'):
+        f = field(page, label)
+        assert f.get_attribute('rows') == '4', label
+        lh, inner = f.evaluate("e => { const c = getComputedStyle(e); return [parseFloat(c.lineHeight) || 1.2 * parseFloat(c.fontSize), e.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom)]; }")
+        assert inner >= 4 * lh - 1, (label, lh, inner)
 
 
 def test_a_stored_key_like_value_is_warned_on_opening(page, app_url):
@@ -194,11 +318,14 @@ def test_copy_sends_nothing_anywhere_else(page, app_url):
 
 @pytest.mark.parametrize('init', [CLIP_REFUSED, CLIP_NONE], ids=['refused', 'no-clipboard'])
 def test_copy_that_fails_says_so_and_shows_the_text_to_copy_by_hand(page, app_url, init):
+    page.set_viewport_size({'width': 360, 'height': 400})
     boot(page, app_url, init=init)
     field(page, 'Primary').fill('Radio ' + XSS)
     page.locator('#survPage').get_by_role('button', name='Copy', exact=True).click()
     expect(page.locator('#survPage .cc-copied')).to_contain_text('Couldn’t copy')
     expect(page.locator('#survPage .cc-out')).to_be_visible()
+    page.wait_for_function("""() => { const o = document.querySelector('#survPage .cc-out').getBoundingClientRect(),
+        bar = document.querySelector('.tabbar').getBoundingClientRect(); return o.height > 0 && o.bottom <= bar.top && o.top >= 0; }""")   # scrolled into view
     assert page.locator('#survPage .cc-out').inner_text() == 'Comms card\nPrimary: Radio ' + XSS
     assert page.locator('#survPage img').count() == 0
     field(page, 'Primary').fill('Changed')   # the shown text would be out of date
@@ -218,7 +345,7 @@ def test_copy_of_an_empty_card_copies_nothing_and_says_so(page, app_url):
 def test_every_field_and_button_is_at_least_48px_tall(page, app_url):
     boot(page, app_url)
     hs = page.evaluate("[...document.querySelectorAll('#survPage input, #survPage textarea, #survPage button')].map(e => [e.outerHTML.slice(0, 60), e.getBoundingClientRect().height])")
-    assert len(hs) >= len(FIELDS) + 2   # ten fields, the pin star and Copy
+    assert len(hs) >= len(FIELDS) + 2   # nine fields, the pin star and Copy
     assert [h for h in hs if h[1] < 48] == []
 
 
@@ -288,6 +415,15 @@ def test_the_card_is_in_a_backup_and_a_restore_brings_it_back(page, app_url, tmp
     wait_hash(page, CC)
     expect(field(page, 'Primary')).to_have_value('Radio')
     expect(field(page, 'Meeting points')).to_have_value('North gate\nOld barn')
+
+
+def test_the_restore_question_names_the_card(page, app_url, tmp_path):
+    boot(page, app_url)
+    path = tmp_path / 'pick.json'
+    path.write_text(json.dumps({'app': 'Field Kit', 'version': '7', 'saved': '2026-11-10T14:30:00.000Z', 'data': {'fk.pins': '[]'}}))
+    open_menu(page)
+    page.set_input_files('#bkFile', str(path))
+    expect(page.locator('#bkAsk')).to_contain_text('patient logs, the comms card and settings on this phone')
 
 
 def test_a_backup_without_a_card_clears_the_card_on_restore(page, app_url, tmp_path):

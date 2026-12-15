@@ -70,6 +70,7 @@
     { topic: 'radiation', hub: 's:surv-fallout-warning', protocols: ['radiation-decontamination', 'radiation-sickness'], checklists: ['fallout-shelter-kit'] },   // v7.4
     { topic: 'food', hub: 's:surv-food-power-out', protocols: [], checklists: ['pantry'] },   // v7.5
     { topic: 'land', hub: 's:surv-land-start', protocols: [], checklists: ['land-kit'], older: ['s:surv-traps-and-fishing', 's:surv-field-dressing-game', 's:surv-food-and-wild-plants'] },   // v7.7
+    { topic: 'comms', hub: 's:surv-comms-start', protocols: [], checklists: [] },   // v7.13
   ];
   // The index of the pack a document belongs to, or -1 for a document that is in none (those keep the old order, before every pack).
   const packOfTopic = (category, id) => PACKS.findIndex(k => k.topic === category && !(k.older || []).includes('s:' + id));

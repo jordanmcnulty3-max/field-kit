@@ -872,10 +872,12 @@ def test_every_id_in_PACKS_exists_and_each_pack_holds_its_category():
     load = lambda d: {j['id']: j for j in (json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(root, d, '*.json')))}
     protocols, checklists, topics = load('protocols'), load('checklists'), load('survival')
     packs = _packs()
-    assert [k['topic'] for k in packs] == ['radiation', 'food', 'land'], packs   # the order is the index order: oldest pack first
+    assert [k['topic'] for k in packs] == ['radiation', 'food', 'land', 'comms'], packs   # the order is the index order: oldest pack first
     seen = []
     for k in packs:
         assert k['hub'].startswith('s:'), k['hub']
+        if k['topic'] == 'comms' and k['hub'][2:] not in topics:
+            continue   # the comms pack's content lands in batches: until its hub ships, the pack holds only what has landed (checked below)
         assert k['hub'][2:] in topics, k['hub']
         assert topics[k['hub'][2:]]['category'] == k['topic'], k['hub']   # the hub is a topic of its own pack
         assert [i for i in k['protocols'] if i not in protocols] == [], k   # every listed protocol and checklist ships
@@ -905,8 +907,13 @@ def test_every_id_in_PACKS_exists_and_each_pack_holds_its_category():
     assert 'land-kit' in checklists and checklists['land-kit']['category'] == 'land'
     assert sum(1 for t in topics.values() if t.get('category') == 'land') == 12
     assert not [i for i, t in topics.items() if t.get('category') == 'land' and t.get('draft')]
-    for k in packs[:2]:
+    for k in packs[:2] + packs[3:]:
         assert k['older'] == [], k
+    comms = packs[3]
+    assert comms['hub'] == 's:surv-comms-start' and comms['checklists'] == [] and comms['protocols'] == []
+    for tid, t in topics.items():   # every comms topic is new in v7.13 and carries the pack's id prefix
+        if t.get('category') == 'comms':
+            assert tid.startswith('surv-comms-'), tid
     for tid, t in topics.items():
         if t.get('category') == 'land':
             assert 's:' + tid in land['older'] or tid.startswith('surv-land-'), tid

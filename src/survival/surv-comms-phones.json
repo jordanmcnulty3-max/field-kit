@@ -11,7 +11,7 @@
     "busy network",
     "offline maps"
   ],
-  "summary": "Text rather than call: a text may get through when a call will not. Limit calls and don’t keep redialing. Charge everything while you can and use power-saving modes. Wireless Emergency Alerts are free and need no sign-up, but only reach a phone near a working tower. Save maps for offline use before you need them.",
+  "summary": "Text rather than call: a text may get through when a call will not. Limit calls and don’t keep redialing. Charge everything while you can and use power-saving modes, but turn the phone back on at check-in times. Wireless Emergency Alerts are free and need no sign-up, but only reach a phone that is on, out of airplane mode and near a working tower. Save maps for offline use before you need them.",
   "sections": [
     {
       "h": "Before it happens",
@@ -61,6 +61,7 @@
           "list": [
             "Switch phones and devices to power-saving modes and turn them off when not in use (FCC).",
             "Lower the screen brightness, use airplane mode and close apps you aren’t using (US Department of Energy, as given in Radio batteries and charging).",
+            "A phone that is switched off or in airplane mode gets no alerts (FCC). Turn it back on, or take it out of airplane mode, at each check-in time, and keep the battery or hand-crank radio for alerts in between (this app’s suggestion).",
             "If the phone runs a Meshtastic radio, check Bluetooth is still on after airplane mode (Radio batteries and charging).",
             "Charge from a car only as Radio batteries and charging says, and read Carbon monoxide first."
           ]
@@ -84,9 +85,14 @@
             "They are free, and you don’t need to sign up (FCC).",
             "An alert looks like a text, with its own sound and vibration, but it is not a text message (FCC).",
             "A phone gets them only when it is near, and served by, a tower of a carrier that takes part in WEA, and not while roaming on a network that doesn’t (FCC).",
+            "A phone that is switched off or in airplane mode gets no alerts (FCC).",
             "Carriers may let you block all but National Alerts. National Alerts, from the President or FEMA’s Administrator, can’t be blocked (FCC).",
             "With no working tower nearby, no alert can reach the phone: keep a battery or hand-crank radio too (Get ready for fallout)."
           ]
+        },
+        {
+          "link": "s:surv-comms-news",
+          "label": "News from outside"
         }
       ]
     },
@@ -126,7 +132,7 @@
     },
     {
       "name": "FCC Consumer and Governmental Affairs Bureau, Wireless Emergency Alerts (consumer guide, undated; mentions the October 4, 2023 national test)",
-      "used": "Alerts free, no sign-up; text-like message with a unique attention signal and vibration, not a text message; received near and served by a tower of a participating carrier; not received where the provider does not offer WEA or when roaming on a network that does not support it; carriers may allow blocking all but National Alerts, which come from the President or the FEMA Administrator and cannot be blocked"
+      "used": "Alerts free, no sign-up; text-like message with a unique attention signal and vibration, not a text message; received near and served by a tower of a participating carrier; not received where the provider does not offer WEA or when roaming on a network that does not support it; carriers may allow blocking all but National Alerts, which come from the President or the FEMA Administrator and cannot be blocked; to receive a WEA the handset must be switched on and not on airplane mode"
     },
     {
       "name": "FCC, Wireless Emergency Alerts (WEA) guide (web page, last updated July 31, 2019)",
@@ -141,10 +147,9 @@
       "used": "Saving maps for offline use while online; saved maps work with no signal; pages, tools and the Comms card need no network"
     },
     {
-      "name": "Get ready for fallout, Radio batteries and charging, Meshtastic radios: strengths and limits (other topics in this app)",
-      "used": "Several ways to get alerts (Ready.gov), quoted word for word; the battery or hand-crank radio; screen brightness, airplane mode and closing apps (US Department of Energy); Bluetooth after airplane mode; car charging; Meshtastic text and positions without a phone network"
+      "name": "Get ready for fallout, Radio batteries and charging, Meshtastic radios: strengths and limits, News from outside (other topics in this app)",
+      "used": "Several ways to get alerts (Ready.gov), quoted word for word; the battery or hand-crank radio; screen brightness, airplane mode and closing apps (US Department of Energy); Bluetooth after airplane mode; car charging; Meshtastic text and positions without a phone network; more on radios for news and alerts"
     }
   ],
-  "reviewed": "2026-12-15",
-  "draft": true
+  "reviewed": "2026-12-15"
 }

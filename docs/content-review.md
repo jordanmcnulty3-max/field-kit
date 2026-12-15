@@ -9175,7 +9175,8 @@ The fetch budget for the session ran out during research; what was not opened is
 - CISA-EMPG: CISA / National Coordinating Center for Communications (NCCIC), Electromagnetic Pulse (EMP) Protection and Resilience
   Guidelines for Critical Infrastructure and Equipment, version 2.2, February 5, 2019:
   https://www.cisa.gov/sites/default/files/publications/19_0307_CISA_EMP-Protection-Resilience-Guidelines.pdf (first 100,000 of 120,000
-  characters read)
+  characters read by the writer; the last 20,000 read in the fix round, so all of the stored text is now read: it ends mid-sentence on
+  p. 35 at "For small electronics that are spares or backups, you can put the")
 - FEMA-PG3: FEMA, Planning Guidance for Response to a Nuclear Detonation, third edition (2022; record of change June 12, 2023):
   https://www.fema.gov/sites/default/files/documents/fema_nuc-detonation-planning-guide.pdf (Section 1.8, pp. 40-41; p. 15; p. 43)
 - CDC-FAQ: CDC, Frequently Asked Questions about Radiation Emergencies (last reviewed April 19, 2022; updated April 12, 2024):
@@ -9270,9 +9271,10 @@ The fetch budget for the session ran out during research; what was not opened is
   review yearly (FEMA-FCP "Review, update and practice your Family Emergency Communication Plan at least once a year").
 - "Keep it to yourselves": Signal for rescue sentence quoted word for word.
 - doFirst: items 1 and 5 CISA-PACE and FEMA-FCP as above; 2 FEMA-FCP; 3 and 4 point to pages.
-- Links: every comms topic in this worktree by exact title, and u:commscard "Comms card". Left out because the pages are not in this
-  worktree (the validator rejects unknown links): s:surv-comms-handhelds, s:surv-comms-channel-plan, s:surv-comms-news,
-  s:surv-comms-procedure (Batch B). The gear table names "the handheld radio pages in this category" without a link.
+- Links: every comms topic by exact title, and u:commscard "Comms card". When written, the four Batch B pages (s:surv-comms-handhelds,
+  s:surv-comms-channel-plan, s:surv-comms-news, s:surv-comms-procedure) were not in the worktree and were left out. Since the merge
+  (cad9da8) the "Everything in Comms" list links them, and in the fix round the gear table names and links them by title (see "Fix
+  round (2026-12-15)" below).
 
 ### The group’s comms plan (`surv-comms-group-plan`, new; owner of check-in practice)
 
@@ -9459,6 +9461,117 @@ Every EMP claim on the page, with its source:
 - Unplugging antenna lines from spares (CISA-EMPG) against "never switch a radio on without its antenna" (Meshtastic, via How far radios
   reach): both kept, in order (store unplugged and off; antenna back on before switching on).
 - The Comms card has a "Meshtastic channel name" field; Set up the private channel (Batch A) says "Never type the channel key or the
-  channel name into the Comms card". This batch does not mention the channel name; logged for Jordan (D253).
+  channel name into the Comms card". This batch does not mention the channel name; logged for Jordan (D253). Fix round: the field is
+  gone and the group plan's warn now names the channel name too; D253 closed.
 - Meshtastic radios: strengths and limits still says "is in Range and repeaters" in its "What it can’t do" list after the retitle to "How
   far radios reach" (Batch A text, not edited here; for Task 7). Fixed in the Batch A fix round.
+
+## Fix round (2026-12-15)
+
+Against the independent review of Batch C (no Critical, 6 Important, 8 Minor). Every Important and Minor finding is fixed; the calls
+made are in `docs/v7.13-rulings.md`, "Task 4 fix round". `draft` is removed from all six topics. Every page below was re-opened this
+round with WebSearch, then WebFetch of the URL exactly as the search returned it (one archive.org redirect, returned by the fetch tool
+itself, followed as before). The shared fetch budget ran out once (403) and refilled; nothing was left unopened for want of it.
+
+Sources re-opened this round (name, URL):
+
+- CISA-EMPG, characters 100,000 to the end:
+  https://www.cisa.gov/sites/default/files/publications/19_0307_CISA_EMP-Protection-Resilience-Guidelines.pdf. Heading "3. LEVEL 1
+  EMP GUIDELINES", "Level 1: Lowest cost; longer mission outages permitted.", p. 35: "Battery packs should be removed from small
+  electronics" / "as these batteries can work in conjunction with EMP to provide damaging energy into equipment circuits."; "For wireless
+  devices such as cell phones and other battery operated devices" / "(like portable radios and walkie-talkies), you should turn them off
+  and unplug them from any charging station or adapter."; step 2 "Use a power surge protector device (SPD) that provides fire
+  protection." (not used: for equipment that stays plugged in); "3. Use heavy-duty aluminum foil or inexpensive Faraday bags/cases." /
+  "For small electronics that are spares or backups, you can put the" (the stored text ends there: no how-to for foil or bags can be
+  read); "Use battery operated AM/FM/NOAA radios to receive alerts from the Emergency Alert System (EAS)" (p. 35).
+- FCC-WEA PDF: https://www.fcc.gov/sites/default/files/Wireless_Emergency_Alerts_wea.pdf (the search first returned
+  https://Fcc.gov/sites/default/files/Wireless_Emergency_Alerts_wea.pdf, which failed with a client error; a second search returned the
+  www URL). Title "Wireless Emergency Alerts", FCC Consumer and Governmental Affairs Bureau. "To receive a WEA message, your handset must
+  be WEA-capable, switched on, not on "airplane mode,""; "Your device must be turned on."; "Your device must not be on "airplane
+  mode.""
+- FEMA-FCP: https://www.weather.gov/media/ilx/Hydro/FSAW/family-emergency-communication-plan.pdf (FEMA P-1094, Catalog No. 17166-2,
+  "July 201"). "identify someone outside of your community or State who can act as a central point of contact"; "help your household
+  reconnect in a disaster"; "it may be easier to make a long distance phone call than to call across town"; "because local phone lines
+  can be jammed"; "You will want to let others know you are safe and where you are."; "Have each person practice sending a text message
+  or calling your out-of-town contact".
+- FM6-02.53: searched URL https://archive.org/download/MManuals/Fm6-02-53TacticalRadioOperations.pdf, returned by the fetch tool as a
+  redirect to https://ia601500.us.archive.org/28/items/MManuals/Fm6-02-53TacticalRadioOperations.pdf. Para 3-36 sits under the heading
+  "IMPROVED HIGH FREQUENCY RADIOS": "The IHFR is a SC, modular designed radio." ... "However, the radio" "is the most detectable means of
+  electronic communications": the subject is that HF radio, so the superlative is dropped from the page (review I-6). Para 4-7: "Using
+  lower power is particularly important at major command posts (CPs), which operate in multiple networks."; "all members of the network
+  operate on the minimum power necessary to maintain reliable communications."; "The ultimate goal is to reduce the electronic signature
+  at the CPs." The fetch read para 4-7 on p. 4-1; the writer's record said p. 4-2. The page cites the paragraph number only.
+- FEMA-PG3: https://www.fema.gov/sites/default/files/documents/fema_nuc-detonation-planning-guide.pdf. Page numbers checked (review M-7):
+  in the stored text each printed page number stands on its own line after the running header "Planning Guidance for Response to a
+  Nuclear Detonation, Third Edition" and before that page's text (Section 1, "1. Nuclear Detonation Impacts", follows the line "13",
+  as the contents give it). Read that way: "within a few miles" p. 15; "EMP from a low-altitude detonation is generally limited to a
+  Source Region EMP" p. 40; "Temporary (hours to days) power outages may extend tens of miles beyond the blast damage area" p. 40;
+  "plugged into wall sockets up to 9 miles away" p. 41; "AM/FM radio is best" and "uncertainty about what would occur" p. 43. The
+  record's pages stand; the review's p. 14 and p. 40 read each number as the foot of the page before. The source line (pages 15, 40,
+  41 and 43) is unchanged.
+- EMPC-2004: https://apps.dtic.mil/sti/tr/pdf/ADA484497.pdf, p. 16, "Conducting Research and Development": "Very little research and
+  development addressing EMP-related system response protection and recovery issues" "has been done for more than a decade." The page
+  now says "for more than a decade" (review M-7).
+- CISA-PACE: https://cybersecurity.gov/sites/default/files/2023-05/23_0426_ncswic_PACE-Plan_508.pdf, p. 2: "listing email, Facebook, and
+  texting as three levels of the plan are of no value" / "if they depend on the same device and communications path, i.e., cellular
+  data."; "The same communications path or method should never be used more than once." The hub now says "the same phone or network"
+  (review M-8).
+- UTAH: https://beready.utah.gov/?p=4067: lost at night, shine a flashlight up at passing aircraft; "flash a repeated series of three
+  flashes to call for help as well". The page now says "At night, to call for help, flash ..." (review M-3).
+- FM21-60: https://dn720307.ca.archive.org/0/items/fm21_60/fm21_60_text.pdf, ASSEMBLE (index 2-30): "Raise the arm vertically overhead,
+  palm to the front, and wave in large, horizontal circles," and "NOTE: Signal is normally followed by the signaler pointing to the
+  assembly or rally site." The page now says "Assemble or rally" and adds "Then point to where to gather." (review M-4).
+
+Finding by finding:
+
+- I-1 (EMP, CISA p. 35): "Protect spares" now has CISA's small-electronics steps: battery packs out of spare small electronics where the
+  battery comes out (with CISA's reason), phones, portable radios and walkie-talkies not in use switched off and off the charger, and a
+  battery-operated AM/FM/NOAA radio for alerts. Foil: CISA's "heavy-duty aluminum foil or inexpensive Faraday bags or cases" for small
+  spares. The no-how-to paragraph now says the copy of CISA's guide stops just as it starts to say how. The Meshtastic line: switched off
+  and off the charger, battery out if it comes out. No Batch A page says whether the ThinkNode M1's battery comes out, so the page says
+  "if the battery comes out". Summary: "off the charger", "take batteries out of spare small electronics where they come out". Link to
+  News from outside added. Source line now names page 35.
+- I-2 (phones and airplane mode): Wireless Emergency Alerts gains "A phone that is switched off or in airplane mode gets no alerts
+  (FCC)."; Save battery and the group plan's listening times gain the same, plus "Turn it back on, or take it out of airplane mode, at
+  each check-in time, and keep the battery or hand-crank radio for alerts in between (this app's suggestion)" (D263). The phones summary
+  says alerts reach "a phone that is on, out of airplane mode and near a working tower", and to turn the phone back on at check-in times.
+- I-3 (channel name): the group plan's warn now reads "Never put the channel key, the channel name or a password on the Comms card, on
+  paper, in a note or in a message (this app's rule, from Set up the private channel and share it by QR)", then the card's standing
+  line quoted as before. A link to Set up the private channel is added. D253 closed.
+- I-4 (out-of-town contact): "Write it down" gains the out-of-town contact with FEMA's reason (local lines jammed; long distance may get
+  through), to be written in Notes on the Comms card (the card has no field for it); practising a call or text to the contact (FEMA);
+  a "goes silent" step "Ask the out-of-town contact whether they have heard from them: the contact is there to help the group find each
+  other again (FEMA)"; the doFirst and summary name it. The hub's "Before anything happens" step and its gear row name it. It agrees
+  with Get ready for fallout's out-of-state contact (Ready.gov); FEMA's words are "outside of your community or State" (D262).
+- I-5 (goes silent): the map step is marked "(Android, in Chrome only: Meshtastic radios: strengths and limits)", with a link. No Batch A
+  page says where an iPhone user sees when a radio was last heard, so nothing is said. New step: "If the group never agreed how long to
+  wait before going to look, agree it now, together, and write it on the Comms card under If someone goes silent (this app's
+  suggestion)" (the card's field label is "If someone goes silent"); D252 stays open for the number. New list "If you are the one cut
+  off": keep trying each way in order at the check-in and listening times (CISA), phone back on then (D263); call or text the
+  out-of-town contact (FEMA); meeting point at the agreed time and a note with the time (D256); during a fallout warning, get inside and
+  stay inside at least 24 hours (Fallout warning: Ready.gov, CDC) and don't travel until How long to stay in says it is safe.
+- I-6 (Radio discipline): "the most detectable means" is gone from the summary and "Why it matters". Now: "Radio signals can be
+  intercepted, and armies keep units whose job is to intercept radio traffic and find where it comes from (US Army FM 6-02.53, 2009)"
+  (para 4-4). "Keep it short" cites para 4-7: minimum power for reliable communication, to reduce the electronic signature. Source line
+  now names paragraphs 4-4 and 4-7 only.
+- M-1: the hub's gear table names Handheld radios: FRS, GMRS, MURS, CB and ham, A channel plan for handhelds and Talking on the radio,
+  with link blocks, and the battery radio row points to News from outside (linked). "Before anything happens" gains "Agree the group's
+  handheld channels and write them on the Comms card under Handheld channels (A channel plan for handhelds)". Radio discipline's open
+  channel now cites A channel plan for handhelds ("No FRS, GMRS or CB channel belongs to anyone, and anyone on the same channel can hear
+  you, whatever privacy code they use", eCFR and Garmin as given there) instead of "this app's caution", and links it, Handheld radios
+  and Talking on the radio. Phones links News from outside under Wireless Emergency Alerts. "Talking by voice ... (this app's summary)"
+  stays: no Batch B page says "voice" in so many words.
+- M-2: this record's hub link note, rulings Task 4 item 4 and D251's note are updated.
+- M-3, M-4, M-7, M-8: as above.
+- M-5: the meeting-point Marker line adds "Leave Share with teammates off for these Markers (a new Marker starts with it off): meeting
+  points are agreed face to face or on paper (Radio discipline)". "Share with teammates" is the switch's label (`src/shell.html`); a new
+  marker starts with it off (`src/tac-markers.js`). Link to Radio discipline added.
+- M-6: the home radio line now states the trade-off from sourced text (a radio that is on sends its position every 15 minutes or at least
+  once an hour with smart broadcast off, Radio set-up and housekeeping; a signal can show roughly where it comes from, Radio
+  discipline), says a radio left on at home can point to where the group lives, and labels the app's choice: on at home for the
+  listening times and when the group is apart and needs it to pass messages on, otherwise off (D251).
+
+Searches checked on screen at 360 x 640 after the fix: the 123 pinned first fives are unchanged (`tests/test_search.py` passes).
+"signal" shows Signal for rescue, Signals within the group, SOS light first to third. Unpinned searches that moved: "contact" (the group
+plan enters fourth; Eye injury leaves fifth place), "town" (the group plan enters second; Latrines leaves fifth place), "airplane" (the
+group plan enters second, after Phones).

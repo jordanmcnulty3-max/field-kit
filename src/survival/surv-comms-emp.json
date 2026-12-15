@@ -11,7 +11,7 @@
     "protect electronics",
     "spare electronics"
   ],
-  "summary": "An EMP is a surge of energy from a nuclear explosion that can damage electronics. Things plugged in, or connected to long wires and antennas, are most at risk; small devices with no cables are more likely to keep working, but no source promises any device will. Keep spares unplugged, switched off and wrapped in aluminum foil or in a Faraday container, keep a battery or hand-crank radio, and keep the plan on paper. Nobody knows for sure what a real EMP would do to modern electronics.",
+  "summary": "An EMP is a surge of energy from a nuclear explosion that can damage electronics. Things plugged in, or connected to long wires and antennas, are most at risk; small devices with no cables are more likely to keep working, but no source promises any device will. Keep spares unplugged, switched off, off the charger and wrapped in aluminum foil or in a Faraday container, take batteries out of spare small electronics where they come out, keep a battery or hand-crank radio, and keep the plan on paper. Nobody knows for sure what a real EMP would do to modern electronics.",
   "sections": [
     {
       "h": "What it is",
@@ -63,16 +63,26 @@
           "list": [
             "Unplug power, data and antenna lines from spare equipment where you can.",
             "Turn off equipment that can’t be unplugged and isn’t being used.",
-            "Wrap spare electronics in aluminum foil, or put them in Faraday containers."
+            "Wrap spare electronics in aluminum foil, or put them in Faraday containers. For small spares, CISA names heavy-duty aluminum foil or inexpensive Faraday bags or cases."
           ]
         },
         {
-          "p": "No source opened says how to make or test a Faraday container, or how well foil works, so this app gives no figures or instructions for them."
+          "p": "For small electronics, CISA adds (CISA EMP guidelines, 2019):"
+        },
+        {
+          "list": [
+            "Take battery packs out of spare small electronics where the battery comes out: batteries can work with an EMP to carry damaging energy into the circuits.",
+            "Keep phones, portable radios and walkie-talkies you aren’t using switched off and off the charger.",
+            "Keep a battery-operated AM/FM/NOAA radio to hear emergency alerts."
+          ]
+        },
+        {
+          "p": "The copy of CISA’s guide opened stops just as it starts to say how to use the foil or bags, and no other source opened says how to make or test a Faraday container, or how well foil works, so this app gives no figures or instructions for them."
         },
         {
           "list": [
             "Spares worth keeping this way: a spare radio, a battery or hand-crank radio for news, and their batteries and charging cables (this app’s suggestion). Keep the battery or hand-crank radio as Get ready for fallout says.",
-            "Store a Meshtastic radio switched off. Put its antenna back on before you switch it on: a radio switched on without its antenna can be damaged (How far radios reach)."
+            "Store a Meshtastic radio switched off and off the charger, with its battery out if the battery comes out (CISA EMP guidelines, 2019). Put its antenna back on before you switch it on: a radio switched on without its antenna can be damaged (How far radios reach)."
           ]
         },
         {
@@ -82,6 +92,10 @@
         {
           "link": "s:surv-comms-range",
           "label": "How far radios reach"
+        },
+        {
+          "link": "s:surv-comms-news",
+          "label": "News from outside"
         }
       ]
     },
@@ -108,7 +122,7 @@
         {
           "list": [
             "When the EMP Commission began its work, only limited EMP testing had been done on modern electronics; it sponsored some testing, and its test equipment did not fully reproduce a real EMP (EMP Commission, 2008).",
-            "Very little research had been done on protecting systems from EMP and recovering them (EMP Commission, 2004).",
+            "Very little research on protecting systems from EMP and recovering them had been done for more than a decade (EMP Commission, 2004).",
             "FEMA’s planners say there is uncertainty about what would happen if a nuclear device exploded in a modern US city (FEMA, 2022).",
             "Extreme solar storms are rare, which limits the data for predicting them (CISA).",
             "So nobody can say for sure whether a particular phone, radio or car would keep working (this app’s caution)."
@@ -127,8 +141,8 @@
       "used": "EMPs associated with high-altitude nuclear detonations; effects from highly local to regional to continental; the grid, communications equipment, water and wastewater systems and transportation; any electronics system not protected; extreme geomagnetic disturbances damaging power systems and satellites; the rarity of extreme events limits data for prediction"
     },
     {
-      "name": "CISA (National Coordinating Center for Communications), Electromagnetic Pulse (EMP) Protection and Resilience Guidelines for Critical Infrastructure and Equipment, version 2.2 (February 5, 2019), Table 1 (page iii) and page 13",
-      "used": "Level 1: unplug power, data and antenna lines from spare equipment where feasible; turn off equipment not in use that cannot be unplugged; wrap spare electronics with aluminum foil or put them in Faraday containers. Cables act as antennas; small electronics without cables, such as cell phones and land mobile radios, relatively resilient but their supporting infrastructures are not; small devices can be disrupted, particularly if on or charging"
+      "name": "CISA (National Coordinating Center for Communications), Electromagnetic Pulse (EMP) Protection and Resilience Guidelines for Critical Infrastructure and Equipment, version 2.2 (February 5, 2019), Table 1 (page iii), page 13 and page 35",
+      "used": "Level 1: unplug power, data and antenna lines from spare equipment where feasible; turn off equipment not in use that cannot be unplugged; wrap spare electronics with aluminum foil or put them in Faraday containers. Cables act as antennas; small electronics without cables, such as cell phones and land mobile radios, relatively resilient but their supporting infrastructures are not; small devices can be disrupted, particularly if on or charging; Level 1 for small electronics: remove battery packs from small electronics, as batteries can work with EMP to put damaging energy into circuits; turn off wireless devices such as cell phones, portable radios and walkie-talkies and unplug them from any charging station or adapter; heavy-duty aluminum foil or inexpensive Faraday bags or cases for small spares and backups; battery-operated AM/FM/NOAA radios to receive alerts from the Emergency Alert System"
     },
     {
       "name": "FEMA, Planning Guidance for Response to a Nuclear Detonation, third edition (2022; record of change June 12, 2023), pages 15, 40, 41 and 43",
@@ -136,17 +150,16 @@
     },
     {
       "name": "Report of the Commission to Assess the Threat to the United States from Electromagnetic Pulse (EMP) Attack, Volume 1: Executive Report (2004), pages 4, 16, 28 and 37",
-      "used": "High-altitude EMP from a warhead detonated at about 40 to 400 kilometers; not reported in the scientific literature to have direct effects on people at the levels of interest; very little research on protection and recovery; radios connected to antennas or long conductors subject to substantial damage, those not connected likely to be operable; temporary and in some cases unrecoverable engine shutdown in cars and trucks"
+      "used": "High-altitude EMP from a warhead detonated at about 40 to 400 kilometers; not reported in the scientific literature to have direct effects on people at the levels of interest; very little research on protection and recovery for more than a decade; radios connected to antennas or long conductors subject to substantial damage, those not connected likely to be operable; temporary and in some cases unrecoverable engine shutdown in cars and trucks"
     },
     {
       "name": "Report of the Commission to Assess the Threat to the United States from Electromagnetic Pulse (EMP) Attack: Critical National Infrastructures (April 2008), Preface and chapter 1",
       "used": "Only limited EMP vulnerability testing had been done for modern electronic systems; the Commission sponsored illustrative testing; the simulator did not completely replicate a threat-level EMP"
     },
     {
-      "name": "Fallout warning, Get ready for fallout, How far radios reach (other topics in this app)",
-      "used": "What to do first near a nuclear explosion; the battery or hand-crank radio to keep; never switch a radio on without its antenna (Meshtastic, as given there)"
+      "name": "Fallout warning, Get ready for fallout, How far radios reach, News from outside (other topics in this app)",
+      "used": "What to do first near a nuclear explosion; the battery or hand-crank radio to keep; never switch a radio on without its antenna (Meshtastic, as given there); more on news radios"
     }
   ],
-  "reviewed": "2026-12-15",
-  "draft": true
+  "reviewed": "2026-12-15"
 }

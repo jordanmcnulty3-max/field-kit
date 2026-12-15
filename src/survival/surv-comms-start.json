@@ -13,7 +13,7 @@
   ],
   "summary": "Agree four ways to reach each other, in order: primary, alternate, contingency and emergency (PACE), so that when one fails the next still works. Write them on the Comms card and on paper. Phones while the networks work; Meshtastic radios for text with no network; handheld radios for voice; a battery or hand-crank radio for news; whistles, lights, hand signals, notes and meeting points when nothing else works. Every page in this category is linked at the end.",
   "doFirst": [
-    "Agree four ways to reach each other, in order (PACE, below), and make sure no two of them rely on the same network (CISA).",
+    "Agree four ways to reach each other, in order (PACE, below), and make sure no two of them rely on the same phone or network (CISA).",
     "Fill in the Comms card on each phone, and make a paper copy for each person to carry (FEMA).",
     "Agree check-in times, what to do when someone goes silent, and meeting points: The group’s comms plan.",
     "Before anyone relies on a Meshtastic radio, set up the group’s private channel on every radio.",
@@ -133,12 +133,12 @@
               [
                 "Handheld radio",
                 "Talking by voice, radio to radio (this app’s summary)",
-                "Which ones need a licence, and the group’s channels, are on the handheld radio pages in this category"
+                "Which ones need a licence: Handheld radios: FRS, GMRS, MURS, CB and ham. The group’s channels: A channel plan for handhelds. How to talk: Talking on the radio"
               ],
               [
                 "Battery or hand-crank radio",
                 "News and warnings from outside: it keeps working when other ways of getting news fail (Ready.gov, quoted in Get ready for fallout)",
-                "CDC prefers a NOAA weather radio. Keep extra batteries with it (Get ready for fallout)"
+                "CDC prefers a NOAA weather radio. Keep extra batteries with it (Get ready for fallout). See News from outside"
               ],
               [
                 "Whistle, light, hand signals",
@@ -148,10 +148,26 @@
               [
                 "Notes and meeting points",
                 "When nothing else works",
-                "See The group’s comms plan"
+                "See The group’s comms plan, which also has the out-of-town contact (FEMA)"
               ]
             ]
           }
+        },
+        {
+          "link": "s:surv-comms-handhelds",
+          "label": "Handheld radios: FRS, GMRS, MURS, CB and ham"
+        },
+        {
+          "link": "s:surv-comms-channel-plan",
+          "label": "A channel plan for handhelds"
+        },
+        {
+          "link": "s:surv-comms-procedure",
+          "label": "Talking on the radio"
+        },
+        {
+          "link": "s:surv-comms-news",
+          "label": "News from outside"
         },
         {
           "link": "s:surv-fallout-get-ready",
@@ -166,11 +182,16 @@
           "steps": [
             "Agree the group’s four ways, in order, and write them on the Comms card on each phone.",
             "Make copies of the plan for each person to carry in a wallet, backpack or purse, and post one at home in a central place, such as the refrigerator (FEMA).",
+            "Agree the group’s handheld channels and write them on the Comms card under Handheld channels (A channel plan for handhelds).",
             "Set up the private channel on every Meshtastic radio before anyone relies on them.",
-            "Agree check-in times, what to do when someone goes silent, and meeting points (The group’s comms plan).",
+            "Agree check-in times, an out-of-town contact, what to do when someone goes silent, and meeting points (The group’s comms plan).",
             "Fully charge phones, batteries and portable chargers (FCC), and keep them charged.",
             "Review, update and practise the plan at least once a year (FEMA)."
           ]
+        },
+        {
+          "link": "s:surv-comms-channel-plan",
+          "label": "A channel plan for handhelds"
         },
         {
           "link": "s:surv-comms-private-channel",
@@ -267,11 +288,11 @@
   "sources": [
     {
       "name": "CISA (SAFECOM and NCSWIC): Leveraging the PACE Plan into the Emergency Communications Ecosystem; Set Your PACE flyer; PACE flyer (all undated)",
-      "used": "What PACE stands for; primary the best and intended method, day to day; alternate another common but less optimal method, the backup; contingency not as fast, convenient or reliable but accomplishes the task, used when primary and alternate have failed; emergency the last resort, may cause delays, used when nothing else works; the same path never used more than once, redundant communications cannot rely on an impacted method, the cellular data example; move level by level on confirmed failure with trigger points set in advance; practise the plan, training and exercises find issues"
+      "used": "What PACE stands for; primary the best and intended method, day to day; alternate another common but less optimal method, the backup; contingency not as fast, convenient or reliable but accomplishes the task, used when primary and alternate have failed; emergency the last resort, may cause delays, used when nothing else works; the same path never used more than once, redundant communications cannot rely on an impacted method, the example of email, social media and texting that are of no value if they depend on the same device and cellular data; move level by level on confirmed failure with trigger points set in advance; practise the plan, training and exercises find issues"
     },
     {
       "name": "FEMA, Family Emergency Communication Plan (FEMA P-1094; copy hosted by the National Weather Service)",
-      "used": "A text message may get through when a phone call will not; copies of the plan for each member to carry in a wallet, backpack or purse; a copy posted in a central place such as the refrigerator; review, update and practise at least once a year"
+      "used": "A text message may get through when a phone call will not; copies of the plan for each member to carry in a wallet, backpack or purse; a copy posted in a central place such as the refrigerator; review, update and practise at least once a year; an out-of-town contact as a central point of contact"
     },
     {
       "name": "FCC, Communicating During an Emergency (Consumer Connections, June 2018)",
@@ -282,10 +303,9 @@
       "used": "A whistle carries much further than a human voice"
     },
     {
-      "name": "Meshtastic radios: strengths and limits, Get ready for fallout, Signal for rescue, and the other topics linked here (in this app)",
+      "name": "Meshtastic radios: strengths and limits, Get ready for fallout, Signal for rescue, Handheld radios: FRS, GMRS, MURS, CB and ham, A channel plan for handhelds, Talking on the radio, News from outside, and the other topics linked here (in this app)",
       "used": "Text and positions with no cell service or internet, no voice, a phone connected most often by Bluetooth, private only with a private primary channel (Meshtastic, as given there); the battery or hand-crank radio, NOAA weather radio and extra batteries (Ready.gov and CDC, as given there); the hostile-situation sentence quoted word for word"
     }
   ],
-  "reviewed": "2026-12-15",
-  "draft": true
+  "reviewed": "2026-12-15"
 }

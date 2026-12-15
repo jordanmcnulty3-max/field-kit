@@ -55,7 +55,7 @@
       "blocks": [
         {
           "list": [
-            "At night, flash a light in a repeated series of three (Be Ready Utah).",
+            "At night, to call for help, flash a light in a repeated series of three (Be Ready Utah).",
             "SOS is three short, three long, three short: a series of threes (Be Ready Utah).",
             "Field Kit’s SOS light flashes the phone’s screen in SOS, or keeps it on as a steady light. It warns: “A flashing screen can be seen from far away and gives away your position.” (Field Kit)"
           ]
@@ -92,8 +92,8 @@
                 "Point toward the person, then beckon: hold the arm horizontally to the front, palm up, and move the hand toward your body."
               ],
               [
-                "Assemble or rally (gather here)",
-                "Raise the arm vertically overhead, palm to the front, and wave it in large horizontal circles."
+                "Assemble or rally",
+                "Raise the arm vertically overhead, palm to the front, and wave it in large horizontal circles. Then point to where to gather."
               ],
               [
                 "Disregard (as you were)",
@@ -125,7 +125,7 @@
   "sources": [
     {
       "name": "Be Ready Utah (State of Utah), Emergency Signaling",
-      "used": "A whistle carries much further than a human voice and takes much less effort than shouting; as long as you can breathe you can blow a whistle; at night, flash a light in a repeated series of three; SOS is three dots, three dashes, three dots, a series of threes; practise signalling, then teach others how and when to use it"
+      "used": "A whistle carries much further than a human voice and takes much less effort than shouting; as long as you can breathe you can blow a whistle; if lost at night, flash a light in a repeated series of three (at passing aircraft); SOS is three dots, three dashes, three dots, a series of threes; practise signalling, then teach others how and when to use it"
     },
     {
       "name": "Boat Ed (Kalkomey, state-delegated boating education), paddlesports course, Whistle Signals",
@@ -133,7 +133,7 @@
     },
     {
       "name": "US Army FM 21-60, Visual Signals (September 30, 1987), chapter 2, figures 2-4, 2-7, 2-30, 2-31 and 2-63 (text only)",
-      "used": "Halt, freeze, join me or follow me, assemble, and disregard previous command (as you were), each in the manual’s words"
+      "used": "Halt, freeze, join me or follow me, assemble, and disregard previous command (as you were), each in the manual’s words; for assemble or rally, the signaler normally then points to the assembly or rally site"
     },
     {
       "name": "CDC, What to Do to Evacuate in a Chemical Emergency (June 10, 2026)",
@@ -144,6 +144,5 @@
       "used": "Three of anything is a distress signal and the hostile-situation sentence, quoted word for word; three whistle blasts; the SOS light’s flashing and steady modes and its warning, quoted word for word"
     }
   ],
-  "reviewed": "2026-12-15",
-  "draft": true
+  "reviewed": "2026-12-15"
 }

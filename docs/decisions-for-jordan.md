@@ -1608,7 +1608,7 @@ round); three say the steps have not yet been tried on the group's radios.
    it on the Comms card. Say if you would rather the app named it.
 
 
-Comms pack (v7.13), plan, signals and hardening: numbers 250 to 261. All six pages are drafts.
+Comms pack (v7.13), plan, signals and hardening: numbers 250 to 263. All six pages were drafts until the review fix round.
 
 250. **The group's four ways to reach each other (surv-comms-start).** The hub explains PACE (primary, alternate, contingency,
    emergency) from CISA, and gives an example labelled as this app's suggestion: phones (text first), then Meshtastic radios on the
@@ -1620,16 +1620,25 @@ Comms pack (v7.13), plan, signals and hardening: numbers 250 to 261. All six pag
    after a missed one the group acts. For battery, it suggests set listening times instead of listening all day, citing the ham
    "Wilderness Protocol" pattern (five minutes from the top of the hour, every three hours, 7 a.m. to 7 p.m., ARRL) as an example, and
    suggests one radio left on at home. Say what times the group wants, and whether a home radio stays on. (The hub's gear table also
-   says handheld radios are for "talking by voice" as this app's summary, until the handheld pages land.)
+   says handheld radios are for "talking by voice" as this app's summary; the handheld pages have landed and are now named and linked
+   there, but none says "voice" in so many words.) Changed in the review fix round: a radio that is on sends its position now and then,
+   and a signal can show roughly where it comes from, so a radio left on at home can point to where the group lives. The page now
+   suggests, as this app's suggestion, switching a radio on at home for the listening times and when the group is apart and needs it
+   to pass messages on, and keeping it off otherwise. Say if the group would rather keep one on all the time.
 252. **When someone goes silent (surv-comms-group-plan).** Today the page says: keep trying at each check-in, go down the four ways,
    look at the teammate pins on the map, then after the agreed time go looking, starting from the last known place, and, as this app's
    caution, never alone: at least one other person, telling someone where and when back. During a fallout warning nobody goes out
-   (Fallout warning). Say how long the group waits before going to look, and who goes (adults only?).
+   (Fallout warning). Say how long the group waits before going to look, and who goes (adults only?). Added in the review fix round:
+   if the group never agreed a time, the page says to agree one at once, together, and write it on the Comms card under "If someone
+   goes silent" (this app's suggestion); it also asks the out-of-town contact (D262), says the map pins are Android-only, and has a
+   short list for the person who is cut off. The number is still yours to set.
 253. **The Comms card's "Meshtastic channel name" field.** Set up the private channel says "Never type the channel key or the channel
    name into the Comms card", but the card has a "Meshtastic channel name" field. The group plan page avoids the question and only
    warns about keys and passwords. Say whether the channel name may go on the card (it is not the key, but it helps a stranger find the
    channel) or the field should change. Resolved in the review fix round: the card drops its "Meshtastic channel name" field, so the
-   page's rule and the card agree. Say if you want the field back (and the page's rule changed).
+   page's rule and the card agree. Say if you want the field back (and the page's rule changed). Closed in the plan pages' fix round:
+   The group's comms plan now says never to put the channel key, the channel name or a password on the Comms card, on paper, in a note
+   or in a message, as Set up the private channel does. Nothing left to decide unless you want the field back.
 254. **Hand and arm signals from a 1987 manual (surv-comms-signals).** The newer Army visual signals manual (TC 3-21.60, 2017) could not
    be opened, so the five signals (halt, freeze, come here or follow me, assemble or rally, disregard) are worded from FM 21-60 (1987),
    named with its year, with no drawings. Say if the group wants other signals, or fewer, and whether the children should learn them.
@@ -1651,10 +1660,22 @@ Comms pack (v7.13), plan, signals and hardening: numbers 250 to 261. All six pag
    off what can't be unplugged, and wrap spare electronics in aluminum foil or put them in Faraday containers. No source opened says
    how to make or test one or how well foil works, and none promises any device survives. Today the page suggests a spare radio, a
    battery or hand-crank radio, batteries and cables, and says to put a Meshtastic radio's antenna back on before switching it on. Say
-   which spares the group wants kept this way, and whether to buy a container.
+   which spares the group wants kept this way, and whether to buy a container. Added in the review fix round, from the same CISA guide:
+   take battery packs out of spare small electronics where the battery comes out, keep phones and radios not in use switched off and
+   off the charger, and keep a battery-operated AM/FM/NOAA radio for alerts; CISA names heavy-duty foil or inexpensive Faraday bags for
+   small spares, but the copy opened stops before saying how to use them.
 260. **EMP: planning for failure (surv-comms-emp).** The page says, as this app's caution, "Plan as if phones and radios may fail: keep
    the plan on paper and agree meeting points", and that nobody can say for sure whether a particular phone, radio or car would keep
    working. Say if you agree with that framing.
 261. **Which checked page gets the comms link (surv-fallout-get-ready).** One link block may be added to Get ready for fallout. It now
    points from "A plan for being apart" to The group's comms plan. The other candidates were the news page (not yet in this branch) and
    EMP and protecting electronics. Say if you would rather it pointed elsewhere.
+262. **The out-of-town contact (surv-comms-group-plan).** FEMA's plan names one person outside your community or State that everyone
+   calls or texts to say where they are and that they are safe, because a long-distance call may get through when a local one won't.
+   The group plan now asks for one, says to practise calling or texting them, and to ask them when someone goes silent. The Comms card
+   has no field for it, so the page says to write it in Notes. Get ready for fallout calls the same person an out-of-state contact.
+   Say who it is (on the card and on paper, not in the app), and whether the card should get its own field for it.
+263. **Phones off or in airplane mode (surv-comms-phones, surv-comms-group-plan).** The FCC says a phone that is switched off or in
+   airplane mode gets no emergency alerts. To save battery the pages still suggest power-saving modes and airplane mode, and now add,
+   as this app's suggestion, to turn the phone back on (or out of airplane mode) at each check-in time and to keep the battery or
+   hand-crank radio for alerts in between. Say whether one phone in the group should stay on all the time for alerts instead.

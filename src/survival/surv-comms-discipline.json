@@ -10,15 +10,15 @@
     "radio silence",
     "what radios give away"
   ],
-  "summary": "Radio is the easiest kind of communication to detect, and a signal can be traced to where it was sent from. Transmit only when you need to, keep it short, use the lowest power that works, and never say where anyone is or what the group plans on a channel outsiders can hear. On the factory settings a Meshtastic radio shares its position with anyone in range.",
+  "summary": "Radio signals can be intercepted, and a signal can show roughly where it was sent from. Transmit only when you need to, keep it short, use the lowest power that works, and never say where anyone is or what the group plans on a channel outsiders can hear. On the factory settings a Meshtastic radio shares its position with anyone in range.",
   "sections": [
     {
       "h": "Why it matters",
       "blocks": [
         {
           "list": [
-            "The radio is the most detectable means of electronic communication (US Army FM 6-02.53, 2009).",
-            "Armies keep units whose job is to intercept radio traffic and find where it comes from (FM 6-02.53). Assume anything you send can be heard, and that the signal can show roughly where you are (this app’s caution).",
+            "Radio signals can be intercepted, and armies keep units whose job is to intercept radio traffic and find where it comes from (US Army FM 6-02.53, 2009).",
+            "Assume anything you send can be heard, and that the signal can show roughly where you are (this app’s caution).",
             "From Signal for rescue: “In a hostile situation, remember that any signal can also show your position to people you don’t want to find you.”"
           ]
         },
@@ -34,13 +34,17 @@
         {
           "list": [
             "“Listen much, transmit little.” Keep transmissions to a minimum (ARRL, 2019).",
-            "Use the minimum power that keeps communication reliable (FM 6-02.53). Lower power also saves batteries (ARRL, 2019).",
+            "Use the minimum power that keeps communication reliable: the Army does this to reduce its electronic signature, the signal others can pick up (FM 6-02.53, 2009, paragraph 4-7). Lower power also saves batteries (ARRL, 2019).",
             "Talk at the agreed check-in and listening times, not all day (The group’s comms plan)."
           ]
         },
         {
           "link": "s:surv-comms-group-plan",
           "label": "The group’s comms plan"
+        },
+        {
+          "link": "s:surv-comms-procedure",
+          "label": "Talking on the radio"
         }
       ]
     },
@@ -48,7 +52,7 @@
       "h": "Never on an open channel",
       "blocks": [
         {
-          "p": "An open channel is one outsiders can hear or read: a Meshtastic channel with the default or any public key (Meshtastic, Encryption), and any handheld radio channel, which anyone tuned to it can hear (this app’s caution; the handheld radio pages in this category say more). On an open channel, never say (this app’s rule):"
+          "p": "An open channel is one outsiders can hear or read: a Meshtastic channel with the default or any public key (Meshtastic, Encryption), and any handheld radio channel. No FRS, GMRS or CB channel belongs to anyone, and anyone on the same channel can hear you, whatever privacy code they use (A channel plan for handhelds). On an open channel, never say (this app’s rule):"
         },
         {
           "list": [
@@ -58,6 +62,14 @@
         },
         {
           "p": "Positions travel only on the group’s private Meshtastic channel; meeting points are agreed face to face or on paper (this app’s rule)."
+        },
+        {
+          "link": "s:surv-comms-channel-plan",
+          "label": "A channel plan for handhelds"
+        },
+        {
+          "link": "s:surv-comms-handhelds",
+          "label": "Handheld radios: FRS, GMRS, MURS, CB and ham"
         }
       ]
     },
@@ -111,8 +123,8 @@
   ],
   "sources": [
     {
-      "name": "US Army FM 6-02.53, Tactical Radio Operations (August 5, 2009), paragraphs 3-36, 4-4 and 4-7",
-      "used": "The radio is the most detectable means of electronic communications; threat intercept units locating communications (as the reason to keep transmissions few and short); operate on the minimum power necessary for reliable communications"
+      "name": "US Army FM 6-02.53, Tactical Radio Operations (August 5, 2009), paragraphs 4-4 and 4-7",
+      "used": "Threat intercept units locating friendly communications (as the reason to keep transmissions few and short); all members of a net operate on the minimum power necessary to maintain reliable communications, the goal being to reduce the electronic signature"
     },
     {
       "name": "ARRL, A Quick Trainer and Field Resource Guide for the Emergency Communicator (August 2019), pages 32 and 33",
@@ -127,11 +139,10 @@
       "used": "Nothing sent or shown unless the primary channel (channel 0) has a private key; a public primary with a private second channel refused; the SOS light’s warning, quoted word for word"
     },
     {
-      "name": "Signal for rescue (a topic in this app)",
-      "used": "The hostile-situation sentence, quoted word for word"
+      "name": "Signal for rescue, A channel plan for handhelds, Handheld radios: FRS, GMRS, MURS, CB and ham, Talking on the radio (topics in this app)",
+      "used": "The hostile-situation sentence, quoted word for word; no FRS, GMRS or CB channel belongs to anyone; anyone on the same channel can hear you, whatever privacy code they use (eCFR and Garmin, as given there)"
     }
   ],
   "reviewed": "2026-12-15",
-  "asOf": "2026-12-15",
-  "draft": true
+  "asOf": "2026-12-15"
 }

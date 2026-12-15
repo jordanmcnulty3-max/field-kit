@@ -174,7 +174,7 @@ def test_topic_may_link_u_water_but_not_an_unknown_tool(tree):
 
 
 def test_every_tool_name_is_a_link_key(tree):
-    for name in ('daylight', 'sos', 'water', 'windchill'):
+    for name in ('daylight', 'sos', 'water', 'windchill', 'commscard'):
         link_topic(tree, f'u:{name}')
     r, _ = build(tree)
     assert r.returncode == 0, r.stderr

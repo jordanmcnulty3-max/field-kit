@@ -8706,3 +8706,234 @@ Failed: FCC, FCC-FEMA emergency tips (https://www.fcc.gov/fcc-fema-emergency-tip
   shown.
 - Encryption page names AEAD channels and signing from 2.8 and 2.8.1; stable firmware 2.7.26 has neither: the pages say only what holds
   for both (header never encrypted, no forward secrecy, unsigned sender is a claim).
+
+# Comms pack (v7.13): Batch B
+
+Other radios: Handheld radios: FRS, GMRS, MURS, CB and ham (`surv-comms-handhelds`), A channel plan for handhelds
+(`surv-comms-channel-plan`), News from outside (`surv-comms-news`), Talking on the radio (`surv-comms-procedure`). Writer's record,
+2026-12-15. All four are drafts until review. Every page below was found with the built-in search and opened with fetch on the URL
+exactly as the search returned it (the FM 6-02.53 file was then fetched at the redirect address its server returned; nothing from it
+was used). The fetch tool returns a summary with short exact quotes
+(it will not copy more than about 125 characters at a time), so long rule texts were assembled from consecutive exact fragments,
+noted where it was done. Several fetches came from the fetch tool's stored copy (eCFR copies retrieved 2026-10-17 to 2026-10-24).
+Nothing below was written from memory. No `asOf` (no Meshtastic facts).
+
+## Sources opened (name, URL)
+
+- FCC, Family Radio Service (FRS), updated September 27, 2022: https://www.fcc.gov/general/family-radio-service-frs (About and Data tabs)
+- FCC, General Mobile Radio Service (GMRS), undated: https://www.fcc.gov/general-mobile-radio-service-gmrs
+- FCC, Citizens Band Radio Service, undated: https://www.fcc.gov/node/25325
+- FCC, Amateur Radio Service, undated (latest release listed 3/18/2021): https://www.fcc.gov/amateur-radio-service
+- FCC, Amateur operator class, April 20, 2017: https://www.fcc.gov/wireless/bureau-divisions/mobility-division/amateur-radio-service/operator-class
+- FCC, Volunteer Examiner Coordinators, March 20, 2024: https://www.fcc.gov/node/190786 (nothing used beyond "VECs coordinate examinations")
+- FCC, Wireless Telecommunications Bureau Fee Filing Guide, effective March 2, 2023:
+  https://www.fcc.gov/wireless/systems-utilities/universal-licensing-system/wireless-fees/personal-service-and-amateur
+- eCFR, 47 CFR Part 95 (up to date as of 10/20/2026): https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95
+  (Subparts A and B; the page's stored text stops at 120,000 characters, before Subparts D, E and J)
+- eCFR, 47 CFR Part 95 Subpart D, CB (up to date as of 10/15/2026): https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-D
+- eCFR, 47 CFR Part 95 Subpart E, GMRS (up to date as of 10/22/2026): https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-E/
+- eCFR, 47 CFR Part 97 (up to date as of 10/16/2026): https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97
+  (text stops inside § 97.301, before Subpart E); table of contents https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97?toc=1
+- eCFR, § 97.405 Station in distress (up to date as of 10/15/2026):
+  https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-E/section-97.405
+- GPO, Code of Federal Regulations, 47 CFR § 97.403 (10-1-02 edition):
+  https://www.govinfo.gov/content/pkg/CFR-2002-title47-vol5/pdf/CFR-2002-title47-vol5-sec97-403.pdf
+- Federal Register, FCC, Personal Radio Service Reform, final rule, 82 FR 41096, August 29, 2017 (FCC 17-57):
+  https://www.govinfo.gov/content/pkg/FR-2017-08-29/pdf/2017-17395.pdf
+- ARRL, Getting Your Technician License: https://www.arrl.org/getting-your-technician-license
+- ARRL, Part 97 Text (updated 16 January 2024): https://www.arrl.org/part-97-text (§ 97.25 only; Subpart E past the stored text)
+- ARRL Eastern Massachusetts Section, ITU Phonetics for Net Use: https://ema.arrl.org/itu-phonetics-for-net-use
+- Garmin, Rino 700 Owner's Manual, Channels and Codes (2025):
+  https://www8.garmin.com/manuals/webhelp/rino700/EN-US/GUID-67093D06-F14B-4D76-BB25-0D1FB3DE7CCF.html
+- National Weather Service, NOAA Weather Radio: https://www.weather.gov/nwr ; general information https://www.weather.gov/nwr/info/geninfo.html
+- National Weather Service, Using NWR SAME (created June 3, 2025): https://www.weather.gov/nwr/usingsame
+- National Weather Service, NWR receivers: https://www.weather.gov/nwr/nwr_receivers
+- National Weather Service, NWR Reception (created May 9, 2025): https://www.weather.gov/nwr/reception
+- National Weather Service Duluth, NWS Weather Radio: https://www.weather.gov/dlh/weatherradio (nothing used)
+- National Weather Service Marquette, NOAA Weather Radio All Hazards: https://www.weather.gov/mqt/nwrpg_basic_info (nothing used; says
+  "more than 985 transmitters", see conflicts)
+- FEMA, Emergency Alert System fact sheet (June 24, 2020):
+  https://www.ready.gov/sites/default/files/2020-08/emergency-alert-system-eas-fact-sheet_2020.pdf
+- FEMA, Integrated Public Alert & Warning System: https://www.fema.gov/node/480355
+- FEMA, National Public Warning System: https://fema.gov/node/495631
+- FCC, Interceptación y divulgación de comunicaciones por radio (consumer guide, Spanish edition, edited November 7, 2017):
+  https://www.fcc.gov/sites/default/files/interceptacion_y_divulgacion_de_comunicaciones_por_radio.pdf (writer's translation)
+- US Coast Guard, Radiotelephone Handbook, CGTTP 6-01.1A (16 January 2013), hosted by the New York State Division of Military and
+  Naval Affairs: https://dmna.ny.gov/nynm/training/CGTTP_601_1A_Radiotelephone_Handbook.pdf
+- US Army, FM 6-02.53 Tactical Radio Operations (5 August 2009): https://archive.org/download/MManuals/Fm6-02-53TacticalRadioOperations.pdf
+  (redirected by the server to ia601500.us.archive.org); stored text stops before Chapter 12: nothing used
+- US Army, ATP 6-02.53 Techniques for Tactical Radio Operations (13 February 2020): https://publi.cz/download/publication/4880?online=1;
+  stored text stops before Appendix I (procedure words): nothing used
+
+Failed (nothing retrieved, nothing used): FCC MURS page https://www.fcc.gov/node/25318 (client error, twice); FCC personal radio
+services PDF https://www.fcc.gov/sites/default/files/personal_radio_services.pdf; FCC https://Www.fcc.gov/node/25319,
+https://www.fcc.gov/node/23960, https://www.fcc.gov/node/180964, https://www.fcc.gov/node/190783 (Amateur, client error); FCC English
+interception guide https://Fcc.gov/sites/default/files/interception_and_divulgence_of_radio_communications.pdf (client error); its UNT
+and webharvest archive copies (empty wrappers or rate-limited); UNT archive of the FCC "Personal Radio Services: Keeping in Touch" guide
+(empty wrapper); Ready.gov Alerts https://www.ready.gov/alerts and Ready.gov Know your alerts and warnings PDF (client error).
+Blocked: customsmobile.com copy of § 97.403 (refused by the session's permission check; not on the source list anyway). Not opened:
+ARRL Quick Reference Operating Aids (the session's fetch budget ran out on that call).
+
+## Item by item: every number, rule, "never" and step order
+
+### Handheld radios: FRS, GMRS, MURS, CB and ham (`surv-comms-handhelds`, new; owner of licence rules and the emergency exception)
+
+- Every licence statement is introduced as the FCC's rules "in normal times" (section intro and each list's first line).
+- FRS: "FRS is licensed by rule"; no individual licence if the rules are followed; anyone regardless of age, personal or business, unless
+  representing a foreign government (FCC FRS, About). 22 channels; 2 W ERP on 1-7 and 15-22, 0.5 W ERP on 8-14 (FCC FRS, Data; eCFR
+  § 95.567 "on channels 8 through 14 does not exceed 0.5 Watts"). Channels 8-14 usual range "less than one-half mile"; 1-7 and 15-22
+  "longer range communications... depending on conditions" (FCC FRS). 0.8 km is the writer's conversion. "All channels are shared with
+  GMRS"; no channels exclusively assigned, users must cooperate (FCC FRS). Not modified, FCC-certified; a radio over the limits or on
+  467.5500, 467.5750, 467.6000, 467.6250, 467.6500, 467.6750, 467.7000, 467.7250 MHz is GMRS and needs a licence (FCC FRS). Antenna:
+  "The antenna must be a non-removable integral part of the FRS transmitter type." (eCFR § 95.587(b)(1)).
+- GMRS: "A valid individual license is required to operate a GMRS station." (eCFR § 95.1705); licence required, individuals only, 18 or
+  older, not a foreign government representative; ten-year term, renewal from 90 days before expiry (FCC GMRS). Fee $35 new and renewal
+  ("$35 - PRAM", "$35 - PRAN"; fee guide; the writer matched each fee to its row by the grouping of row labels, the table layout came
+  through jumbled). Immediate family members may operate: § 95.1705(c)(2), listing spouses, children, grandchildren, parents, siblings,
+  in-laws "among others" (fetch summary; the full list was not quoted). "Each household that wants GMRS needs its own licence" is the
+  writer's reading, labelled in the text. Call sign at the end of transmissions and at least every 15 minutes for longer ones, in English
+  or Morse (eCFR § 95.1751). "Coded messages or messages with hidden meanings ("10 codes" are permissible);" (eCFR § 95.1733(a)(3)).
+  Range "one to twenty-five miles" depending on station class, terrain and repeater use (FCC GMRS, quoted); 2 to 40 km is the writer's
+  conversion. Repeaters may not be linked via the internet or other networks to extend range (FCC GMRS).
+- MURS: only "the two watt limit is the power used for part 95 MURS devices which are also licensed by rule" (Personal Radio Service
+  Reform, 2017, exact fragment). The FCC MURS page failed; no MURS channels, antenna or use rules are given, and the page says so.
+- CB: no individual licence; anyone regardless of age except foreign governments, their representatives, federal agencies, and persons
+  under an active FCC cease-and-desist order; 40 channels 26.965-27.405 MHz, 10 kHz; no power increase, no linear or other amplifier;
+  structure antenna highest point no more than 20 feet above the building or tree or 60 feet above ground, lower within two miles of an
+  airport, no limit for vehicle and handheld antennas; emergency communications have priority on all channels at all times (FCC CB). 6 m
+  and 18 m are the writer's conversions. Power: AM or FM mean carrier no more than 4 W; SSB peak envelope power no more than 12 W
+  (eCFR § 95.967). 5-minute conversations, at least 1 minute before transmitting again on the same channel, emergency and traveler
+  assistance exempt (eCFR § 95.957; the FCC CB page words it "Transmissions are limited to 5 minutes continuously", see conflicts).
+- Ham: "Operation of an amateur station requires an amateur operator license grant from the FCC."; "Before receiving a license grant,
+  you must pass an examination administered by a team of volunteer examiners (VEs)." Technician, General, Amateur Extra (FCC Amateur).
+  Technician: "at least 26 questions from a 35 question written examination must be answered correctly." (FCC operator class). "An
+  amateur service license is normally granted for a 10-year term." (eCFR § 97.25; ARRL Part 97 text says the same; ARRL Technician page:
+  "US licenses are good for 10 years before renewal."). Fee $35 (fee guide). "small (2 meter) hand-held radios to stay in touch with
+  other hams in their area" (ARRL Technician). Identification "at the end of each communication, and at least every 10 minutes during a
+  communication" (eCFR § 97.119(a)); "messages encoded for the purpose of obscuring their meaning, except as otherwise provided herein"
+  (eCFR § 97.113(a)(4)); "The station apparatus must be under the physical control of a person named in an amateur station license
+  grant" (§ 97.5(a)); "When transmitting, each amateur station must have a control operator." (§ 97.7). "No family cover" is the
+  writer's reading of § 97.5 and § 97.7 against GMRS § 95.1705; no page says the words.
+- Emergency (all quoted):
+  - § 95.303 "Emergency messages": "Communications concerning the immediate safety of life or protection of property." (eCFR Part 95).
+  - § 95.1731(a): "Any GMRS channel may be used for emergency communications or for traveler assistance." and "Operators of GMRS
+    stations must, at all times and on all channels, give priority to emergency communications." (eCFR Subpart E).
+  - § 95.1705(c)(3): licensee "may allow anyone to operate his or her GMRS station if necessary to communicate an emergency message."
+  - § 95.531(b): "FRS units may be used for one-way communications that are emergency messages." (eCFR Part 95).
+  - § 95.367: "the highest transmitting power available may be used" for emergency messages where power is selectable; otherwise "the
+    minimum amount of transmitting power necessary to carry out the desired communications must be used."
+  - § 95.931: "CBRS Channel 9 may be used only for emergency communications or traveler assistance." (eCFR Subpart D).
+  - § 97.403, assembled from three exact fragments of the 2002 GPO edition: "No provision of these rules prevents the use by an amateur
+    station of any means of radiocommunication at its disposal" + "to provide essential communication needs in connection with the
+    immediate safety of human life" + "and immediate protection of property when normal communication systems are not available." The
+    current eCFR text of § 97.403 could not be opened (whole-part pages stop before Subpart E; no section page was returned by search);
+    the eCFR table of contents (as of 10/22/2026) still lists § 97.403 "Safety of life and protection of property".
+  - § 97.405 (current eCFR), assembled from exact fragments: (a) "No provision of these rules prevents the use by an amateur station in
+    distress of any means at its d" + "isposal to attract attention," (quoted separately as "any means at its disposal to attract
+    attention") + "make known its condition and location, and obtain assistance."; (b) "No provision of these rules prevents the use by
+    a station, in the exceptional circumstances describe" + "d in paragraph (a) of this section, of any means of radiocommunications at
+    its disposal to assist a station in distress."
+  - Warn block: "Without a ham licence, don't transmit on a ham radio ... use FRS, CB channel 9, or a GMRS licensee's radio with their
+    permission" is labelled this app's caution (question for Jordan logged).
+- Which radios to get: FRS for everyone (sourced facts above; § 95.531 FRS units may communicate with GMRS stations); "Get the same
+  model for the whole group" is this app's advice; GMRS one adult per household; ham one person at a time; weather radio per household
+  links News from outside.
+
+### A channel plan for handhelds (`surv-comms-channel-plan`, new; owner of frequencies and channel numbers)
+
+- FRS table, every cell from the FCC FRS Data tab: 1 462.5625, 2 462.5875, 3 462.6125, 4 462.6375, 5 462.6625, 6 462.6875,
+  7 462.7125 (2 W); 8 467.5625, 9 467.5875, 10 467.6125, 11 467.6375, 12 467.6625, 13 467.6875, 14 467.7125 (0.5 W); 15 462.5500,
+  16 462.5750, 17 462.6000, 18 462.6250, 19 462.6500, 20 462.6750, 21 462.7000, 22 462.7250 (2 W). ERP, 12.5 kHz channels. Three columns
+  of short cells: fits 360 px (the renderer adds the "Swipe sideways" cue only if a table is wider than its box).
+- Checked against eCFR § 95.1763 (GMRS): 462 MHz main 462.5500-462.7250 (= FRS 15-22), 462 MHz interstitial 462.5625-462.7125 (= FRS
+  1-7), 467 MHz interstitial 467.5625-467.7125 (= FRS 8-14), 467 MHz main 467.5500-467.7250 (GMRS only). All agree.
+- GMRS-only 467 MHz main channels: handheld, mobile and control stations only through a repeater or for brief tests (eCFR § 95.1763).
+  GMRS handheld ERP 5 W on 462 MHz interstitial, 0.5 W on 467 MHz interstitial (eCFR § 95.1767(b), (c)).
+- CB: 40 channels; channel 9 = 27.065 MHz; channel list 26.965 to 27.405 (eCFR § 95.963). The channel 9 use rule is quoted from
+  § 95.931 (owned by Handheld radios; repeated here in plain words next to the frequency).
+- Steps: main from 1-7 or 15-22 (FCC FRS power and range); backup and help channel choice: this app's advice; "Any GMRS channel may be
+  used for emergency communications" (§ 95.1731); check each radio's manual: this app's caution, from Garmin's 15R-22R repeater
+  channels; write on the Comms card.
+- Shared channels: "are available for use on a shared basis, and are not assigned by the FCC for the exclusive use of any person or
+  station"; operators "must cooperate in the selection and use of channels in order to avoid interference" (eCFR § 95.359).
+- Privacy codes (Garmin Rino 700): "two different squelch modes, Continuous Tone Controlled Squelch System (CTCSS) and Digital-Coded
+  Squelch (DCS)"; codes "allow you to filter calls from other users on the same channel, so you hear only the radios you want to hear";
+  calls without the same code in the same mode are ignored; "Squelch codes do not make your conversation private."; "To communicate ...
+  you must be on the same channel." § 95.1777: "audible and subaudible tones used for receiver squelch activation and selective calling".
+  "Turn the code off when you listen for help" and "say nothing a stranger shouldn't hear": this app's advice/caution.
+- Not found: any FCC page on CTCSS or privacy codes by name (the 2017 rule says voice-obscuring features do not provide "true security
+  against eavesdropping", about scramblers, not codes; not used). No FCC channel is set aside for FRS emergencies (none found).
+
+### News from outside (`surv-comms-news`, new)
+
+- Radio to keep: the lines of Get ready for fallout as they stand ("Keep a battery-powered or hand-crank radio. It keeps working when other
+  ways of getting news fail (Ready.gov). CDC prefers a NOAA weather radio."; "If the radio uses batteries, keep extra batteries with it
+  (CDC).") and Winter storms ("Have a battery-powered NOAA Weather Radio or other radio, a flashlight and extra batteries (National
+  Weather Service)."). Not reworded in those topics; agreed here.
+- NWR: "nationwide network of radio stations broadcasting continuous weather information" from the nearest NWS office; "24 hours a day,
+  7 days a week"; "more than 1000 transmitters"; all 50 states, coastal waters, Puerto Rico, US Virgin Islands, Pacific Territories;
+  natural, environmental and public safety hazards ("earthquakes or avalanches", chemical releases, "AMBER alerts or 911 Telephone
+  outages"); "NWR requires a special radio receiver or scanner capable of picking up the signal." (weather.gov/nwr and geninfo). Seven
+  channels 162.400 to 162.550 MHz (geninfo): not shown on the page (a frequency; the radio scans for it; left out, see rulings).
+- Reception: "about 40 miles from the transmitter"; forests, deserts and hills "tend to greatly reduce reception"; higher elevations
+  enhance; near a window facing the station, upper level, away from electronics; moving a few feet can change weak to strong; least
+  expensive models tend to have reception problems (NWR Reception). 64 km is the writer's conversion.
+- Receivers: battery backup "can be crucial"; 1050 Hz tone alert before most warnings and many watches, activates equipped receivers
+  even with audio off, useful at night; SAME lets you specify the area; Public Alert and NOAA All Hazards logos "meet certain technical
+  standards"; external antenna jack if reception is poor (NWR receivers).
+- SAME steps in order (Using NWR SAME): get the 6-digit code from the county list or 1-888-NWR-SAME (1-888-697-7263) (texting "Go" also
+  offered; not shown); the county table names the transmitter and frequency; "Then follow the directions in your radio's user's manual.";
+  quoted: "Do NOT program your radio for a louder or clearer station not designated as a SAME channel." "You will not receive alerts."
+  (consecutive sentences, confirmed). Placement step from NWR Reception. Writing it on the Comms card: this app's advice.
+- EAS: "The Emergency Alert System (EAS) is a national public warning system."; President can "address the American people within 10
+  minutes during a national emergency"; state and local authorities with broadcasters (FEMA fact sheet 2020). "The Emergency Alert
+  System (EAS) delivers alerts via AM, FM and satellite radio"; broadcast, cable and satellite TV (FEMA IPAWS).
+- NPWS: "are radio broadcast stations that work with FEMA to provide emergency alert and warning information"; "NPWS stations are
+  equipped with back-up communications equipment and power generators"; "continue broadcasting information to the public during and
+  after an event"; "The NPWS can directly reach more than 90% of the U.S. population"; table of 72 stations (FEMA NPWS). No station is
+  named on the page (the nearest would point to the group's area); "find the nearest on FEMA's list": this app's advice.
+- Shortwave: no federal, NWS, FEMA, Ready.gov or ARRL page found that advises on shortwave listening; the page says Field Kit has no
+  checked advice yet (question for Jordan).
+- Scanners (FCC Spanish guide, 2017, writer's translation): "La simple intercepción de comunicaciones por radio, como escuchar
+  accidentalmente la conversación de su vecino" (example includes hearing emergency services' reports on a scanner) is allowed;
+  recording "podría ser una transgresión de otras leyes federales o estatales"; divulging allowed for broadcasts "para el uso del público
+  en general", distress transmissions of "barcos, aviones, vehículos o personas", and "radio-aficionados u operadores de radio de Banda
+  [Civil]"; Section 705 "prohíbe a las personas interceptar comunicaciones de radio para su propio beneficio"; "Las leyes federales y
+  estatales prohíben la intercepción y divulgación de las comunicaciones por radio"; selling or publishing recordings of others'
+  conversations; scanners able to receive cellular frequencies may not be authorized, made, imported, sold or leased. "Use a scanner for
+  weather radio and public broadcasts" and "don't listen in on private calls": this app's advice/caution (the spec's non-goal).
+- Not found: state scanner laws (the guide only says other state laws may apply); public safety radio encryption.
+
+### Talking on the radio (`surv-comms-procedure`, new)
+
+- Procedure words, Coast Guard Radiotelephone Handbook 2013, Appendix B: ROGER "I have satisfactorily received your last transmission.";
+  OVER "Use to end a transmission when a response is required." / "Go ahead and transmit your reply."; OUT "Use to end a transmission
+  when no reply is required or expected."; WILCO "I have received your signal, understand it, and will comply." (addressee only; ROGER
+  included, never both); SAY AGAIN "Repeat all of your transmission."; I SAY AGAIN "Use to repeat all or a portion of a transmission.";
+  WAIT "I must pause for a few seconds."; WAIT - OUT "I must pause for longer than a few seconds."; BREAK "Indicates the separation of
+  text from other portions of the message."; CORRECTION "An error was made in this transmission."; I SPELL "Precedes a word spelled
+  phonetically."; THIS IS "This transmission is from the station whose designator immediately follows."; FIGURES "Numerals or numbers
+  follow."; NEGATIVE "No." The table words them in plain English ("satisfactorily" dropped from ROGER).
+- Call shape: "(CALL SIGN) - THIS IS (CALL SIGN) - (ANNOUNCE TRAFFIC) - OVER" (Section 4.a); "Transmit call signs only once when radio
+  conditions are favorable" (3.m); "Make all radiotelephone transmissions as clear and concise as possible."; "Release the push-to-talk
+  button after each phrase or two." (3.b); "End every transmission with one of the following prowords": OVER, OUT, WAIT, WAIT OUT (3.m).
+  The example call ("Base, THIS IS Sam, one message, OVER.") is the writer's. "Listen first": this app's advice.
+- Phonetic alphabet: ARRL EMA list Alfa to Zulu (Alfa, Juliett spellings); the Coast Guard list (3.c) is the same 26 words. "Cute
+  phonetics should be left for other ham activities." (ARRL EMA).
+- Numbers (3.d): 0 ZE-ROH, 1 WUN, 2 TOO, 3 TREE, 4 FOW-ER, 5 FIFE, 6 SIX, 7 SEV-UN, 8 AIT, 9 NINE-ER; numbers preceded by FIGURES.
+- Radio checks (Section 6): "Conduct radio checks to test equipment or when communication with another unit is doubtful."; strength:
+  Loud, Good, Weak, Very weak, Fading, Intermittent; readability: Clear, Readable, Distorted, With interference, Unreadable. "Check every
+  radio on each of the group's channels": this app's advice.
+- Tactical reports: `r:9line` "MEDEVAC 9-line", `r:mist` "MIST report" (labels as in `src/reports.js`).
+- Not used: US Army FM 6-02.53 (2009) and ATP 6-02.53 (2020) procedure tables (stored text cut off before them).
+
+## Conflicts and which was used
+
+- GMRS family: FCC GMRS page "any family member, regardless of age" against eCFR § 95.1705(c)(2) "immediate family members" (with a
+  list): the eCFR (narrower, the rule itself) is used.
+- CB time limit: FCC CB page "Transmissions are limited to 5 minutes continuously" against eCFR § 95.957 "each on-air conversation ... five
+  minutes", wait one minute "on the same channel": the eCFR wording used.
+- Technician privileges: FCC operator class "17 frequency bands above 50 MHz" against ARRL "All VHF/UHF Amateur bands (frequencies above
+  30 MHz)": neither band edge is shown; only ARRL's handheld-use line.
+- NWR transmitters: "more than 1000" (weather.gov/nwr) against "more than 985" (NWS Marquette, created 2017): the national page used.
+- § 97.403: current eCFR text not opened; 2002 GPO edition quoted (question for Jordan).

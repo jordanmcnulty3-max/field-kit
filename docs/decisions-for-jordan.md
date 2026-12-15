@@ -1559,3 +1559,28 @@ steps have not yet been tried on the group's radios.
    battery life of 6 to 100 hours with no conditions. No source opened says how a radio's battery behaves below that. Today the page
    says, as this app's caution, to carry the radio inside your coat when it is colder than 14°F, and to time your own radio's battery.
    Say whether the group wants this tested when radios arrive (a night outside in January, timed).
+235. **Emergency use of ham radios by people without a licence (surv-comms-handhelds).** The FCC's emergency rules for ham radio
+   (§ 97.403 and § 97.405) speak of "an amateur station" and "a station"; no FCC page opened says a person without a licence may
+   transmit on one. Today the page quotes the rules word for word and, as this app's caution, says: without a ham licence, don't
+   transmit on a ham radio; to call for help use FRS, CB channel 9, or a GMRS licensee's radio with their permission. Say if you want
+   this checked with a licensed ham or the ARRL before release. § 97.403 is quoted from the 2002 printed edition because the current
+   eCFR page for that section would not open; a reviewer should compare it with today's eCFR.
+236. **GMRS for a group of friends (surv-comms-handhelds).** A GMRS licence lets the licensee's immediate family use the station, not
+   friends. Today the page says each household that wants GMRS needs its own licence ($35, 10 years, 18 or older) and recommends FRS for
+   everyone, GMRS only for a household that wants more power or a repeater. Say whether the group wants GMRS at all.
+237. **Same radio model for everyone (surv-comms-handhelds).** No source says to buy one model; it is this app's advice, so channels
+   and settings match. Say if the group already owns mixed radios.
+238. **Main, backup and help channels (surv-comms-channel-plan).** The page tells the group to pick three FRS channels from 1 to 7 or
+   15 to 22 and write them on the Comms card; it names no numbers (the choice belongs on the card, not in the public app). Say which
+   three the group uses so the comms plan can refer to them.
+239. **Privacy codes (surv-comms-channel-plan).** Codes only filter what you hear. Today the page says, as this app's advice, to turn
+   the code off when listening for anyone needing help, and that the whole group must use the same code and mode if it uses one. Say
+   whether the group uses a code at all.
+240. **MURS (surv-comms-handhelds).** The FCC's MURS page would not open; the page says MURS is licensed by rule at 2 watts and gives no
+   channels or other rules. Say whether anyone in the group has MURS radios; if so the page needs another attempt at the FCC page.
+241. **Shortwave (surv-comms-news).** No federal, NWS, FEMA, Ready.gov or ARRL page found says what to listen for on shortwave. Today the
+   page says Field Kit has no checked advice on it yet and not to let a shortwave set replace the battery or hand-crank radio. Say
+   whether you want shortwave researched further.
+242. **The nearest FEMA warning station (surv-comms-news).** FEMA lists 72 National Public Warning System radio stations with
+   frequencies. The page does not name the nearest (that would point to the group's area); it says to find it on FEMA's list and write
+   it on the Comms card. Say if you would rather the app named it.

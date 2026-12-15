@@ -1,0 +1,339 @@
+{
+  "id": "surv-comms-procedure",
+  "title": "Talking on the radio",
+  "category": "comms",
+  "keywords": [
+    "radio procedure",
+    "phonetic alphabet",
+    "alfa bravo",
+    "procedure words",
+    "prowords",
+    "roger",
+    "wilco",
+    "over and out",
+    "say again",
+    "radio etiquette",
+    "signal strength",
+    "readability"
+  ],
+  "summary": "Say who you are calling, then “this is” and your name, then the message, then “over” if you want a reply or “out” if you don’t. Keep it short and clear. Spell names and places with the phonetic alphabet (Alfa, Bravo, Charlie) and say each digit on its own. Answer a radio check with how strong and how clear the signal is.",
+  "sections": [
+    {
+      "h": "The shape of a call",
+      "blocks": [
+        {
+          "steps": [
+            "Listen first, so you don’t talk over someone (this app’s advice). Channels are shared (Handheld radios).",
+            "Call: the name or call sign of who you want, “THIS IS”, your own, then what you have for them, then “OVER”. For example: “Base, THIS IS Sam, one message, OVER.” (US Coast Guard, Radiotelephone Handbook, 2013.)",
+            "When the line is good, say each call sign only once (Coast Guard, 2013).",
+            "Make every transmission as clear and concise as you can, and let go of the talk button after a phrase or two (Coast Guard, 2013).",
+            "End every transmission with OVER, OUT, WAIT or WAIT OUT (Coast Guard, 2013).",
+            "On GMRS and ham radio, also give your call sign as the rules require, and use plain words (Handheld radios)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-handhelds",
+          "label": "Handheld radios: FRS, GMRS, MURS, CB and ham"
+        }
+      ]
+    },
+    {
+      "h": "Procedure words",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Say",
+              "It means"
+            ],
+            "rows": [
+              [
+                "THIS IS",
+                "This transmission is from the station named next."
+              ],
+              [
+                "OVER",
+                "I’ve finished; go ahead and reply."
+              ],
+              [
+                "OUT",
+                "I’ve finished; no reply needed."
+              ],
+              [
+                "ROGER",
+                "I have received your last transmission."
+              ],
+              [
+                "WILCO",
+                "I have received and understood, and will comply. It includes ROGER: never say both."
+              ],
+              [
+                "SAY AGAIN",
+                "Repeat all of your transmission."
+              ],
+              [
+                "I SAY AGAIN",
+                "I am repeating all or part of my transmission."
+              ],
+              [
+                "WAIT",
+                "I must pause for a few seconds."
+              ],
+              [
+                "WAIT OUT",
+                "I must pause for longer than a few seconds."
+              ],
+              [
+                "BREAK",
+                "Separates the text from other parts of the message."
+              ],
+              [
+                "CORRECTION",
+                "I made a mistake in this transmission."
+              ],
+              [
+                "I SPELL",
+                "A word spelled with the phonetic alphabet follows."
+              ],
+              [
+                "FIGURES",
+                "Numbers follow."
+              ],
+              [
+                "NEGATIVE",
+                "No."
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Meanings from the US Coast Guard Radiotelephone Handbook (2013). WILCO is said only by the person who was given the instruction (Coast Guard, 2013)."
+        }
+      ]
+    },
+    {
+      "h": "Spelling and numbers",
+      "blocks": [
+        {
+          "p": "Spell names, places and anything that might be misheard with the phonetic alphabet: say I SPELL, then the words (Coast Guard, 2013). Use the standard words, not made-up ones (ARRL, Eastern Massachusetts section)."
+        },
+        {
+          "table": {
+            "head": [
+              "Letter",
+              "Say"
+            ],
+            "rows": [
+              [
+                "A",
+                "Alfa"
+              ],
+              [
+                "B",
+                "Bravo"
+              ],
+              [
+                "C",
+                "Charlie"
+              ],
+              [
+                "D",
+                "Delta"
+              ],
+              [
+                "E",
+                "Echo"
+              ],
+              [
+                "F",
+                "Foxtrot"
+              ],
+              [
+                "G",
+                "Golf"
+              ],
+              [
+                "H",
+                "Hotel"
+              ],
+              [
+                "I",
+                "India"
+              ],
+              [
+                "J",
+                "Juliett"
+              ],
+              [
+                "K",
+                "Kilo"
+              ],
+              [
+                "L",
+                "Lima"
+              ],
+              [
+                "M",
+                "Mike"
+              ],
+              [
+                "N",
+                "November"
+              ],
+              [
+                "O",
+                "Oscar"
+              ],
+              [
+                "P",
+                "Papa"
+              ],
+              [
+                "Q",
+                "Quebec"
+              ],
+              [
+                "R",
+                "Romeo"
+              ],
+              [
+                "S",
+                "Sierra"
+              ],
+              [
+                "T",
+                "Tango"
+              ],
+              [
+                "U",
+                "Uniform"
+              ],
+              [
+                "V",
+                "Victor"
+              ],
+              [
+                "W",
+                "Whiskey"
+              ],
+              [
+                "X",
+                "X-ray"
+              ],
+              [
+                "Y",
+                "Yankee"
+              ],
+              [
+                "Z",
+                "Zulu"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Say FIGURES, then each digit (Coast Guard, 2013):"
+        },
+        {
+          "table": {
+            "head": [
+              "Digit",
+              "Say"
+            ],
+            "rows": [
+              [
+                "0",
+                "ZE-ROH"
+              ],
+              [
+                "1",
+                "WUN"
+              ],
+              [
+                "2",
+                "TOO"
+              ],
+              [
+                "3",
+                "TREE"
+              ],
+              [
+                "4",
+                "FOW-ER"
+              ],
+              [
+                "5",
+                "FIFE"
+              ],
+              [
+                "6",
+                "SIX"
+              ],
+              [
+                "7",
+                "SEV-UN"
+              ],
+              [
+                "8",
+                "AIT"
+              ],
+              [
+                "9",
+                "NINE-ER"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h": "Radio checks",
+      "blocks": [
+        {
+          "list": [
+            "Do a radio check to test a radio, or when you are not sure you can reach someone (Coast Guard, 2013).",
+            "Answer with how strong the signal is: loud, good, weak, very weak, fading or intermittent (Coast Guard, 2013).",
+            "And how clear it is: clear, readable, distorted, with interference, or unreadable (Coast Guard, 2013).",
+            "Check every radio on each of the group’s channels before you need them (this app’s advice)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-channel-plan",
+          "label": "A channel plan for handhelds"
+        }
+      ]
+    },
+    {
+      "h": "Reports in Field Kit",
+      "blocks": [
+        {
+          "p": "For a casualty, Field Kit’s Tactical tab has two reports that build the message for you, line by line, ready to read out: the MEDEVAC 9-line and the MIST report."
+        },
+        {
+          "link": "r:9line",
+          "label": "MEDEVAC 9-line"
+        },
+        {
+          "link": "r:mist",
+          "label": "MIST report"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "US Coast Guard, Radiotelephone Handbook (CGTTP 6-01.1A, January 16, 2013)",
+      "used": "Procedure words and meanings (THIS IS, OVER, OUT, ROGER, WILCO, SAY AGAIN, I SAY AGAIN, WAIT, WAIT OUT, BREAK, CORRECTION, I SPELL, FIGURES, NEGATIVE); WILCO includes ROGER, never both, used only by the addressee; end every transmission with OVER, OUT, WAIT or WAIT OUT; call format (call sign) THIS IS (call sign) (announce traffic) OVER; call signs once when conditions are favorable; clear and concise; release the push-to-talk after a phrase or two; phonetic alphabet; number pronunciation; radio checks to test equipment or when communication is doubtful; signal strength and readability terms"
+    },
+    {
+      "name": "ARRL Eastern Massachusetts Section, ITU Phonetics for Net Use (ema.arrl.org, undated)",
+      "used": "ITU phonetic alphabet, Alfa to Zulu; use the standard phonetics, not cute ones"
+    },
+    {
+      "name": "Field Kit’s Tactical reports (this app)",
+      "used": "MEDEVAC 9-line and MIST report"
+    }
+  ],
+  "reviewed": "2026-12-15",
+  "draft": true
+}

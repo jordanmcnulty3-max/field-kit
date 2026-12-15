@@ -1,0 +1,231 @@
+{
+  "id": "surv-comms-channel-plan",
+  "title": "A channel plan for handhelds",
+  "category": "comms",
+  "keywords": [
+    "channel plan",
+    "frs channels",
+    "gmrs channels",
+    "walkie talkie channel",
+    "backup channel",
+    "privacy code",
+    "privacy codes",
+    "ctcss",
+    "dcs",
+    "squelch code",
+    "cb channel 9"
+  ],
+  "summary": "Agree three FRS channels: a main one, a backup and one to call for help, all from channels 1 to 7 or 15 to 22 (up to 2 watts). Channels 8 to 14 are limited to half a watt. Every FRS channel is shared, and “privacy codes” only filter what you hear: anyone on the channel still hears you. Write the plan on the Comms card and on paper.",
+  "sections": [
+    {
+      "h": "Why a plan",
+      "blocks": [
+        {
+          "p": "No FRS, GMRS or CB channel belongs to anyone: in normal times they are shared, and users must cooperate in choosing and using them (eCFR, Part 95, section 95.359; FCC, Family Radio Service). Radios only hear each other on the same channel (Garmin, Rino 700 manual). So agree channels before you need them."
+        }
+      ]
+    },
+    {
+      "h": "Choose three channels",
+      "blocks": [
+        {
+          "steps": [
+            "Main: one FRS channel from 1 to 7 or 15 to 22. These allow up to 2 watts and can reach farther than channels 8 to 14, which allow half a watt and usually reach less than half a mile (0.8 km) (FCC, Family Radio Service).",
+            "Backup: a second channel from the same set, to move to if the main one is busy or noisy (this app’s advice).",
+            "Help: the channel everyone listens on at check-in times and calls on when something is wrong (this app’s advice). Any GMRS channel may be used for emergency communications (eCFR, section 95.1731); the emergency rules are in Handheld radios.",
+            "Check each radio: find the channel number in the radio’s own manual and make sure its frequency matches the table below. Some radios add extra channels, such as repeater channels (Garmin, Rino 700 manual), so the same number may not mean the same thing on every model (this app’s caution).",
+            "Write the three channels, and any code the group uses, on the Comms card and on paper."
+          ]
+        },
+        {
+          "link": "u:commscard",
+          "label": "Comms card"
+        },
+        {
+          "link": "s:surv-comms-handhelds",
+          "label": "Handheld radios: FRS, GMRS, MURS, CB and ham"
+        }
+      ]
+    },
+    {
+      "h": "FRS channels",
+      "blocks": [
+        {
+          "p": "From the FCC’s FRS table, in normal times. Power is effective radiated power. Every channel is also a GMRS channel (FCC, Family Radio Service)."
+        },
+        {
+          "table": {
+            "head": [
+              "Channel",
+              "MHz",
+              "Up to"
+            ],
+            "rows": [
+              [
+                "1",
+                "462.5625",
+                "2 W"
+              ],
+              [
+                "2",
+                "462.5875",
+                "2 W"
+              ],
+              [
+                "3",
+                "462.6125",
+                "2 W"
+              ],
+              [
+                "4",
+                "462.6375",
+                "2 W"
+              ],
+              [
+                "5",
+                "462.6625",
+                "2 W"
+              ],
+              [
+                "6",
+                "462.6875",
+                "2 W"
+              ],
+              [
+                "7",
+                "462.7125",
+                "2 W"
+              ],
+              [
+                "8",
+                "467.5625",
+                "0.5 W"
+              ],
+              [
+                "9",
+                "467.5875",
+                "0.5 W"
+              ],
+              [
+                "10",
+                "467.6125",
+                "0.5 W"
+              ],
+              [
+                "11",
+                "467.6375",
+                "0.5 W"
+              ],
+              [
+                "12",
+                "467.6625",
+                "0.5 W"
+              ],
+              [
+                "13",
+                "467.6875",
+                "0.5 W"
+              ],
+              [
+                "14",
+                "467.7125",
+                "0.5 W"
+              ],
+              [
+                "15",
+                "462.5500",
+                "2 W"
+              ],
+              [
+                "16",
+                "462.5750",
+                "2 W"
+              ],
+              [
+                "17",
+                "462.6000",
+                "2 W"
+              ],
+              [
+                "18",
+                "462.6250",
+                "2 W"
+              ],
+              [
+                "19",
+                "462.6500",
+                "2 W"
+              ],
+              [
+                "20",
+                "462.6750",
+                "2 W"
+              ],
+              [
+                "21",
+                "462.7000",
+                "2 W"
+              ],
+              [
+                "22",
+                "462.7250",
+                "2 W"
+              ]
+            ]
+          }
+        },
+        {
+          "list": [
+            "Eight more frequencies, 467.5500 to 467.7250 MHz, are GMRS only. A radio that uses them is a GMRS radio and needs a licence (FCC, Family Radio Service). Handhelds may use them only through a repeater or for brief tests (eCFR, section 95.1763).",
+            "With a GMRS licence, a handheld may use up to 5 watts on channels 1 to 7 and 0.5 watt on channels 8 to 14 (eCFR, section 95.1767)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "CB channels",
+      "blocks": [
+        {
+          "list": [
+            "CB has 40 channels from 26.965 to 27.405 MHz (eCFR, section 95.963).",
+            "Channel 9 is 27.065 MHz (eCFR, section 95.963). It is only for emergencies and help for travelers (eCFR, section 95.931)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "“Privacy codes” are not private",
+      "blocks": [
+        {
+          "list": [
+            "What radio boxes call privacy codes are squelch codes, CTCSS or DCS. They filter out calls from other users on the same channel, so you hear only the radios you want (Garmin, Rino 700 manual). The FCC rules call them tones for squelch and selective calling (eCFR, section 95.1777).",
+            "They do not make your conversation private: anyone on the same channel can hear you, whatever code they use (Garmin, Rino 700 manual).",
+            "A radio with a code set ignores calls that don’t use the same code in the same mode (Garmin, Rino 700 manual). So it will not let you hear a stranger calling for help on that channel. When you listen for help, turn the code off (this app’s advice).",
+            "If the group uses a code, everyone sets the same code and the same mode, CTCSS or DCS (Garmin, Rino 700 manual).",
+            "Say nothing on any channel that you would not want a stranger to hear (this app’s caution)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-procedure",
+          "label": "Talking on the radio"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "FCC, Family Radio Service (FRS), Data tab (fcc.gov, updated September 27, 2022)",
+      "used": "The 22-channel table (channel, frequency, power); 12.5 kHz channels; 2 W ERP on 1 to 7 and 15 to 22, 0.5 W on 8 to 14; 8 to 14 usually less than one-half mile; all channels shared with GMRS; 467.5500 to 467.7250 MHz make a radio GMRS; no channel assigned exclusively, users must cooperate"
+    },
+    {
+      "name": "eCFR, Title 47 Part 95, Subparts A, D and E (ecfr.gov, up to date as of October 2026)",
+      "used": "Section 95.359 (shared channels, cooperate); 95.963 (CB channels 1 to 40, 26.965 to 27.405 MHz, channel 9 27.065 MHz); 95.931 (channel 9 emergencies and traveler assistance only); 95.1731 (any GMRS channel for emergencies); 95.1763 (GMRS channels; 467 MHz main channels for handhelds only through a repeater or brief tests); 95.1767 (5 W ERP handheld on 462 MHz interstitial, 0.5 W on 467 MHz interstitial); 95.1777 (tones for squelch and selective calling)"
+    },
+    {
+      "name": "Garmin, Rino 700 Owner’s Manual, Channels and Codes (garmin.com, 2025)",
+      "used": "Same channel needed to talk; repeater channels 15R to 22R; CTCSS and DCS squelch codes filter calls so you hear only the radios you want; squelch codes do not make your conversation private, anyone on the channel can hear; calls without the same code in the same mode are ignored"
+    }
+  ],
+  "reviewed": "2026-12-15",
+  "draft": true
+}

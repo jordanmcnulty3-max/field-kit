@@ -1215,3 +1215,49 @@ svg('land-field-dressing', 1000, 'Field dressing a deer, steps 3 to 6. 3: lay it
 {fd_panel(492, 5, [('Cut around the anus, pull it out a few inches,', 'tb'), ('and tie it off with string, with the bladder,', ''), ('so droppings and urine stay off the meat.', '')], _fd5, 50)}
 <line x1="4" y1="720" x2="336" y2="720" class="m t1 d"/>
 {fd_step6(726)}''', cls='dg tall')
+
+
+# ---------------- COMMS (v7.13): how far radios reach ----------------
+# surv-comms-range, drawn from its checked text only: "Terrain is the number one limit, and the best way to increase range is to
+# move your antenna higher" (What sets the range) and "Height: radios up high at both ends ... A clear path between them" (What
+# 20 to 50 miles takes). The same ground in both panels: a hill between two valleys, with high ground at the far ends. Top: the
+# two radios down in the valleys, the hill in the way. Bottom: the same two up on the high ground at the ends, a clear line over
+# the hill. No relay is drawn (the topic says a relay has not been set up or tried), no distance, no number.
+CL_GROUND = ('M0 84 H26 C46 84 58 176 82 176 H118 C140 176 150 96 170 96 C190 96 200 176 222 176 H258 '
+             'C282 176 294 84 314 84 H340 V194 H0 Z')
+
+
+def cl_radio(cx, ground, side):
+    """A person standing on y = ground holding a radio up, on the side towards the other person. Returns (svg, antenna tip)."""
+    s = 0.7
+    top = ground - 56 * s
+    hx, hy = cx + side * 9, top + 2
+    body = person(cx, top, s)
+    arm = f'<path d="M{cx} {top + 15:.1f} L{hx} {hy:.1f}" class="k"/>'
+    radio = (f'<rect x="{hx - 4}" y="{hy - 10:.1f}" width="8" height="14" rx="1.5" class="k kf"/>'
+             f'<line x1="{hx}" y1="{hy - 10:.1f}" x2="{hx}" y2="{hy - 21:.1f}" class="k t3"/>')
+    return f'<g data-part="radio">{body}{arm}{radio}</g>', (hx, hy - 21)
+
+
+def cl_panel(y0, title, people, line):
+    return (f'<g transform="translate(0 {y0})">{lbl(170, 16, title, "tb", "middle")}'
+            f'<path d="{CL_GROUND}" class="gr m" data-part="terrain"/>{people}{line}</g>')
+
+
+_cl_a, (_ax, _ay) = cl_radio(96, 176, 1)
+_cl_b, (_bx, _by) = cl_radio(244, 176, -1)
+# The hill's left face crosses the line (y = _ay, 117.8) at x 152 (its Bezier solved for that y); the right face at 340 - 152
+_cl_hit = 152
+_cl_blocked = (f'<g data-part="blocked"><line x1="{_ax + 4}" y1="{_ay:.1f}" x2="{_cl_hit - 4}" y2="{_ay:.1f}" class="h t3"/>'
+               f'<line x1="{_bx - 4}" y1="{_by:.1f}" x2="{340 - _cl_hit + 4}" y2="{_by:.1f}" class="h t3"/>'
+               f'<path d="M{_cl_hit - 8} {_ay - 8:.1f} l16 16 m0 -16 l-16 16" class="h t3"/>'
+               f'<path d="M{340 - _cl_hit - 8} {_by - 8:.1f} l16 16 m0 -16 l-16 16" class="h t3"/></g>')
+_cl_c, (_cx, _cy) = cl_radio(16, 84, 1)
+_cl_d, (_dx, _dy) = cl_radio(324, 84, -1)
+_cl_clear = (f'<line x1="{_cx + 8}" y1="{_cy:.1f}" x2="{_dx - 8}" y2="{_dy:.1f}" class="a t3" marker-start="url(#aA)" '
+             f'marker-end="url(#aA)" data-part="clear"/>' + lbl(170, 70, 'A clear path between them', '', 'middle'))
+
+svg('comms-line-of-sight', 418, 'The same two radios on the same ground. Top: both down in the valleys, with a hill between them; the hill blocks the signal. Bottom: radios up high at both ends, on the high ground, with a clear path between them over the hill.', f'''
+{cl_panel(0, 'Terrain is the number one limit', _cl_a + _cl_b, _cl_blocked)}
+<line x1="4" y1="206" x2="336" y2="206" class="m t1 d"/>
+{cl_panel(214, 'Radios up high at both ends', _cl_c + _cl_d, _cl_clear)}''')

@@ -1,0 +1,184 @@
+{
+  "id": "surv-comms-news",
+  "title": "News from outside",
+  "category": "comms",
+  "keywords": [
+    "weather radio",
+    "noaa weather radio",
+    "noaa radio",
+    "same code",
+    "eas",
+    "emergency alert system",
+    "am radio",
+    "fm radio",
+    "hand crank radio",
+    "crank radio",
+    "shortwave",
+    "scanner",
+    "police scanner"
+  ],
+  "summary": "Keep a battery-powered or hand-crank radio, preferably a NOAA weather radio, and extra batteries. Set a weather radio to your county’s SAME code and to the station the Weather Service lists for it: set to a louder or clearer station not listed as a SAME channel, it will not receive alerts. Emergency alerts go out on AM and FM radio, and FEMA’s warning stations have generators to keep broadcasting. Use a scanner only to listen: in normal times you may not pass on or profit from most of what you hear.",
+  "doFirst": [
+    "Switch on a battery or hand-crank radio: it still works when other ways of getting news fail (Ready.gov).",
+    "Tune to a local AM or FM station. Alerts go out on AM and FM radio (FEMA), and FEMA’s nuclear-detonation planners say AM/FM radio is best for news (FEMA, 2022).",
+    "A weather radio carries the nearest Weather Service office 24 hours a day. Poor reception? Move it to a window upstairs (National Weather Service).",
+    "Only a car radio? It gets AM and FM too (this app’s suggestion). If you run the engine, Carbon monoxide and burning fuel indoors says: “never run a car in an attached garage, even with the garage door open”. Winter storms says: “Clear snow from the exhaust pipe before you run the engine, and keep it clear, to lower the risk of carbon monoxide poisoning (National Weather Service, CDC, Red Cross).”"
+  ],
+  "sections": [
+    {
+      "h": "The radio to keep",
+      "blocks": [
+        {
+          "list": [
+            "Keep a battery-powered or hand-crank radio. It keeps working when other ways of getting news fail (Ready.gov). CDC prefers a NOAA weather radio. If the radio uses batteries, keep extra batteries with it (CDC). These lines are the same as in Get ready for fallout.",
+            "For winter storms: Have a battery-powered NOAA Weather Radio or other radio, a flashlight and extra batteries (National Weather Service). This line is the same as in Winter storms."
+          ]
+        },
+        {
+          "link": "s:surv-fallout-get-ready",
+          "label": "Get ready for fallout"
+        },
+        {
+          "link": "s:surv-winter-storms",
+          "label": "Winter storms"
+        },
+        {
+          "link": "s:surv-carbon-monoxide",
+          "label": "Carbon monoxide and burning fuel indoors"
+        }
+      ]
+    },
+    {
+      "h": "NOAA Weather Radio",
+      "blocks": [
+        {
+          "list": [
+            "A nationwide network of radio stations broadcasting weather information from the nearest National Weather Service office, 24 hours a day, 7 days a week, from more than 1,000 transmitters covering all 50 states (National Weather Service).",
+            "It also carries warnings for other hazards: natural ones such as earthquakes, environmental ones such as chemical releases, and public safety ones such as AMBER alerts and 911 outages (National Weather Service).",
+            "It needs a special radio receiver or a scanner that can pick up the signal (National Weather Service).",
+            "Reception is about 40 miles (64 km) from the transmitter. Hills and forests greatly reduce it; higher places help (National Weather Service, NWR reception)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Choosing a weather radio",
+      "blocks": [
+        {
+          "list": [
+            "Battery backup: it can be crucial when the power is out (National Weather Service, NWR receivers).",
+            "Tone alert: the Weather Service sends a 1050 Hz alarm before most warnings and many watches. It turns on radios that have the feature even with the sound off, which matters at night (NWR receivers).",
+            "SAME, so you get alerts only for the counties you choose (NWR receivers).",
+            "The Public Alert or NOAA All Hazards logo: those radios meet certain technical standards (NWR receivers).",
+            "An external antenna jack, if reception is poor (NWR receivers). The cheapest models tend to have reception problems (NWR reception)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Set the SAME code",
+      "blocks": [
+        {
+          "steps": [
+            "Do this now, while the internet and phones work (this app’s advice). Find your county’s 6-digit SAME code on the National Weather Service’s SAME code list, or by calling 1-888-697-7263 (1-888-NWR-SAME) (National Weather Service, Using NWR SAME).",
+            "The same list shows which transmitter covers your county and its frequency (Using NWR SAME).",
+            "Program the code and that station into the radio by following the radio’s manual (Using NWR SAME).",
+            "“Do NOT program your radio for a louder or clearer station not designated as a SAME channel. You will not receive alerts.” (Using NWR SAME.) For listening, any weather station you can hear will do; the SAME code and its station are what bring the alerts (this app’s reading).",
+            "Put the radio near a window facing the station, on an upper floor, away from other electronics. Moving it a few feet can turn a weak signal into a strong one (NWR reception).",
+            "Write the code and the station on the Comms card (this app’s advice)."
+          ]
+        },
+        {
+          "link": "u:commscard",
+          "label": "Comms card"
+        }
+      ]
+    },
+    {
+      "h": "Emergency alerts on AM and FM",
+      "blocks": [
+        {
+          "list": [
+            "The Emergency Alert System is a national public warning system (FEMA, 2020). It delivers alerts on AM, FM and satellite radio, and on broadcast, cable and satellite TV (FEMA, IPAWS).",
+            "It lets the President address the country within 10 minutes in a national emergency (FEMA, 2020). State and local officials use it too, with broadcasters (FEMA, 2020).",
+            "FEMA’s National Public Warning System stations are radio stations that work with FEMA to give alerts and warnings. They have backup communications equipment and generators, to keep broadcasting during and after an event, and reach more than 90 percent of people in the US (FEMA, National Public Warning System).",
+            "Find the nearest one on FEMA’s list of these stations now, while the internet works, and write its frequency on the Comms card (this app’s advice)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-phones",
+          "label": "Phones when networks are partly up"
+        }
+      ]
+    },
+    {
+      "h": "Shortwave",
+      "blocks": [
+        {
+          "p": "Field Kit does not cover shortwave radio: what to listen for, or which stations to expect. Don’t let a shortwave set take the place of the radio to keep above (this app’s caution)."
+        }
+      ]
+    },
+    {
+      "h": "Scanners: listen only",
+      "blocks": [
+        {
+          "list": [
+            "A scanner only receives. Use it for weather radio and broadcasts meant for the public (this app’s advice).",
+            "In normal times the FCC says simply hearing radio communications, such as emergency services on a scanner, is allowed. Recording them could break other federal or state laws (FCC, Interception and divulgence of radio communications, 2017).",
+            "You may pass on broadcasts meant for the general public, distress calls from ships, aircraft, vehicles or people, and ham and CB transmissions (FCC, 2017).",
+            "Federal and state laws forbid intercepting and passing on other radio communications. Never use what you hear for your own benefit (FCC, 2017). Never sell or publish recordings of what you hear (this app’s caution).",
+            "Scanners sold in the US must not be able to receive cell phone frequencies (FCC, 2017). Don’t use one to listen in on anyone’s private calls (this app’s caution)."
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "National Weather Service, NOAA Weather Radio (weather.gov/nwr, undated)",
+      "used": "Nationwide network broadcasting continuous weather information from the nearest NWS office, 24 hours a day, 7 days a week; more than 1000 transmitters covering all 50 states; warnings for natural, environmental and public safety hazards (earthquakes, chemical releases, AMBER alerts, 911 outages); needs a special receiver or scanner"
+    },
+    {
+      "name": "National Weather Service, NWR Reception (weather.gov, May 9, 2025)",
+      "used": "About 40 miles from the transmitter; hills and forests greatly reduce reception, higher places help; window facing the station, upper floor, away from electronics; a few feet can change a weak signal to a strong one; cheapest models tend to have reception problems"
+    },
+    {
+      "name": "National Weather Service, NOAA Weather Radio receivers (weather.gov, undated)",
+      "used": "Battery backup can be crucial; 1050 Hz tone alert before most warnings and many watches, activates receivers with audio off; SAME; Public Alert and NOAA All Hazards logos meet technical standards; external antenna jack"
+    },
+    {
+      "name": "National Weather Service, Using NWR SAME (weather.gov, June 3, 2025)",
+      "used": "6-digit county code from the list or 1-888-NWR-SAME (1-888-697-7263); county table names the transmitter and frequency; follow the radio’s manual; “Do NOT program your radio for a louder or clearer station not designated as a SAME channel. You will not receive alerts.”"
+    },
+    {
+      "name": "FEMA, Emergency Alert System fact sheet (June 24, 2020)",
+      "used": "National public warning system; President can address the public within 10 minutes; state and local authorities use it with broadcasters"
+    },
+    {
+      "name": "FEMA, Integrated Public Alert and Warning System (fema.gov, undated)",
+      "used": "EAS delivers alerts via AM, FM and satellite radio and broadcast, cable and satellite TV; NOAA Weather Radio is part of IPAWS"
+    },
+    {
+      "name": "FEMA, National Public Warning System (fema.gov, undated)",
+      "used": "Radio stations working with FEMA to give alerts and warnings; backup communications equipment and power generators; continue broadcasting during and after an event; reach more than 90 percent of the US population; list of stations with frequencies"
+    },
+    {
+      "name": "FCC, Interception and Divulgence of Radio Communications, consumer guide (Spanish edition, fcc.gov, edited November 7, 2017)",
+      "used": "Simple interception, such as hearing emergency reports on a scanner, is allowed; recording may break other federal or state laws; divulging allowed for broadcasts for the general public, distress transmissions, ham and CB; Section 705 forbids interception for one’s own benefit; scanners able to receive cellular frequencies may not be authorized or sold"
+    },
+    {
+      "name": "Get ready for fallout and Winter storms (Field Kit topics, checked; their lines quoted as they stand, with the sources they name: Ready.gov, CDC, National Weather Service)",
+      "used": "Battery-powered or hand-crank radio that keeps working when other ways of getting news fail (Ready.gov); CDC prefers a NOAA weather radio; extra batteries (CDC); Winter storms’ line on a battery-powered NOAA Weather Radio or other radio, a flashlight and extra batteries (National Weather Service), quoted as it stands"
+    },
+    {
+      "name": "FEMA, Planning Guidance for Response to a Nuclear Detonation, third edition (2022; record of change June 12, 2023), page 43",
+      "used": "AM/FM radio is best, but television, cellphone or internet options are viable, if available"
+    },
+    {
+      "name": "Carbon monoxide and burning fuel indoors (a checked topic in this app)",
+      "used": "“never run a car in an attached garage, even with the garage door open”, quoted word for word (CDC, CPSC, as given there); and from Winter storms, quoted word for word: “Clear snow from the exhaust pipe before you run the engine, and keep it clear, to lower the risk of carbon monoxide poisoning (National Weather Service, CDC, Red Cross).”"
+    }
+  ],
+  "reviewed": "2026-12-15"
+}

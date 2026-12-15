@@ -1,0 +1,221 @@
+{
+  "id": "surv-comms-range",
+  "title": "How far radios reach",
+  "category": "comms",
+  "keywords": [
+    "meshtastic range",
+    "how far",
+    "radio range",
+    "line of sight",
+    "antenna",
+    "repeater",
+    "relay radio",
+    "router role",
+    "hop limit",
+    "high ground",
+    "site planner",
+    "20 miles",
+    "50 miles"
+  ],
+  "summary": "No Meshtastic page promises a distance. Terrain is the biggest limit and height is the best fix; Meshtastic speaks of a few miles (several kilometers). Reaching 20 to 50 miles (32 to 80 km) would take radios or a relay up high with a clear view of each other, checked with Meshtastic’s Site Planner and tested from the real places. Don’t count on it until it has been tested. Leave hops at 3. Meshtastic keeps the Router role for a fixed radio in a very good spot, and a relay has not been tried yet.",
+  "sections": [
+    {
+      "h": "Before you start",
+      "blocks": [
+        {
+          "p": "These steps come from Meshtastic's own guides and have not yet been tried on the group's radios."
+        },
+        {
+          "p": "Checked on 2026-12-15 against Meshtastic’s guides for the Android app 2.8.5 and the iPhone app 2.7.30, and firmware 2.7.26 (the current stable release) and 2.8 (still a test release). Menus move between versions: if a step does not match your screen, look for the same words on the screen it names."
+        }
+      ]
+    },
+    {
+      "h": "What sets the range",
+      "blocks": [
+        {
+          "list": [
+            "Terrain is the number one limit, and the best way to increase range is to move your antenna higher (Meshtastic, Site Planner introduction).",
+            "Buildings and trees block signals too; Meshtastic’s terrain data does not include them (Meshtastic, Site Planner).",
+            "A radio outdoors usually does better than one indoors with its antenna outside, and a signal sent towards a wall is largely lost (Meshtastic, LoRa antenna selection).",
+            "Most antenna cables cut the signal badly over any real length (LoRa antenna selection).",
+            "Every radio must use the same preset (Radio set-up and housekeeping). Meshtastic’s default “will provide a strong mixture of speed and range, for most users” (Meshtastic, LoRa configuration)."
+          ]
+        },
+        {
+          "fig": "comms-line-of-sight",
+          "cap": "Terrain is the number one limit, and the best way to increase range is to move your antenna higher."
+        },
+        {
+          "warn": "Never switch a radio on without its antenna: a signal sent without one can reflect back and damage the radio (LoRa antenna selection)."
+        },
+        {
+          "list": [
+            "A different antenna: match it to the radio’s band (LoRa antenna selection). A large directional antenna reaches much farther than an all-round one but must be pointed at its target, so it is not for carrying (LoRa antenna selection).",
+            "Check your radio’s manual first. The ThinkNode M1’s manual allows only the antenna types it lists and warns that changes the maker has not approved could void your authority to use the radio (ThinkNode M1 user manual)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "What distances to expect",
+      "blocks": [
+        {
+          "p": "Meshtastic’s own pages describe communication over a few miles (several kilometers) (Meshtastic, Overview). Field Kit has no checked figure for two people carrying radios at ground level. It varies with the ground between you: test your own."
+        },
+        {
+          "p": "Records are not what to expect. The longest ground-to-ground contacts Meshtastic lists, and how they were made (Meshtastic, Range tests):"
+        },
+        {
+          "table": {
+            "head": [
+              "Distance",
+              "How it was done"
+            ],
+            "rows": [
+              [
+                "220 miles (354 km)",
+                "Partly over the sea, helped by a weather effect after sunset (a tropospheric duct). Both radios on towers, one 295 ft (90 m) tall with a homemade antenna"
+              ],
+              [
+                "205 miles (331 km)",
+                "868 MHz band (not the US band), a slow long-range setting, a 22 in (55 cm) antenna at one end"
+              ],
+              [
+                "158 miles (254 km)",
+                "US band, Long Fast preset, an outdoor antenna at one end"
+              ],
+              [
+                "103 miles (166 km)",
+                "868 MHz band (not the US band), 5 and 6 dBi antennas at the two ends"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h": "What 20 to 50 miles takes",
+      "blocks": [
+        {
+          "p": "20 to 50 miles is 32 to 80 km, far beyond the few miles Meshtastic describes. The table shows what was used to go farther, and Meshtastic describes the sites for only one of those records (Range tests). For the group it would take:"
+        },
+        {
+          "list": [
+            "Height: radios up high at both ends, or a relay radio between them on high ground (not yet tried: see A relay radio, below). Meshtastic suggests “a tower on mountain peak rather than a tall building” for a router (Choosing the right device role).",
+            "A clear path between them, checked first with Meshtastic’s Site Planner. It predicts coverage from terrain, antenna height and power, does not account for buildings or trees, and Meshtastic says to always verify its predictions with real-world testing (Site Planner). It runs online, so use it before you need it.",
+            "Relays in a chain, if one is not enough: each relay is one hop. A hop limit of 3 lets a message be repeated three times; the most is 7 (LoRa configuration). Meshtastic advises raising the hop limit only on radios at the edges of the mesh, not those near the middle (Meshtastic, Configuration tips).",
+            "A test from the real places, at different times of day, before anyone counts on it (this app’s advice)."
+          ]
+        },
+        {
+          "warn": "Don’t count on 20 to 50 miles (32 to 80 km). Plan as if the radios reach a few miles, and treat anything farther as a bonus until it has been tested from the places you would use (this app’s caution)."
+        }
+      ]
+    },
+    {
+      "h": "A relay radio (Router)",
+      "blocks": [
+        {
+          "list": [
+            "The Router role is for a radio that extends coverage: it always repeats each message once, and shows in the node list (Meshtastic, Device configuration).",
+            "Use it “ONLY” on a fixed radio in an extremely good spot. One in the wrong place can use up hops and cut range, and too many routers close together make messages collide (Choosing the right device role). A small number of well-placed routers is usually best (Configuration tips).",
+            "Router Late also repeats each message once, but only after all other radios (Device configuration).",
+            "Repeater is retired in the iPhone app: use Router or Router Late (Meshtastic, iPhone app).",
+            "Test a relay before you put it somewhere hard to reach (Configuration tips)."
+          ]
+        },
+        {
+          "warn": "A relay left on a hill or roof can be taken. Meshtastic says not to put private channels on radios left unattended: physical access to a radio makes the key easy to take (Meshtastic, Encryption). A relay without the key has not been set up or tried: don’t put one up yet (this app’s caution)."
+        },
+        {
+          "list": [
+            "A relay doesn’t need the key: radios relay traffic they can’t decrypt (Meshtastic, Encryption).",
+            "With Rebroadcast mode at All, the default, a relay repeats messages from other meshes with the same modem settings, even when their encryption differs (Device configuration).",
+            "It must still share the group’s region, preset and frequency slot. With the slot left at 0, the slot comes from the primary channel’s name (LoRa configuration)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Powering a relay",
+      "blocks": [
+        {
+          "p": "A relay on a hill needs its own power. Meshtastic’s Power Saving setting turns off Bluetooth, the screen and other parts and suits radios on low-current sources like solar panels; on ESP32 radios the Router role turns it on and it can’t be turned off (Meshtastic, Power configuration and Device configuration). On an ESP32 radio, set everything else before choosing Router (this app’s caution). Field Kit has no checked source for a solar panel or battery size for a relay."
+        },
+        {
+          "link": "s:surv-comms-power",
+          "label": "Radio batteries and charging"
+        },
+        {
+          "link": "s:surv-comms-radio-setup",
+          "label": "Radio set-up and housekeeping"
+        },
+        {
+          "link": "s:surv-comms-meshtastic",
+          "label": "Meshtastic radios: strengths and limits"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Meshtastic Site Planner introduction (Meshtastic blog, Matthew Patrick, January 17, 2025)",
+      "used": "Terrain is the number one limitation and the upper limit on range; the best way to increase it is to move the antenna higher"
+    },
+    {
+      "name": "Meshtastic, Site Planner (docs version 2.8, undated)",
+      "used": "Predicts range and coverage from terrain (NASA SRTM, about 295 feet (90 m)), antenna height, power and gain; does not account for buildings or trees; always verify predictions with real-world testing"
+    },
+    {
+      "name": "Meshtastic, LoRa Antenna Selection (docs version 2.8, undated)",
+      "used": "Match the antenna to the frequency; never operate without an antenna, reflected signal can damage the device; directional antennas reach much farther but must be pointed, not for mobile use; cables degrade the signal; a node outside beats one inside with the antenna outside; signal towards a wall largely lost"
+    },
+    {
+      "name": "Meshtastic, Range Tests (docs version 2.8, undated)",
+      "used": "Ground-to-ground records: 220 miles (354 km), tropospheric duct after sunset, partly over sea, both nodes on towers (Node A antenna about 213 feet (65 m) above sea level; Node B on a 295-foot (90 m) tower with a homemade J-pole); 205 miles (331 km), 868 MHz, Very Long Slow, 22-inch (55 cm) collinear antenna; 158 miles (254 km), 915 MHz, Long Fast, 5.8 dBi outdoor antenna; 103 miles (166 km), 868 MHz, 5 and 6 dBi antennas; sites given only for the 220-mile record"
+    },
+    {
+      "name": "Meshtastic, Overview (docs version 2.8, undated)",
+      "used": "Communication over distances of several kilometers"
+    },
+    {
+      "name": "Meshtastic, LoRa Configuration (docs version 2.8, undated)",
+      "used": "Max hops default 3, no more than 7; the default preset is a strong mixture of speed and range for most users; same region, preset and frequency slot needed; slot from the primary channel name when 0"
+    },
+    {
+      "name": "Meshtastic, Configuration Tips (docs version 2.8, undated)",
+      "used": "Raise hops only on edge nodes; a small number of well-placed routers; test before installing in hard-to-reach places"
+    },
+    {
+      "name": "Meshtastic, Choosing The Right Device Role (blog, November 10, 2024, updated September 24, 2025)",
+      "used": "Router only for stationary devices in extremely strategic locations; a tower on a mountain peak rather than a tall building; poorly placed routers gobble hops; too many neighbouring routers cause collisions"
+    },
+    {
+      "name": "Meshtastic, Device Configuration (docs version 2.8, undated)",
+      "used": "Router always rebroadcasts once, visible in the node list; Router Late after all other modes; Rebroadcast mode All repeats messages from other meshes; Router turns on power saving on ESP32 and it cannot be turned off; Rebroadcast mode All, the default, also rebroadcasts other meshes with the same modem settings, including when encryption settings differ"
+    },
+    {
+      "name": "Meshtastic, iPhone app guide: Settings (docs version 2.8, undated)",
+      "used": "Repeater role deprecated; use Router or Router Late"
+    },
+    {
+      "name": "Meshtastic, Encryption (docs version 2.8, undated)",
+      "used": "Do not configure private channels on unattended nodes; nodes relay traffic they can't decrypt, so an unattended router doesn't need the key; physical access to a node makes the key easy to extract"
+    },
+    {
+      "name": "Meshtastic, Power Configuration (docs version 2.8, undated)",
+      "used": "Power Saving disables Bluetooth, serial, Wi-Fi and the screen; suited to low-current sources like solar panels"
+    },
+    {
+      "name": "Elecrow, ThinkNode M1 User Manual (undated; shows firmware 2.7.26)",
+      "used": "Only the listed antenna types allowed; changes not approved by the maker could void the user’s authority to operate"
+    },
+    {
+      "name": "Meshtastic release notes: firmware releases list (github.com/meshtastic/firmware and api.meshtastic.org), Android app releases (github.com/meshtastic/Meshtastic-Android), iPhone app App Store listing; checked 2026-12-15",
+      "used": "Versions checked against: firmware 2.7.26 (newest stable, labelled Beta) and 2.8.3 (newest alpha); Android app 2.8.5 (Latest, November 27); iPhone app 2.7.30 (needs iOS 17.5 or later; recommends Long Turbo for US radios)"
+    }
+  ],
+  "reviewed": "2026-12-15",
+  "asOf": "2026-12-15"
+}

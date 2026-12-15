@@ -630,7 +630,7 @@ class ToolDataValidation(unittest.TestCase):
         self.assertTrue(any(all(x in e for x in parts) for e in errors), (parts, errors))
 
     def test_tool_names(self):
-        self.assertEqual(TOOL_NAMES, ('daylight', 'sos', 'water', 'windchill'))
+        self.assertEqual(TOOL_NAMES, ('daylight', 'sos', 'water', 'windchill', 'commscard'))
 
     def test_valid_and_empty(self):
         self.assertEqual(validate_tooldata([tooldata()]), ([], []))

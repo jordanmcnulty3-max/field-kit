@@ -1,0 +1,261 @@
+{
+  "id": "surv-comms-handhelds",
+  "title": "Handheld radios: FRS, GMRS, MURS, CB and ham",
+  "category": "comms",
+  "keywords": [
+    "walkie talkie",
+    "walkie talkies",
+    "two way radio",
+    "frs",
+    "gmrs",
+    "murs",
+    "cb",
+    "ham",
+    "ham radio",
+    "amateur radio",
+    "radio licence",
+    "radio license",
+    "gmrs license",
+    "call sign"
+  ],
+  "summary": "In normal times FRS radios need no licence: anyone may use them, up to 2 watts. GMRS needs an FCC licence (18 or older, $35, 10 years) that also covers the relatives the rule lists. MURS and CB need no licence. Ham radio needs each person to pass an exam. The FCC’s emergency rules are quoted below. Without a ham licence, use FRS, CB channel 9 or a licensee’s GMRS radio to call for help (this app’s caution). For a group of friends, FRS radios for everyone is the simplest start.",
+  "doFirst": [
+    "For a family with no licence: FRS radios, the same model for everyone if you can (FCC, Family Radio Service; this app’s advice). More in Which radios to get, below.",
+    "A radio that goes over the FRS power limits or uses the eight GMRS-only channels is a GMRS radio and needs a licence (FCC, Family Radio Service).",
+    "To call for help: FRS, CB channel 9, or a GMRS licensee’s radio with their permission, and say where you are, plainly (In an emergency: what the rules say, below)."
+  ],
+  "sections": [
+    {
+      "h": "The five kinds, in normal times",
+      "blocks": [
+        {
+          "p": "These are the FCC’s rules in normal times. The FCC page each one comes from is named in brackets."
+        },
+        {
+          "table": {
+            "head": [
+              "Service",
+              "Licence",
+              "Power"
+            ],
+            "rows": [
+              [
+                "FRS (Family Radio Service)",
+                "None: licensed by rule. Anyone, any age (FCC, FRS)",
+                "Up to 2 watts; 0.5 watt on channels 8 to 14 (FCC, FRS)"
+              ],
+              [
+                "GMRS (General Mobile Radio Service)",
+                "FCC licence, 18 or older; covers the relatives the rule lists (FCC, GMRS; eCFR, section 95.1705)",
+                "Depends on the channel; see A channel plan for handhelds (eCFR, Part 95)"
+              ],
+              [
+                "MURS (Multi-Use Radio Service)",
+                "None: licensed by rule (FCC rules, Federal Register, 2017)",
+                "No more than 2 watts output (eCFR, section 95.2767)"
+              ],
+              [
+                "CB (Citizens Band)",
+                "None. Anyone, any age (FCC, CB)",
+                "4 watts output AM or FM; 12 watts single sideband (eCFR, section 95.967)"
+              ],
+              [
+                "Ham (Amateur Radio Service)",
+                "FCC licence for each person, after an exam (FCC, Amateur)",
+                "Not covered here"
+              ]
+            ]
+          }
+        },
+        {
+          "link": "s:surv-comms-channel-plan",
+          "label": "A channel plan for handhelds"
+        }
+      ]
+    },
+    {
+      "h": "FRS: no licence",
+      "blocks": [
+        {
+          "list": [
+            "In normal times FRS is licensed by rule: no individual licence is needed if you follow the rules. Anyone may use it, whatever their age, unless they represent a foreign government (FCC, Family Radio Service).",
+            "22 channels, all shared with GMRS, so you may hear licensed GMRS users on them. No channel belongs to anyone: users must cooperate to avoid interference (FCC, Family Radio Service).",
+            "Range: channels 8 to 14 usually reach less than half a mile (0.8 km); channels 1 to 7 and 15 to 22 can reach farther, depending on conditions (FCC, Family Radio Service). How far radios reach explains what sets range.",
+            "Don’t modify an FRS radio, and use only an FCC-certified one. A radio that goes over the FRS power limits or uses the eight GMRS-only channels is a GMRS radio and needs a licence (FCC, Family Radio Service).",
+            "The FRS antenna must be built in and not removable (eCFR, Part 95, section 95.587)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-range",
+          "label": "How far radios reach"
+        }
+      ]
+    },
+    {
+      "h": "GMRS: one licence per family",
+      "blocks": [
+        {
+          "list": [
+            "In normal times you need a valid FCC licence to use a GMRS station. Only individuals can get one, at 18 or older (FCC, GMRS; eCFR, section 95.1705).",
+            "The licence lasts 10 years and can be renewed from 90 days before it ends (FCC, GMRS). The application fee is $35, new or renewal (FCC, fee filing guide, effective March 2, 2023).",
+            "The licensee may let immediate family members use the station. The rule lists them: “spouse, children, grandchildren, stepchildren, parents, grandparents, stepparents, brothers, sisters, aunts, uncles, nieces, nephews, and in-laws” (eCFR, section 95.1705). It does not cover friends, or anyone not on that list, even in your home: anyone else in the group who wants GMRS needs their own licence (this app’s reading of the same rule).",
+            "Give your call sign at the end of a transmission, and at least every 15 minutes during a long one, in English or Morse code (eCFR, section 95.1751).",
+            "Use plain words. Coded messages or messages with hidden meanings are not allowed on GMRS; “10 codes” are (eCFR, section 95.1733).",
+            "A GMRS user can expect “a communications range of one to twenty-five miles” (2 to 40 km), depending on the kind of station, the terrain and whether a repeater is used (FCC, GMRS). Repeaters may not be linked over the internet to reach farther (FCC, GMRS)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "MURS and CB: no licence",
+      "blocks": [
+        {
+          "list": [
+            "MURS is licensed by rule, like FRS (FCC rules, Federal Register, August 29, 2017). A MURS radio may put out no more than 2 watts (eCFR, section 95.2767). Its five channels are in A channel plan for handhelds.",
+            "The highest point of a MURS antenna must not be more than 60 feet (18.3 m) above the ground or 20 feet (6.1 m) above the highest point of the structure it is on (eCFR, section 95.2741). Field Kit does not cover MURS’s other rules.",
+            "CB needs no individual licence in normal times. Anyone of any age may use it, except foreign governments, federal agencies and people under an FCC cease-and-desist order (FCC, CB). It has 40 channels (FCC, CB).",
+            "CB power: no more than 4 watts on AM or FM, and 12 watts on single sideband (eCFR, section 95.967). Never add an amplifier or raise a CB radio’s power (FCC, CB).",
+            "Keep each CB conversation to 5 minutes, then wait at least 1 minute before transmitting again on the same channel. Emergency calls and help for travelers are exempt (eCFR, section 95.957).",
+            "A CB antenna on a building or tree may reach no more than 20 feet (6 m) above it, or 60 feet (18 m) above the ground; lower near airports. Car and handheld antennas have no height limit (FCC, CB)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-channel-plan",
+          "label": "A channel plan for handhelds"
+        }
+      ]
+    },
+    {
+      "h": "Ham radio: a licence for each person",
+      "blocks": [
+        {
+          "list": [
+            "In normal times, using an amateur station needs an FCC amateur licence. You get one by passing an exam given by volunteer examiners (FCC, Amateur Radio Service).",
+            "Most people start with the Technician licence: a 35-question exam, with at least 26 right to pass (FCC, operator class). General and Amateur Extra come after (FCC, Amateur Radio Service).",
+            "The licence normally lasts 10 years (eCFR, section 97.25). The application fee is $35 (FCC, fee filing guide, effective March 2, 2023).",
+            "A Technician licence covers small handheld radios for keeping in touch with other hams in your area (ARRL, Getting your Technician license).",
+            "Give your call sign at the end of each contact and at least every 10 minutes during it (eCFR, section 97.119). Messages coded to hide their meaning are not allowed (eCFR, section 97.113).",
+            "A licence is for one person: unlike GMRS, there is no family cover (this app’s reading of eCFR, sections 97.5 and 97.7). When the station transmits it must have a licensed control operator (eCFR, sections 97.5 and 97.7).",
+            "Someone without a licence may help say a message over a ham station when “the control operator is present at the control point and is continuously monitoring and supervising” them (Code of Federal Regulations, section 97.115). This is how family members without a licence can talk on a ham radio (this app’s reading)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "In an emergency: what the rules say",
+      "blocks": [
+        {
+          "p": "These are the FCC’s words. Field Kit does not read more into them than they say."
+        },
+        {
+          "list": [
+            "Emergency messages are “Communications concerning the immediate safety of life or protection of property.” (eCFR, section 95.303, for FRS, GMRS, MURS and CB.)",
+            "GMRS: “Any GMRS channel may be used for emergency communications or for traveler assistance.” “Operators of GMRS stations must, at all times and on all channels, give priority to emergency communications.” (eCFR, section 95.1731.)",
+            "GMRS: a licensee “may allow anyone to operate his or her GMRS station if necessary to communicate an emergency message.” (eCFR, section 95.1705.) This is the licensee’s radio, with the licensee’s permission.",
+            "FRS is open to anyone for ordinary two-way talk (FCC, Family Radio Service). This rule also allows one-way calls for help: “FRS units may be used for one-way communications that are emergency messages.” (eCFR, section 95.531.)",
+            "For an emergency message, a radio that lets you choose its power may use “the highest transmitting power available.” Otherwise use the least power that gets the message through (eCFR, section 95.367).",
+            "CB: “CBRS Channel 9 may be used only for emergency communications or traveler assistance.” (eCFR, section 95.931.) Emergency calls have priority on every CB channel at all times (FCC, CB).",
+            "Ham: “No provision of these rules prevents the use by an amateur station of any means of radiocommunication at its disposal to provide essential communication needs in connection with the immediate safety of human life and immediate protection of property when normal communication systems are not available.” (Code of Federal Regulations, section 97.403.)",
+            "Ham: “No provision of these rules prevents the use by an amateur station in distress of any means at its disposal to attract attention, make known its condition and location, and obtain assistance.” “No provision of these rules prevents the use by a station, in the exceptional circumstances described in paragraph (a) of this section, of any means of radiocommunications at its disposal to assist a station in distress.” (eCFR, section 97.405.)"
+          ]
+        },
+        {
+          "warn": "In normal times, without a ham licence don’t transmit on a ham radio unless a licensed operator is at the controls supervising you (section 97.115, above). To call for help, use FRS, CB channel 9, or a GMRS licensee’s radio with their permission. The ham emergency rules speak of “an amateur station” and “a station”; they do not say whether a person without a licence may use a ham radio in distress (this app’s caution and reading)."
+        },
+        {
+          "p": "When you call for help, say where you are, plainly: the ham rule above speaks of a station in distress making known “its condition and location”, and the MEDEVAC 9-line starts with the location. Radio discipline’s rule against saying where anyone is does not apply then (this app’s rule)."
+        },
+        {
+          "link": "s:surv-comms-discipline",
+          "label": "Radio discipline"
+        },
+        {
+          "link": "r:9line",
+          "label": "MEDEVAC 9-line"
+        }
+      ]
+    },
+    {
+      "h": "Which radios to get",
+      "blocks": [
+        {
+          "list": [
+            "Everyone: FRS radios. No licence, any age, and they can talk to GMRS radios on the shared channels (FCC, Family Radio Service; eCFR, section 95.531). Get the same model for the whole group if you can, so channels and settings match (this app’s advice).",
+            "Get radios sold as FRS radios. In the personal radio services, which include FRS, GMRS, MURS and CB, “no person shall operate a transmitter in any Personal Radio Service unless it is a certified transmitter” (eCFR, section 95.335). Treat a radio sold for ham use as a ham radio, even if it can tune FRS channels: without a ham licence, don’t use one on FRS (this app’s caution).",
+            "A household that wants more power or a repeater: one adult gets a GMRS licence, which covers the relatives the rule lists, not friends (eCFR, section 95.1705). The power on each channel is in A channel plan for handhelds.",
+            "Anyone who wants to reach farther and learn more: a ham licence, one person at a time (FCC, Amateur Radio Service).",
+            "Each household: a weather radio for news from outside, receive only (News from outside).",
+            "Meshtastic radios, for texting and positions, are covered in Meshtastic radios: strengths and limits."
+          ]
+        },
+        {
+          "link": "s:surv-comms-channel-plan",
+          "label": "A channel plan for handhelds"
+        },
+        {
+          "link": "s:surv-comms-news",
+          "label": "News from outside"
+        },
+        {
+          "link": "s:surv-comms-meshtastic",
+          "label": "Meshtastic radios: strengths and limits"
+        },
+        {
+          "link": "s:surv-comms-procedure",
+          "label": "Talking on the radio"
+        },
+        {
+          "link": "u:commscard",
+          "label": "Comms card"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "FCC, Family Radio Service (FRS) (fcc.gov, updated September 27, 2022)",
+      "used": "Licensed by rule, no individual licence; anyone regardless of age, personal or business, unless representing a foreign government; 22 channels; 2 W ERP on 1 to 7 and 15 to 22, 0.5 W on 8 to 14; channels 8 to 14 usually less than one-half mile, 1 to 7 and 15 to 22 longer range depending on conditions; all channels shared with GMRS; a radio over the limits or on the eight GMRS-only frequencies is GMRS and needs a licence; no modification, FCC-certified; no telephone interconnection; no channel assigned exclusively, users must cooperate"
+    },
+    {
+      "name": "FCC, General Mobile Radio Service (GMRS) (fcc.gov, undated)",
+      "used": "Licence required; individuals only; 18 or older; 10-year term, renew from 90 days before expiry; family members may operate; 30 channels; range one to twenty-five miles depending on station class, terrain and repeater use; repeaters not linked over the internet"
+    },
+    {
+      "name": "FCC, Citizens Band Radio Service (fcc.gov, April 13, 2017)",
+      "used": "No individual licence; anyone of any age except foreign governments, federal agencies and persons under a cease-and-desist order; 40 channels; channel 9 for emergencies or traveler assistance; no power increase or amplifier; antenna height 20 feet above structure or 60 feet above ground, none for vehicle and handheld; emergency communications have priority on all channels"
+    },
+    {
+      "name": "FCC, Amateur Radio Service (fcc.gov, undated) and Operator Class (fcc.gov, April 20, 2017)",
+      "used": "Amateur operator licence grant required; exam by volunteer examiners; Technician, General, Amateur Extra; Technician exam 35 questions, at least 26 correct"
+    },
+    {
+      "name": "FCC, Wireless Telecommunications Bureau Fee Filing Guide, personal and amateur services (fcc.gov, effective March 2, 2023)",
+      "used": "GMRS new and renewal $35; amateur new and renewal $35"
+    },
+    {
+      "name": "eCFR, Title 47 Part 95, Personal Radio Services, Subparts A, B, D, E and J (ecfr.gov, up to date as of October 2026; Subpart J and section 95.335 read from copies of the current eCFR text at law.cornell.edu and syfert.com, as of September 29, 2026)",
+      "used": "Sections 95.303 (emergency messages), 95.335 (only certified transmitters in the personal radio services), 95.367 (highest power for emergency messages, else minimum), 95.531 (FRS emergency one-way messages; talk to GMRS), 95.587 (FRS antenna integral), 95.957 (CB 5 minutes, 1 minute wait), 95.931 (CB channel 9), 95.967 (CB 4 W AM/FM, 12 W PEP SSB), 95.1705 (GMRS licence; immediate family members, listed in full; anyone for an emergency message), 95.1731 (GMRS any channel for emergencies, priority), 95.1733 (no coded messages, 10 codes allowed), 95.1751 (GMRS call sign at end and every 15 minutes), 95.2741 (MURS antenna height), 95.2767 (MURS 2 W output)"
+    },
+    {
+      "name": "FCC, Personal Radio Service Reform, final rule (Federal Register, 82 FR 41096, August 29, 2017)",
+      "used": "MURS devices licensed by rule at two watts"
+    },
+    {
+      "name": "eCFR, Title 47 Part 97, Amateur Radio Service (ecfr.gov, up to date as of October 2026)",
+      "used": "Sections 97.5 (station under control of a licensee), 97.7 (control operator), 97.25 (10-year term), 97.113 (no messages encoded to obscure meaning), 97.119 (identify at end and every 10 minutes), 97.405 (station in distress, quoted)"
+    },
+    {
+      "name": "Code of Federal Regulations, Title 47, sections 97.403 and 97.115 (current eCFR text of 97.403 as copied at syfert.com, as of September 29, 2026, the same words as the GPO October 1, 2002 edition; 97.115 as copied at FindLaw, current as of January 2, 2025)",
+      "used": "Section 97.403 quoted in full; section 97.115(b)(1), a third party may take part in stating a message while the control operator is present at the control point and continuously monitoring and supervising"
+    },
+    {
+      "name": "ARRL, Getting Your Technician License (arrl.org, undated)",
+      "used": "Technician holders use small (2 meter) handheld radios to keep in touch with other hams in their area"
+    },
+    {
+      "name": "Field Kit’s Emergency tab, Reports (this app) and Radio discipline (a topic in this app)",
+      "used": "Line 1 of the MEDEVAC 9-line is the location of the pickup site; the rule never to say where anyone is on an open channel, and its exception for calling for help"
+    }
+  ],
+  "reviewed": "2026-12-15"
+}

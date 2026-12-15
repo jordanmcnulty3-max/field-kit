@@ -1518,3 +1518,206 @@ Food from the land pack (v7.7), whole-branch review fixes: number 215.
    has set one has shown you how. Have a cage trap's owner show you how it sets." Cost if wrong: someone with no one to show them cannot
    use a body-gripping or cage trap from this page alone. Say if you want the body-gripping steps researched further (for example a
    manufacturer's instructions) for a later release.
+
+Comms pack (v7.13), Meshtastic topics: numbers 220 to 229. All five pages carry "As of 2026-12-15" (drafts until the review's fix
+round); three say the steps have not yet been tried on the group's radios.
+
+220. **Reaching 20 to 50 miles, and a relay radio (surv-comms-range).** You asked what it takes to reach 20 to 50 miles. No Meshtastic
+   page promises it: Meshtastic describes a few miles (several kilometers), and the long contacts it lists (103 to 220 miles) were
+   made with towers, larger or outdoor antennas, or a weather effect over the sea; the page gives the sites for only one. The page answers with what it would take (height at both ends
+   or a relay on high ground, a clear path checked with Meshtastic's Site Planner, relays in a chain within the hop limit, a test from
+   the real places) and says, as this app's caution, "Don't count on 20 to 50 miles" until tested. On a relay, the sources say more
+   than the first draft did (corrected after review): Meshtastic says not to put private channels on radios left unattended, that
+   radios relay traffic they can't decrypt, so an unattended router doesn't need the key, and that physical access makes a key easy to
+   extract (Encryption); a relay on the default Rebroadcast mode passes messages from other meshes with the same modem settings even
+   when their encryption differs (Device configuration). So a relay without the key can pass the group's messages, if it shares the
+   group's region, preset and frequency slot. What the sources do not settle is the slot: left at 0, it comes from the primary channel's
+   name (LoRa configuration), so a keyless relay would carry the group's channel name, or every radio's slot would have to be set to
+   the same number by hand, which has not been tried. Today the page states this and says, as this app's caution, not to put a relay up yet. Say
+   whether you want a fixed, keyless relay researched and tried once radios arrive (where, who owns the site, and how it gets the slot).
+221. **Which preset and which firmware (surv-comms-radio-setup).** Radios hear each other only on the same preset. Meshtastic's default
+   is Long Fast, but a US radio first set up from its own screen starts on Long Turbo, the iPhone app 2.7.30 recommends Long Turbo, and
+   the two can't hear each other. Stable firmware is 2.7.26; 2.8 is still a test release. Today the page says: agree one preset and set
+   it on the radio that shares the channel (Replace by QR code copies it), and use Stable firmware on every radio. Say which preset the
+   group uses, so the comms plan and these pages can name it.
+222. **Exact or approximate positions on the private channel (surv-comms-private-channel).** The channel decides whether positions go out
+   exact, approximate or not at all. Field Kit shows teammates either way and labels a reduced one "Approximate position". Today the
+   page says to turn Precise location on if the group wants exact positions, or set the precision the group agrees, and never 0. Say
+   which the group wants (exact helps find someone; approximate gives less away if a radio is lost with the key on it).
+223. **How often to change the channel key (surv-comms-private-channel).** Meshtastic says to change channel keys "from time to time"
+   and gives no interval. Today the page says that, says how (new key on one radio, Replace by QR code on every other, face to face),
+   and says to change it at once if a radio holding it is lost or taken. Say whether the group wants a set schedule (for example at each
+   get-together).
+224. **Sharing the QR code only face to face (surv-comms-private-channel).** No Meshtastic page opened says the code holds the key or
+   warns against posting it; it follows from what the code does (it gives the other radio your channels) and that any radio holding a
+   key can read the channel. Meshtastic's older Android page shows the Share button sending the link by chat, SMS or email. Today the
+   page says never post the code or its link and never send them by text, email or chat (this app's rule); after review it also says
+   never print the code on a label or write it to an NFC tag (the iPhone app offers both). Say if a member who can't come in person
+   may be sent the link some other way, and how.
+225. **Skipping "nearby meshes" in the guided set-up (surv-comms-radio-setup).** The first-time set-up can offer to join nearby meshes
+   (iPhone on firmware 2.8; Android on radios with the Mesh Beacon module). No page opened says what Join does to the channel list
+   (re-checked after review: Android Connections and iPhone Getting Started; iPhone says only that Add appears when the mesh uses your
+   preset and only needs its channel added). Today the page says to skip it (this app's advice), because
+   the group's channel comes by QR code with Replace next. Say if you would rather it were left unsaid until a radio is tried.
+226. **A fixed Bluetooth PIN on radios with no screen (surv-comms-radio-setup).** A radio with no screen pairs with a published default
+   PIN. Today the page says, as this app's caution, to set a fixed PIN of your own (six digits, 100000 to 999999), because anyone who
+   pairs with the radio can reach its settings, and never to write it in Field Kit. The ThinkNode M1 has a screen, so this matters only
+   if the group buys screenless radios. After review it also says, as this app's caution, never to choose the pairing mode No PIN
+   (Just Works), which the Android app offers. Say if you agree.
+227. **Radios in the cold (surv-comms-power).** The ThinkNode M1's manual rates it for use from 14°F to 122°F (-10 to 50°C) and gives
+   battery life of 6 to 100 hours with no conditions. No source opened says how a radio's battery behaves below that. Today the page
+   says, as this app's caution, to carry the radio inside your coat when it is colder than 14°F, and to time your own radio's battery.
+   Say whether the group wants this tested when radios arrive (a night outside in January, timed).
+228. **Making the channel key with only iPhones (surv-comms-private-channel).** No Meshtastic iPhone page opened describes a control
+   that makes a new random key; the Android app has one (the refresh icon beside PSK). The iPhone label "Securely Encrypted" means only
+   that the key is 128 or 256 bits long, so a key someone makes up and types can pass and still be easy to guess. Today the page says,
+   as this app's caution: don't make up a key and type it in, and if no one in the group has an Android phone, wait until the iPhone
+   steps have been tried on a radio. Say whether someone in the group has an Android phone for setting up the channel, or whether the
+   iPhone steps should be tried first when the radios arrive.
+229. **Firmware updates on the ThinkNode M1 (surv-comms-radio-setup).** Meshtastic's Android guide says some radios' bootloaders can't
+   take a Bluetooth update (the app warns), and that a stock nRF bootloader can't reliably finish an interrupted over-the-air update;
+   the ThinkNode M1 is an nRF52840 radio, and its manual gives only one way to update it: by USB cable from a computer at
+   flasher.meshtastic.org. Today the page says to update the app first, to stop if the app warns that the radio can't take a Bluetooth
+   update, and, if an update fails and the radio won't start, not to keep retrying from the phone but to recover it by USB from a
+   computer. Say whether someone in the group has a computer to update and recover radios by USB, and whether the first update should
+   be tried on one radio before the others.
+
+Comms pack (v7.13), other radios (handhelds, channel plan, news, radio procedure): numbers 235 to 245. The four pages were
+checked by an independent review and fixed; they are no longer drafts.
+
+235. **Emergency use of ham radios by people without a licence (surv-comms-handhelds).** The FCC's emergency rules for ham radio
+   (§ 97.403 and § 97.405) speak of "an amateur station" and "a station"; no FCC page opened says a person without a licence may
+   transmit on one. Today the page quotes the rules word for word and, as this app's caution, says: without a ham licence, don't
+   transmit on a ham radio; to call for help use FRS, CB channel 9, or a GMRS licensee's radio with their permission. Say if you want
+   this checked with a licensed ham or the ARRL before release. § 97.403 is quoted from the 2002 printed edition because the current
+   eCFR page for that section would not open; a reviewer should compare it with today's eCFR.
+   After review: today's text (eCFR as of September 29, 2026, Syfert's copy) is word for word the 2002 text, and the page now cites it as
+   current. The caution is worded for normal times: without a ham licence, don't transmit on a ham radio unless a licensed operator is at
+   the controls supervising you (§ 97.115, which the page now quotes as how family members without a licence can talk on ham radio). The
+   distress case is left open: the page says the rules do not say whether a person without a licence may use a ham radio in distress
+   (this app's caution and reading). The ARRL check before release still stands.
+236. **GMRS for a group of friends (surv-comms-handhelds).** A GMRS licence lets the licensee's immediate family use the station, not
+   friends. Today the page says each household that wants GMRS needs its own licence ($35, 10 years, 18 or older) and recommends FRS for
+   everyone, GMRS only for a household that wants more power or a repeater. Say whether the group wants GMRS at all.
+   After review: the page quotes the rule's full list (spouse, children, grandchildren, stepchildren, parents, grandparents,
+   stepparents, brothers, sisters, aunts, uncles, nieces, nephews, in-laws), wherever they live, and says, as this app's reading, that
+   friends and anyone else not on the list, even in your home, need their own licence. So one licence may cover relatives in several
+   of the group's households. Say whether that changes who in the group should get one.
+237. **Same radio model for everyone (surv-comms-handhelds).** No source says to buy one model; it is this app's advice, so channels
+   and settings match. Say if the group already owns mixed radios.
+238. **Main, backup and help channels (surv-comms-channel-plan).** The page tells the group to pick three FRS channels from 1 to 7 or
+   15 to 22 and write them on the Comms card; it names no numbers (the choice belongs on the card, not in the public app). Say which
+   three the group uses so the comms plan can refer to them.
+239. **Privacy codes (surv-comms-channel-plan).** Codes only filter what you hear. Today the page says, as this app's advice, to turn
+   the code off when listening for anyone needing help, and that the whole group must use the same code and mode if it uses one. Say
+   whether the group uses a code at all.
+240. **MURS (surv-comms-handhelds).** The FCC's MURS page would not open; the page says MURS is licensed by rule at 2 watts and gives no
+   channels or other rules. Say whether anyone in the group has MURS radios; if so the page needs another attempt at the FCC page.
+   After review: the MURS rules were read from copies of the current eCFR (Subpart J). The pages now give MURS's five frequencies, its
+   2-watt limit and its antenna height rule, and say Field Kit does not cover MURS's other rules (such as what it may be used for). The
+   rule gives the channels no numbers; the channel plan says, as this app's caution, to check each radio's manual. The FCC's MURS page
+   still fails.
+243. **Radios sold for ham use, on FRS (surv-comms-handhelds).** The rules say only certified transmitters may be used in the personal
+   radio services (FRS, GMRS, MURS, CB). Cheap multi-band ham handhelds can often be set to FRS channels. The FCC advisory on such radios
+   (DA 18-980) opened only as a summary page. Today the page says, as this app's caution: get radios sold as FRS radios, and treat a
+   radio sold for ham use as a ham radio even if it can tune FRS channels, so without a ham licence don't use one on FRS. Say if anyone
+   in the group already owns such a radio.
+244. **Recordings from a scanner (surv-comms-news).** The FCC guide opened (Spanish edition) forbids using what you hear for your own
+   benefit; the review read its recordings line as about cordless phone conversations. Today the page says, as this app's caution:
+   never sell or publish recordings of what you hear. Say if you agree.
+245. **Set up the weather radio and find the FEMA station now (surv-comms-news).** Both need the internet or a phone (the NWS county
+   list or its phone number; FEMA's station list). Today the page says, as this app's advice, to do both now, while the internet and
+   phones work, and write them on the Comms card. Say if the group wants this on its checklist.
+241. **Shortwave (surv-comms-news).** No federal, NWS, FEMA, Ready.gov or ARRL page found says what to listen for on shortwave. Today the
+   page says Field Kit has no checked advice on it yet and not to let a shortwave set replace the battery or hand-crank radio. Say
+   whether you want shortwave researched further.
+242. **The nearest FEMA warning station (surv-comms-news).** FEMA lists 72 National Public Warning System radio stations with
+   frequencies. The page does not name the nearest (that would point to the group's area); it says to find it on FEMA's list and write
+   it on the Comms card. Say if you would rather the app named it.
+
+
+Comms pack (v7.13), plan, signals and hardening: numbers 250 to 263. All six pages were drafts until the review fix round.
+
+250. **The group's four ways to reach each other (surv-comms-start).** The hub explains PACE (primary, alternate, contingency,
+   emergency) from CISA, and gives an example labelled as this app's suggestion: phones (text first), then Meshtastic radios on the
+   private channel, then handheld radios, then meeting points, notes, whistles and lights. It also says, as this app's caution, that a
+   Meshtastic radio is used through a phone, so keep phones charged whatever level you are on. Say which ways the group wants at each
+   level, so the hub and the Comms card help can name them.
+251. **Check-in times and listening times (surv-comms-group-plan).** No source gives check-in times for a household group. Today the page
+   says to pick times everyone can keep, every day, to keep a check-in to "who you are, and whether all is well", and to agree how long
+   after a missed one the group acts. For battery, it suggests set listening times instead of listening all day, citing the ham
+   "Wilderness Protocol" pattern (five minutes from the top of the hour, every three hours, 7 a.m. to 7 p.m., ARRL) as an example, and
+   suggests one radio left on at home. Say what times the group wants, and whether a home radio stays on. (The hub's gear table also
+   says handheld radios are for "talking by voice" as this app's summary; the handheld pages have landed and are now named and linked
+   there, but none says "voice" in so many words.) Changed in the review fix round: a radio that is on sends its position now and then,
+   and a signal can show roughly where it comes from, so a radio left on at home can point to where the group lives. The page now
+   suggests, as this app's suggestion, switching a radio on at home for the listening times and when the group is apart and needs it
+   to pass messages on, and keeping it off otherwise. Say if the group would rather keep one on all the time.
+252. **When someone goes silent (surv-comms-group-plan).** Today the page says: keep trying at each check-in, go down the four ways,
+   look at the teammate pins on the map, then after the agreed time go looking, starting from the last known place, and, as this app's
+   caution, never alone: at least one other person, telling someone where and when back. During a fallout warning nobody goes out
+   (Fallout warning). Say how long the group waits before going to look, and who goes (adults only?). Added in the review fix round:
+   if the group never agreed a time, the page says to agree one at once, together, and write it on the Comms card under "If someone
+   goes silent" (this app's suggestion); it also asks the out-of-town contact (D262), says the map pins are Android-only, and has a
+   short list for the person who is cut off. The number is still yours to set.
+253. **The Comms card's "Meshtastic channel name" field.** Set up the private channel says "Never type the channel key or the channel
+   name into the Comms card", but the card has a "Meshtastic channel name" field. The group plan page avoids the question and only
+   warns about keys and passwords. Say whether the channel name may go on the card (it is not the key, but it helps a stranger find the
+   channel) or the field should change. Resolved in the review fix round: the card drops its "Meshtastic channel name" field, so the
+   page's rule and the card agree. Say if you want the field back (and the page's rule changed). Closed in the plan pages' fix round:
+   The group's comms plan now says never to put the channel key, the channel name or a password on the Comms card, on paper, in a note
+   or in a message, as Set up the private channel does. Nothing left to decide unless you want the field back.
+254. **Hand and arm signals from a 1987 manual (surv-comms-signals).** The newer Army visual signals manual (TC 3-21.60, 2017) could not
+   be opened, so the five signals (halt, freeze, come here or follow me, assemble or rally, disregard) are worded from FM 21-60 (1987),
+   named with its year, with no drawings. Say if the group wants other signals, or fewer, and whether the children should learn them.
+255. **Whistle codes (surv-comms-signals).** Three blasts for help is the app's rule everywhere. Paddling courses use one blast for
+   attention and five for danger "in some locations", and five for an emergency on the coast; the page shows these only as options to
+   agree. It also suggests, as this app's suggestion, giving each child a whistle and teaching three blasts for help. Say which codes
+   the group adopts.
+256. **Notes at a meeting point (surv-comms-group-plan, surv-comms-signals).** CDC says to leave a note at home saying where you are
+   going. The pages suggest a note at the meeting point too, with the time and where you went, and warn that anyone can read a note.
+   No source opened gives trail marks, so none are given. Say if the group wants a fixed note format or a mark.
+257. **What never goes on an open channel (surv-comms-discipline).** As this app's rule, the page says never to say where anyone is,
+   where the group lives or keeps supplies, or what it plans, on an open channel (a public Meshtastic channel, and any handheld channel,
+   which anyone tuned to it can hear), and that positions travel only on the private Meshtastic channel and meeting points are agreed
+   face to face or on paper. Say if the group wants it looser (for example, naming a meeting point by an agreed code word).
+258. **Radio names (surv-comms-discipline).** The radio broadcasts its long name. As this app's caution, the page says not to use a full
+   real name or anything that says where you live. This sits beside Radio set-up's "use names the group will recognise". Say what
+   naming the group wants.
+259. **Which spares to shield from EMP (surv-comms-emp).** CISA's first level for spares is: unplug power, data and antenna lines, turn
+   off what can't be unplugged, and wrap spare electronics in aluminum foil or put them in Faraday containers. No source opened says
+   how to make or test one or how well foil works, and none promises any device survives. Today the page suggests a spare radio, a
+   battery or hand-crank radio, batteries and cables, and says to put a Meshtastic radio's antenna back on before switching it on. Say
+   which spares the group wants kept this way, and whether to buy a container. Added in the review fix round, from the same CISA guide:
+   take battery packs out of spare small electronics where the battery comes out, keep phones and radios not in use switched off and
+   off the charger, and keep a battery-operated AM/FM/NOAA radio for alerts; CISA names heavy-duty foil or inexpensive Faraday bags for
+   small spares, but the copy opened stops before saying how to use them.
+260. **EMP: planning for failure (surv-comms-emp).** The page says, as this app's caution, "Plan as if phones and radios may fail: keep
+   the plan on paper and agree meeting points", and that nobody can say for sure whether a particular phone, radio or car would keep
+   working. Say if you agree with that framing.
+261. **Which checked page gets the comms link (surv-fallout-get-ready).** One link block may be added to Get ready for fallout. It now
+   points from "A plan for being apart" to The group's comms plan. The other candidates were the news page (not yet in this branch) and
+   EMP and protecting electronics. Say if you would rather it pointed elsewhere.
+262. **The out-of-town contact (surv-comms-group-plan).** FEMA's plan names one person outside your community or State that everyone
+   calls or texts to say where they are and that they are safe, because a long-distance call may get through when a local one won't.
+   The group plan now asks for one, says to practise calling or texting them, and to ask them when someone goes silent. The Comms card
+   has no field for it, so the page says to write it in Notes. Get ready for fallout calls the same person an out-of-state contact.
+   Say who it is (on the card and on paper, not in the app), and whether the card should get its own field for it.
+263. **Phones off or in airplane mode (surv-comms-phones, surv-comms-group-plan).** The FCC says a phone that is switched off or in
+   airplane mode gets no emergency alerts. To save battery the pages still suggest power-saving modes and airplane mode, and now add,
+   as this app's suggestion, to turn the phone back on (or out of airplane mode) at each check-in time and to keep the battery or
+   hand-crank radio for alerts in between. Say whether one phone in the group should stay on all the time for alerts instead.
+265. **Saying where you are when calling for help (surv-comms-discipline, surv-comms-handhelds).** Radio discipline's rule (never say
+   where anyone is on an open channel) now has one exception, as this app's rule: when you call for help in an emergency, say where you
+   are, plainly. Handheld radios says the same in its emergency section and its Do first. Both rest on the ham rule that lets a station
+   in distress "make known its condition and location" and on the MEDEVAC 9-line, whose first line is the location. Say if the group
+   wants a narrower exception (for example, only to emergency services, never on the group's own channels).
+266. **News in the moment (surv-comms-news).** News from outside now has a Do first: switch on a battery or hand-crank radio, tune to a
+   local AM or FM station, use a weather radio, and, as this app's suggestion, a car radio, with the Carbon monoxide page's garage line
+   quoted. A line after the SAME warning says, as this app's reading, that any weather station you can hear will do for listening; the
+   SAME code is what brings the alerts. Say if the group wants the car radio left out (it drains the car battery with the engine off;
+   no checked source says how fast).
+267. **Reporting a teammate missing (surv-comms-group-plan).** The group plan now says, in its Do first and its "goes silent" steps, to
+   report a teammate missing to emergency services or search and rescue if any phone works, once the agreed time has passed, with what
+   the plan holds (National Park Service trip plan: the contact "contact[s] authorities" and shares the plan). Plain text only: no 911
+   button, dial control or link. Say whether the report should come before the group goes to look, as now, or after.

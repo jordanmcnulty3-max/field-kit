@@ -1,0 +1,157 @@
+{
+  "id": "surv-comms-phones",
+  "title": "Phones when networks are partly up",
+  "category": "comms",
+  "keywords": [
+    "cell phone",
+    "texting",
+    "text messages",
+    "wea",
+    "phone battery",
+    "busy network",
+    "offline maps",
+    "no signal",
+    "no service"
+  ],
+  "summary": "Text rather than call: a text may get through when a call will not. Limit calls and don’t keep redialing. Charge everything while you can and use power-saving modes, but turn the phone back on at check-in times. Wireless Emergency Alerts are free and need no sign-up, but only reach a phone that is on, out of airplane mode and near a working tower. Save maps for offline use before you need them.",
+  "sections": [
+    {
+      "h": "Before it happens",
+      "blocks": [
+        {
+          "list": [
+            "Fully charge phones, batteries and portable chargers (FCC), above all when a storm is coming (FCC and FEMA).",
+            "Make sure family members and other contacts know how to send a text (FCC and FEMA).",
+            "Store at least one contact in each phone under the name “In Case of Emergency” or “ICE” (FEMA).",
+            "From Get ready for fallout: “Have several ways to get emergency alerts, including your area’s community alerts and the FEMA app (Ready.gov).”",
+            "FEMA suggests a household landline and an analog phone, with battery backup if the handset is cordless, for when mobile phone service is unavailable.",
+            "Save maps of the places you might need for offline use on each phone while you still have internet: Save map for offline, in the Tactical map’s Tools. They are listed under Saved maps and work with no signal (Field Kit)."
+          ]
+        },
+        {
+          "link": "a:areas",
+          "label": "Saved maps"
+        },
+        {
+          "link": "s:surv-fallout-get-ready",
+          "label": "Get ready for fallout"
+        }
+      ]
+    },
+    {
+      "h": "Text, don’t call",
+      "blocks": [
+        {
+          "list": [
+            "If you are using a mobile phone, a text message may get through when a phone call will not (FEMA).",
+            "Try texting if calls don’t go through (FCC).",
+            "Limit calls that are not emergencies (FCC).",
+            "Avoid redialing again and again (FCC).",
+            "Send check-ins by text at the agreed times (this app’s suggestion; The group’s comms plan)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-group-plan",
+          "label": "The group’s comms plan"
+        }
+      ]
+    },
+    {
+      "h": "Save battery",
+      "blocks": [
+        {
+          "list": [
+            "Switch phones and devices to power-saving modes and turn them off when not in use (FCC).",
+            "Lower the screen brightness, use airplane mode and close apps you aren’t using (US Department of Energy, as given in Radio batteries and charging).",
+            "A phone that is switched off or in airplane mode gets no alerts (FCC). Turn it back on, or take it out of airplane mode, at each check-in time, and keep the battery or hand-crank radio for alerts in between (this app’s suggestion).",
+            "If the phone runs a Meshtastic radio, check Bluetooth is still on after airplane mode (Radio batteries and charging).",
+            "Charge from a car only as Radio batteries and charging says, and read Carbon monoxide and burning fuel indoors first."
+          ]
+        },
+        {
+          "link": "s:surv-comms-power",
+          "label": "Radio batteries and charging"
+        },
+        {
+          "link": "s:surv-carbon-monoxide",
+          "label": "Carbon monoxide and burning fuel indoors"
+        }
+      ]
+    },
+    {
+      "h": "Wireless Emergency Alerts",
+      "blocks": [
+        {
+          "list": [
+            "Wireless Emergency Alerts (WEA) let officials send alerts to phones in a chosen area (FCC).",
+            "They are free, and you don’t need to sign up (FCC).",
+            "An alert looks like a text, with its own sound and vibration, but it is not a text message (FCC).",
+            "A phone gets them only when it is near, and served by, a tower of a carrier that takes part in WEA, and not while roaming on a network that doesn’t (FCC).",
+            "A phone that is switched off or in airplane mode gets no alerts (FCC).",
+            "Carriers may let you block all but National Alerts. National Alerts, from the President or FEMA’s Administrator, can’t be blocked (FCC).",
+            "With no working tower nearby, no alert can reach the phone: keep a battery or hand-crank radio too (Get ready for fallout)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-news",
+          "label": "News from outside"
+        }
+      ]
+    },
+    {
+      "h": "When the networks are down",
+      "blocks": [
+        {
+          "list": [
+            "Field Kit works with no network: its pages, its tools, the Comms card, and maps saved for offline use (Field Kit).",
+            "For messages with no phone network, the group’s Meshtastic radios carry text and positions radio to radio (Meshtastic radios: strengths and limits).",
+            "Go down the group’s list of ways to reach each other (Comms: where to start)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-meshtastic",
+          "label": "Meshtastic radios: strengths and limits"
+        },
+        {
+          "link": "s:surv-comms-start",
+          "label": "Comms: where to start"
+        },
+        {
+          "link": "u:commscard",
+          "label": "Comms card"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "FCC, Communicating During an Emergency (Consumer Connections, June 2018)",
+      "used": "Fully charge mobile phones, devices, batteries and portable rechargers; try texting if calls don’t go through; limit non-emergency calls; avoid repetitive redialing; power-saving modes and turn off when not in use"
+    },
+    {
+      "name": "FCC, FCC/FEMA Tips for Communicating During an Emergency (web page, last updated September 3, 2019)",
+      "used": "Charge your phone if a storm is coming; make sure family and other contacts know how to send mobile texts"
+    },
+    {
+      "name": "FCC Consumer and Governmental Affairs Bureau, Wireless Emergency Alerts (consumer guide, undated; mentions the October 4, 2023 national test)",
+      "used": "Alerts free, no sign-up; text-like message with a unique attention signal and vibration, not a text message; received near and served by a tower of a participating carrier; not received where the provider does not offer WEA or when roaming on a network that does not support it; carriers may allow blocking all but National Alerts, which come from the President or the FEMA Administrator and cannot be blocked; to receive a WEA the handset must be switched on and not on airplane mode"
+    },
+    {
+      "name": "FCC, Wireless Emergency Alerts (WEA) guide (web page, last updated July 31, 2019)",
+      "used": "WEA lets officials target alerts to specific geographic areas"
+    },
+    {
+      "name": "FEMA, Family Emergency Communication Plan (FEMA P-1094; copy hosted by the National Weather Service)",
+      "used": "A text message may get through when a phone call will not; an In Case of Emergency (ICE) contact; a landline and analog phone, with battery backup for a cordless receiver, when mobile phone service is unavailable"
+    },
+    {
+      "name": "Field Kit (this app): Save map for offline and Saved maps in the Tactical map; the app works offline",
+      "used": "Saving maps for offline use while online; saved maps work with no signal; pages, tools and the Comms card need no network"
+    },
+    {
+      "name": "Get ready for fallout, Radio batteries and charging, Meshtastic radios: strengths and limits, News from outside (other topics in this app)",
+      "used": "Several ways to get alerts (Ready.gov), quoted word for word; the battery or hand-crank radio; screen brightness, airplane mode and closing apps (US Department of Energy); Bluetooth after airplane mode; car charging; Meshtastic text and positions without a phone network; more on radios for news and alerts"
+    }
+  ],
+  "reviewed": "2026-12-15"
+}

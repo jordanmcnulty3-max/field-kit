@@ -872,7 +872,7 @@ def test_every_id_in_PACKS_exists_and_each_pack_holds_its_category():
     load = lambda d: {j['id']: j for j in (json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(root, d, '*.json')))}
     protocols, checklists, topics = load('protocols'), load('checklists'), load('survival')
     packs = _packs()
-    assert [k['topic'] for k in packs] == ['radiation', 'food', 'land'], packs   # the order is the index order: oldest pack first
+    assert [k['topic'] for k in packs] == ['radiation', 'food', 'land', 'comms'], packs   # the order is the index order: oldest pack first
     seen = []
     for k in packs:
         assert k['hub'].startswith('s:'), k['hub']
@@ -905,8 +905,13 @@ def test_every_id_in_PACKS_exists_and_each_pack_holds_its_category():
     assert 'land-kit' in checklists and checklists['land-kit']['category'] == 'land'
     assert sum(1 for t in topics.values() if t.get('category') == 'land') == 12
     assert not [i for i, t in topics.items() if t.get('category') == 'land' and t.get('draft')]
-    for k in packs[:2]:
+    for k in packs[:2] + packs[3:]:
         assert k['older'] == [], k
+    comms = packs[3]
+    assert comms['hub'] == 's:surv-comms-start' and comms['checklists'] == [] and comms['protocols'] == []
+    for tid, t in topics.items():   # every comms topic is new in v7.13 and carries the pack's id prefix
+        if t.get('category') == 'comms':
+            assert tid.startswith('surv-comms-'), tid
     for tid, t in topics.items():
         if t.get('category') == 'land':
             assert 's:' + tid in land['older'] or tid.startswith('surv-land-'), tid
@@ -1113,3 +1118,71 @@ def test_the_ice_rule_has_a_do_first_and_is_found_by_the_ice_words_without_movin
     assert ice == V77_ON_SCREEN['ice'] and 's:surv-traps-and-fishing' in ice
     assert [k for k in ICE_BEFORE if k.startswith('p:') and k not in ice] == []
     assert ice[0] == 'p:sprain-dislocation'
+
+
+# ---------- Comms (v7.13): search after the content (comms plan, Task 7; Review Focus 6) ----------
+# Measured on screen against the build of commit c9223bf (category lead and search pack, before any comms content);
+# docs/v7.13-rulings.md, "Task 7 (home, links, search)".
+
+COMMS_WORDS = ['radio', 'meshtastic', 'channel', 'ham', 'gmrs', 'frs', 'emp', 'repeater', 'weather radio', 'walkie talkie', 'comms']
+
+
+def _comms_keys():
+    root = os.path.join(os.path.dirname(__file__), '..', 'src')
+    keys = {'s:' + t['id'] for t in (json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(root, 'survival', '*.json')))
+            if t.get('category') == 'comms'}
+    assert len(keys) == 15, sorted(keys)
+    return keys | {'u:commscard'}
+
+
+@pytest.mark.parametrize('text', COMMS_WORDS)
+def test_comms_words_show_a_comms_page_or_the_card_in_the_first_three_on_screen(page, app_url, text):
+    page.goto(app_url + '#/survival')
+    page.wait_for_function('window.FK && FK.search')
+    open_search(page)
+    ks = on_screen(page, text)[:3]
+    assert set(ks) & _comms_keys(), f'{text!r}: {ks}'
+
+
+def test_signal_shows_a_comms_page_and_keeps_signal_for_rescue_and_the_sos_light_in_the_first_five(page, app_url):
+    page.goto(app_url + '#/survival')
+    page.wait_for_function('window.FK && FK.search')
+    open_search(page)
+    ks = on_screen(page, 'signal')
+    assert set(ks[:3]) & _comms_keys(), ks[:5]
+    assert 's:surv-signal-for-rescue' in ks[:5] and 'u:sos' in ks[:5], ks[:5]
+
+
+# Searches the comms pack's keywords moved (an Emergency protocol left the first five), fixed by narrowing those keywords (rule 13):
+# each lists exactly what the pre-content build (c9223bf) listed in its first five.
+COMMS_NARROWED = {
+    'arm': ['p:chest-pain', 'p:fracture', 'p:stroke', 'p:junctional-bleeding', 'p:bleeding'],   # "arm signals", "hand and arm signals"
+    'band': ['p:wound-care', 'p:wound-closure', 'p:snakebite', 'p:tourniquet-conversion', 'p:abdominal-wound'],   # "citizens band"
+    'blu': ['p:eye-injury', 's:surv-store-fuel', 's:surv-food-poisoning', 'p:altitude', 'p:asthma'],   # "bluetooth pin"
+    'blue': ['s:surv-store-fuel', 'p:asthma', 'p:dislocation-reduction', 'p:fracture', 'p:frostbite'],
+    'pin': ['p:overdose', 'p:cpr-adult', 'p:cpr-child', 'p:dehydration', 'p:dislocation-reduction'],
+    'awa': ['s:surv-river-crossings', 'p:asthma', 'p:low-blood-sugar', 'p:recovery-position', 'p:stroke'],   # "what radios give away"
+    'giv': ['p:anaphylaxis', 'p:chest-pain', 'p:dehydration', 'p:low-blood-sugar', 'p:overdose'],
+    'give': ['p:anaphylaxis', 'p:chest-pain', 'p:dehydration', 'p:low-blood-sugar', 'p:overdose'],
+}
+
+
+@pytest.mark.parametrize('text', sorted(COMMS_NARROWED))
+def test_searches_fixed_by_narrowing_comms_keywords_keep_their_pre_content_first_five(page, app_url, text):
+    page.goto(app_url + '#/survival')
+    page.wait_for_function('window.FK && FK.search')
+    open_search(page)
+    assert on_screen(page, text)[:5] == COMMS_NARROWED[text]
+
+
+# Each phrase taken out of the keywords still finds its page, through the page's title and text.
+@pytest.mark.parametrize('text,key,place', [
+    ('arm signals', 's:surv-comms-signals', 1), ('hand and arm signals', 's:surv-comms-signals', 1), ('hand signals', 's:surv-comms-signals', 1),
+    ('citizens band', 's:surv-comms-handhelds', 1), ('bluetooth pin', 's:surv-comms-radio-setup', 3),
+    ('what radios give away', 's:surv-comms-discipline', 5)])
+def test_phrases_taken_out_of_the_comms_keywords_still_find_their_page(page, app_url, text, key, place):
+    page.goto(app_url + '#/survival')
+    page.wait_for_function('window.FK && FK.search')
+    open_search(page)
+    ks = on_screen(page, text)
+    assert key in ks[:place], f'{text!r}: {ks[:5]}'

@@ -40,7 +40,7 @@ def test_normal_build_inlines_all_topics(tree):
     text = index.read_text(encoding='utf-8')
     assert '"topics":[' in text and '"checklists":[{' in text and '"id":"ten-essentials"' in text
     ids = topic_ids()
-    assert len(ids) == 67   # the 15 migrated topics, the water pack's 11, heat pack batches A, B and C (4 each), radiation batches A (4), B (3) and C (3), food batches A (4), B (3) and C (3), land batches A (2), B (3), C (2) and D (2)
+    assert len(ids) == 82   # the 15 migrated topics, the water pack's 11, heat pack batches A, B and C (4 each), radiation batches A (4), B (3) and C (3), food batches A (4), B (3) and C (3), land batches A (2), B (3), C (2) and D (2), comms batches A (5), B (4) and C (6)
     for tid in ids:
         assert f'"id":"{tid}"' in text
     assert re.search(r'"figSvg":"<svg', text) and '"figLabel":"' in text
@@ -174,7 +174,7 @@ def test_topic_may_link_u_water_but_not_an_unknown_tool(tree):
 
 
 def test_every_tool_name_is_a_link_key(tree):
-    for name in ('daylight', 'sos', 'water', 'windchill'):
+    for name in ('daylight', 'sos', 'water', 'windchill', 'commscard'):
         link_topic(tree, f'u:{name}')
     r, _ = build(tree)
     assert r.returncode == 0, r.stderr

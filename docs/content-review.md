@@ -8423,3 +8423,1228 @@ below was opened on 2026-11-23; the rulings are in `docs/ballistics-rulings.md` 
   https://snipershide.com/shooting/goto/post?id=9796258: no length for the 77 gr SMK. Not searched or not found: the 55 gr M193,
   the 62 gr SS109 and the 124 gr 7.62x39 bullet. Each built-in therefore asks for its bullet length (and diameter).
 - Not opened: https://www.wikipedia.org/wiki/Bullet_drop (refused by the tool's permission check; not retried).
+
+# Comms pack (v7.13): Batch A
+
+Meshtastic core: Meshtastic radios: strengths and limits (`surv-comms-meshtastic`), Set up the private channel and share it by QR
+(`surv-comms-private-channel`), Radio set-up and housekeeping (`surv-comms-radio-setup`), How far radios reach (`surv-comms-range`),
+Radio batteries and charging (`surv-comms-power`). (Titles as changed after Batch A; the writer's draft used the spec's titles.)
+Writer's record, 2026-12-15. All five were drafts until review; the fix round (end of this record) removed `draft`. Every page below was
+found with the built-in search and opened with fetch on the URL exactly as the search returned it; title and publisher were checked on
+each. Several fetches came back from the fetch tool's stored copy (retrieved 2026-12-02 to 2026-12-15; the firmware releases page
+copy is from 2026-10-27 and the App Store copy from 2026-11-27). Meshtastic doc pages show "docs version 2.8" and no date (only "Last
+updated by" a contributor). Nothing below was written from memory. `asOf` is 2026-12-15 on all five.
+
+## Versions checked against
+
+- Firmware: api.meshtastic.org firmware list (https://api.meshtastic.org/github/firmware/list): newest stable `v2.7.26.54e0d8d`
+  ("Meshtastic Firmware 2.7.26.54e0d8d Beta"); newest alpha `v2.8.3.65961e2`. GitHub releases
+  (https://www.github.com/meshtastic/firmware/releases, stored copy of 2026-10-27): 2.7.26.54e0d8d Beta marked Latest (24 Jun); 2.8.0
+  builds revoked; 2.8.1 alpha.
+- Android app: https://github.com/meshtastic/Meshtastic-Android/releases: v2.8.5 (29323272), 27 Nov, marked Latest; its notes: "Share
+  channels as Replace or Add", "guided setup for a radio with no region".
+- iPhone app: App Store, https://apps.apple.com/app/id1586432531: Meshtastic by Meshtastic LLC, version 2.7.30 (previous 2.7.29, Nov
+  18); requires iOS 17.5 or later; 2.7.30 notes: radio setup recommends "Long Turbo" for US radios.
+- Meshtastic blog, Let's talk about 2.8 (Crichton, October 8, 2026), https://meshtastic.org/blog/lets-talk-about-2-8/: 2.8.1 "is an
+  alpha and isn't ready for wide deployment"; "Do not leave any node on 2.8.0"; node number changes after upgrading (derived from the
+  public key); "Position and telemetry broadcasts are also off after upgrading"; "Precise position isn't sent on public channels";
+  new US nodes start on Long Turbo; nodes on 2.7 keep talking to 2.8.1 nodes; hop limits drop when the channel is congested.
+- Visible version line (private-channel, radio-setup, range): "Android app 2.8.5 and the iPhone app 2.7.30, and firmware 2.7.26 (the
+  current stable release) and 2.8 (still a test release)". The docs are the 2.8 version; the stable firmware is 2.7.26. Where the 2.8
+  docs describe something 2.8-only it is said so (long name 24 bytes "on firmware 2.8, 39 on older").
+
+## Sources opened (name, URL)
+
+- Meshtastic, LoRa Configuration: https://meshtastic.org/docs/configuration/radio/lora
+- Meshtastic, Channel Configuration: https://meshtastic.org/docs/configuration/radio/channels/
+- Meshtastic, Device Configuration: https://meshtastic.org/docs/configuration/radio/device/
+- Meshtastic, Position Configuration: https://meshtastic.org/docs/configuration/radio/position/
+- Meshtastic, Power Configuration: https://meshtastic.org/docs/configuration/radio/power/
+- Meshtastic, Configuration Tips: https://meshtastic.org/docs/configuration/tips/
+- Meshtastic, Overview: https://meshtastic.org/docs/overview/
+- Meshtastic, Encryption: https://meshtastic.org/docs/overview/encryption
+- Meshtastic, Known Limitations of Meshtastic's Encryption: https://meshtastic.org/docs/about/overview/encryption/limitations/
+- Meshtastic, Encryption technical: https://meshtastic.org/docs/development/reference/encryption-technical/
+- Meshtastic, Range Tests: https://meshtastic.org/docs/overview/range-tests/
+- Meshtastic, LoRa Antennas: https://meshtastic.org/docs/hardware/antennas/ (nothing used: no advice on the page)
+- Meshtastic, LoRa Antenna Selection: https://meshtastic.org/docs/hardware/antennas/lora-antenna/
+- Meshtastic, Site Planner: https://meshtastic.org/docs/software/site-planner/
+- Meshtastic blog, Meshtastic Site Planner introduction (Matthew Patrick, January 17, 2025):
+  https://meshtastic.org/blog/meshtastic-site-planner-introduction/
+- Meshtastic blog, Choosing The Right Device Role (TheBentern, November 10, 2024, updated September 24, 2025):
+  https://meshtastic.org/blog/choosing-the-right-device-role/
+- Meshtastic, ThinkNode Series (M1 tab): https://meshtastic.org/docs/hardware/devices/elecrow/thinknode/?thinknode-series=m1
+- Elecrow, ThinkNode M1 User Manual (undated; illustrates firmware 2.7.26.54e0d8d Beta):
+  https://elecrow.com/download/product/CIL12901M/ThinkNode-M1_User_Manual.pdf
+- Meshtastic Android app guides (docs 2.8): Messages & Channels
+  https://meshtastic.org/docs/software/android/user/messages-and-channels/ ; Settings — Radio & User
+  https://meshtastic.org/docs/software/android/user/settings-radio-user/ ; Settings — Modules & Admin
+  https://meshtastic.org/docs/software/android/user/settings-module-admin/ ; Connections
+  https://meshtastic.org/docs/software/android/user/connections/ ; Firmware Updates
+  https://meshtastic.org/docs/software/android/user/firmware/ ; older Android Application Usage
+  https://meshtastic.org/docs/software/android/usage (no version; used only for the conflict noted below)
+- Meshtastic iPhone app guides (docs 2.8): Messages & Channels https://meshtastic.org/docs/software/apple/user/messages/ ; Settings
+  https://meshtastic.org/docs/software/apple/user/settings/ ; Getting Started
+  https://meshtastic.org/docs/software/apple/user/getting-started/ ; Bluetooth Device Connection
+  https://meshtastic.org/docs/software/apple/user/bluetooth/ ; Firmware Updates https://meshtastic.org/docs/software/apple/user/firmware/
+  ; What's New https://meshtastic.org/docs/software/apple/user/whats-new/
+- Meshtastic, Channel Settings (shared-link page): https://meshtastic.org/e
+- Meshtastic, FAQs: https://meshtastic.org/docs/faq/ (questions only, no answers came through; nothing used)
+- US Department of Energy, Keeping Mobile Devices Charged (September 16, 2019): https://www.energy.gov/node/4294623
+- Field Kit's own radio link: `src/mesh.js`, `docs/comms-rulings.md`, status doc "What's in v7.11" (not web pages).
+
+Failed: FCC, FCC-FEMA emergency tips (https://www.fcc.gov/fcc-fema-emergency-tips): client error, nothing retrieved, nothing used.
+
+## Item by item: every number, "never", step order and menu path
+
+### Meshtastic radios: strengths and limits (`surv-comms-meshtastic`, new)
+
+- "carries text messages and position reports across a wireless mesh of nodes ... and no internet or cellular service"; phones
+  connect "over Bluetooth, Wi-Fi, Ethernet, or serial"; "A message reaches a distant node by being repeated from node to node along the
+  way"; "a node that receives a message with a hop limit of 0 doesn't repeat it"; "A node can hold up to eight channels"; "Broadcasts
+  are encrypted with the channel key, so any node holding that key can read them"; "Only the application message is encrypted";
+  "communication over distances of several kilometers" (Overview). "Most often by Bluetooth": Android Connections, "Bluetooth Low
+  Energy is the default and most common connection method on Android".
+- Hop limit 3 and most 7: LoRa Configuration, Max Hops: "This can't be greater than 7. Default is 3 which should be fine for most
+  applications."
+- ThinkNode M1: "nRF52840", "1200 mAh rechargeable battery", "built-in GPS" (L76K), "1.54" e-ink display" (ThinkNode Series, M1).
+- Direct messages: iPhone Getting Started, direct messages are encrypted so only the sender and recipient can read them.
+- "Voice: ... not speech": inferred from Overview ("carries text messages and position reports"); no page opened says "no voice".
+- Terrain: "Terrain is the number one limitation for Meshtastic signals" (Site Planner introduction).
+- Markers not stored by radios: Field Kit accepted limit (`docs/comms-rulings.md`, "Radios do not store markers").
+- "The packet header is never encrypted" (Encryption); message length "is not hidden" (Known limitations 7: Meshtastic does not pad).
+- Default key: "The default primary channel uses the key `AQ==`, which is published." "Anything sent on a channel with the default
+  key can be read by anyone." (Encryption). Location: "If this is left unchanged, your location will be shared with all nodes in range
+  that are also using the default channel." (Configuration Tips). The key string is not printed on the page.
+- "A 16-byte key gives AES-128 and a 32-byte key gives AES-256" (Encryption).
+- Sender: "Treat the sender of an unsigned channel message as a claim, not a proof" (Encryption); "anyone with the PSK can send as any
+  other user on that channel" (Known limitations 1).
+- Forward secrecy: "Meshtastic doesn't provide it"; anything sent can be decrypted later by anyone who gets the key; "Do not configure
+  private channels on unattended nodes."; "Change channel keys from time to time." (Encryption).
+- Position precision: "A value of 0 means that location data is never sent"; 32 full precision; public key channel "the firmware
+  limits precision to 15 bits"; table row "15 | 729 m | 2392 feet" (Channel Configuration). Page shows 2,392 feet (729 m).
+- iPhone/Safari, one app per radio, the warn block, "Radio link (testing)": Field Kit (status doc "What's in v7.11"; `src/mesh.js`
+  keyVerdict and verdict; `docs/comms-rulings.md` phone check 22 for the exact "Couldn’t connect..." words). Not a Meshtastic claim:
+  no Meshtastic page opened says one Bluetooth connection at a time (Android Connections says "A node serves one WebSocket connection
+  at a time", about Wi-Fi, not used).
+
+### Set up the private channel and share it by QR (`surv-comms-private-channel`, new)
+
+- First paragraph: the exact "not yet tried" line. Second: the versions line (above).
+- Android menu path and step order, all from Android Messages & Channels: "Go to **Settings**, then tap **Channels** under
+  **Configuration**"; Channels row greyed until connected; tap an existing channel to open the same editor (name, PSK, MQTT
+  uplink/downlink, position precision); "The refresh icon beside PSK generates another key"; Save keeps the change on the phone, then
+  "**Send** at the bottom of the channel list to write the changes to the node"; Cancel or leaving without Send discards. Lock icons:
+  green closed = 128-bit or 256-bit AES key; yellow open = no key or well-known one-byte key; red open = not securely encrypted with
+  precise location. "On a channel that isn't securely encrypted, Precise location is disabled and the precision slider stops at 15 bits."
+  Step 2 "the channel at the top of the list, channel 0" is the writer's reading: the page orders channels by dragging and Channel
+  Configuration says "The channel index begins at 0"; the page does not name the primary.
+- Name "< 12 bytes" and "Matching channel names are required in order to communicate on the same channel" (Channel Configuration).
+  "11 plain letters or fewer" is the app's conversion (one byte per plain letter).
+- Uplink/downlink: "messages from the mesh will be sent to the **public** internet"; "Set to `false` by default for all channels."
+  (Channel Configuration).
+- Precision 0 = never sent (Channel Configuration). "Turn Precise location on": Android Messages & Channels names the Precise location
+  control on a securely encrypted channel. The group's choice is D222.
+- iPhone: Settings → Radio Configuration → Channels (iPhone Settings guide; Channel Configuration also gives this path). Channel form
+  fields "channel name, encryption key, role, position sharing, and MQTT uplink/downlink" (iPhone Messages & Channels). Labels
+  "Securely Encrypted", "Not Securely Encrypted", "Insecure with Location", "Insecure with MQTT" (same page). No page opened gives the
+  iPhone taps for making a new key: looked for on Messages & Channels, Settings, Getting Started, What's New; not found. The iPhone
+  section therefore names the place and fields only, and the app's advice is to set up on Android.
+- Primary: "PRIMARY: This is the first channel that is created for you on initial setup." "By default, periodic broadcasts like
+  position and telemetry are sent over this channel." (Channel Configuration). "Channel 0 is the primary channel. Broadcast packets are
+  sent there." (iPhone Messages & Channels). Default name: "By default the PRIMARY channel's name is LongFast with the encryption key
+  "AQ==" (Base64 equivalent of Hex 0x01)." (Configuration Tips). Default and simple keys: "They're shipped with Meshtastic source code
+  and thus, anyone can listen to messages encrypted by them."; "0 bytes (no crypto)"; `none` "Disable Encryption" (Channel
+  Configuration).
+- Share: Android "On the **Channels** screen, tap **Share Channels**"; **Replace** "overwrites every channel on their node with yours
+  and applies your LoRa settings"; **Add** "keeps their channels and LoRa settings and appends yours"; import button **Scan Shared
+  Channels QR Code**; nothing changes until **Replace channels** or **Add channels** (Android Messages & Channels). iPhone: "Share QR
+  Code" from Settings to choose channels; "Replace Channels" or "Add Channels"; Replace overwrites the channel set; Add "appends
+  incoming channels" (iPhone Messages & Channels). iPhone scanning: on Apple devices use the camera to open the QR code URL in the
+  Meshtastic app (meshtastic.org/e). Step order: share, choose Replace, scan, read list, Replace.
+- Never post or send the code: the code replaces or adds the sender's channels (both app guides) and any node holding a key can read
+  its broadcasts (Overview). No opened page says in words that the code contains the key or warns against posting it: looked for on
+  Channel Configuration ("Sharing by QR or URL is not covered"), meshtastic.org/e, Encryption technical; not found. The warning is the
+  app's rule (spec section 4, row 4) resting on those two facts. "Face to face" and "never ... by text, email or chat" are the app's
+  advice; the older Android Usage page says the Share button can send the link by chat, SMS or email (not followed). Logged D224.
+- "Radio sheet says Channel: private" and "the main channel is public": Field Kit (status doc, v7.11; phone check 7 and 9).
+- Changing the key: Encryption ("Change channel keys from time to time"; later decryption by whoever gets the key). Schedule: D223.
+
+### Radio set-up and housekeeping (`surv-comms-radio-setup`, new)
+
+- Region: "Default is `unset`. As long as this is not set, the node screen will display a message and not transmit any packets."; US
+  row "| `US` | United States | 902.0 - 928.0 | 100 | 30 |" (LoRa Configuration). Only the band is shown; the duty cycle (100) and power
+  limit (30 dBm) are not shown (federal rules are owned elsewhere).
+- Guided set-up: Android Connections, four steps: region, modem preset, names, "optionally joining nearby meshes"; iPhone Getting
+  Started, "Set Up Radio" on the Connect screen or at the top of Settings → Radio Configuration. "Skip nearby meshes" is the app's
+  advice (D225).
+- Menu paths: Android region "Settings → LoRa, where Region is on the **Options** card" (Settings — Radio & User); iPhone "Settings →
+  Radio Configuration → LoRa" (iPhone Settings).
+- Preset: "In order to communicate fully, devices within a mesh must have identical settings for Region and Modem Preset"; "Nodes only
+  hear each other when they share a preset"; "When it's left at 0, most regions pick the slot from a hash of the primary channel's
+  name."; "Nodes must use the same frequency slot to hear each other."; default `LONG_FAST`; "A US node whose region is first set from
+  its own screen starts on `LONG_TURBO` instead"; LONG_TURBO and LONG_FAST nodes can't hear each other (LoRa Configuration). iPhone
+  2.7.30 recommends Long Turbo for US radios (App Store). Which preset: D221.
+- Firmware: Stable "Recommended for most users; tested releases", Alpha "Preview releases; may contain bugs" (Android Firmware Updates);
+  iPhone Alpha "Use on secondary/test devices only" (iPhone Firmware Updates). Blog quotes above.
+- Update steps, Android (Android Firmware Updates): Settings → Advanced → Firmware Update; "Battery above 50%"; select version; **Update
+  via BLE** then **I know what I'm doing.**; "Do not disconnect during the update."; "Interrupting a firmware update can leave the node
+  unable to boot."; "Note your current settings (they may reset on major version changes)"; "Erase device during update" factory-resets,
+  off by default. iPhone (iPhone Firmware Updates): Settings → Firmware Updates → **Update Firmware**; Settings → App Settings →
+  Firmware Channel; "Do not close the app or move out of Bluetooth range"; "within 1–2 meters"; app in the foreground. 1 to 2 m shown as
+  "about 3 to 6 feet". The 50 percent figure is the Android page's; the iPhone page gives none, and the step applies it to both (more
+  cautious). "Check the region, the channel and Position afterwards" is the app's advice.
+- Role: CLIENT default (Device Configuration CLI table); "When in doubt about what role you should go with, simply sticking with Client
+  is a safe bet."; ROUTER "ONLY suitable for stationary devices placed in extremely strategic locations"; one device CLIENT or
+  CLIENT_BASE and the rest CLIENT_MUTE when running several (Choosing the right device role). CLIENT_MUTE "does not forward packets
+  from other devices" (Device Configuration). Android path Settings → Device configuration → Device, confirmation before Router or
+  Router Late (Settings — Radio & User); iPhone Settings → Radio Configuration → Device (iPhone Settings).
+- Hops: "Really, 3 is fine." (LoRa Configuration). Field Kit sends with the radio's hop limit (`src/mesh.js` hops()).
+- Names: "Up to 24 bytes on firmware 2.8 or newer, and 39 on older firmware"; Short Name "up to four characters"; Settings → User
+  (Settings — Radio & User); iPhone Settings → Radio Configuration → User (iPhone Settings; Getting Started says "Settings → User" for
+  call signs: conflict, the Settings page's path used). "Radio" and four characters: `src/mesh.js` radioName.
+- Position: Smart Broadcast "True by default"; Minimum Distance "Default of `0` is 100 meters" (shown as about 330 feet (100 m));
+  Broadcast Interval "Default of `0` is 15 minutes" when smart broadcast is off; GPS Update Interval "zero for the default of once every
+  2 minutes" (Position Configuration). Conflict: Smart Broadcast Minimum Interval "Default of `0` is 30 seconds" in the text, 15 minutes
+  in the CLI table on the same page; not used. Paths: Android Settings → Device configuration → Position; iPhone Settings → Radio
+  Configuration → Position ("Broadcast Position", "GPS Mode").
+- Bluetooth: PIN shown on a screen; screenless default PIN (Android Connections; the PIN is not printed on the page); Fixed Pin "Must
+  be six digits from 100000 to 999999" at Settings → Device configuration → Bluetooth (Settings — Radio & User); iPhone Settings → Radio
+  Configuration → Bluetooth "Covers PIN mode" (iPhone Settings). "Set a fixed PIN of your own" and "Anyone who pairs ... can reach its
+  settings" are the app's caution (D226).
+- Node list reset (owner): Android Settings → Administration, Device Actions, "NodeDB reset", "Clears the node database", "Preserve
+  Favorites?" switch, confirmation dialog (Settings — Modules & Admin). iPhone Settings → App Settings → Data Management → "NodeDB
+  Reset" "resets the node database on your connected radio", "Preserve Favorites" (iPhone Settings). Why: Field Kit accepted limit
+  "Stale node list ... Reset the radio's node list after setting the channel." (`docs/comms-rulings.md`). Factory reset: "Factory reset
+  erases all settings, channels, and keys, and cannot be undone." (Settings — Modules & Admin).
+- MQTT: "Connecting a node to the public MQTT server may publish the locations of all nodes in your mesh to the internet."
+  (Configuration Tips); uplink/downlink off by default (Channel Configuration); Field Kit drops nodes seen via MQTT (`src/mesh.js`
+  notMate on viaMqtt).
+- Conflict: the older Android Application Usage page (no version) describes a "Channel" tab with a lock symbol and a "Region" dropdown
+  in the top-right corner. The 2.8 Android guides describe Settings → Channels and Settings → LoRa. The 2.8 guides were used.
+
+### How far radios reach (`surv-comms-range`, new; owner of range figures)
+
+- Terrain: "Terrain is the number one limitation for Meshtastic signals"; "the terrain is ultimately the upper limit on range. The best
+  way to increase it is to move your antenna higher" (Site Planner introduction).
+- Site Planner: "does not account for obstructions such as buildings or trees"; "It is a good idea to always verify predictions from
+  this tool using real-world testing" (Site Planner). "Runs online": the page describes a web utility.
+- Antennas (LoRa Antenna Selection): "It is often more effective to place a node outside than to have it indoors with the antenna
+  outside"; "signal transmitted towards the wall will be largely lost or attenuated"; "Most cables will significantly degrade the signal
+  strength over any significant distance"; "care should be taken *not* to operate any radio transmission device without an antenna";
+  "Radio signals transmitted without an antenna can reflect back and damage the device"; "Matching an antenna to the transceiver
+  frequency is important"; "A large directional antenna will transmit over significantly greater distance than an omni-directional
+  antenna"; "it must be pointed at its target - so it is not optimal for mobile use".
+- ThinkNode M1 manual: approval covers only an external antenna of 50 ohm and 1 dBi maximum gain, other types "strictly prohibited"
+  (IC section); FCC section: unapproved changes or modifications could void the user's authority to operate. Shown as the manual's
+  words; no federal rule is stated.
+- Default preset "will provide a strong mixture of speed and range, for most users" (LoRa Configuration).
+- Expected distance: "communication over distances of several kilometers" (Overview; LoRa Antenna Selection glossary says the same),
+  shown as "a few miles (several kilometers)". No Meshtastic page opened gives a figure for handhelds at ground level: looked for on
+  Overview, FAQ, Range Tests, LoRa Antennas, LoRa Antenna Selection, Site Planner, Site Planner introduction, Configuration Tips, Choosing
+  the right device role; not found.
+- Range table (Range Tests, ground to ground): 354 km (220 miles), "tropospheric duct after sunset", path partly over the sea, Node B on
+  a 90 m tower with a homemade J-pole (Node A stock antenna), Medium_Fast 915 MHz, firmware 2.7.26; 331 km (205 miles), Very Long Slow,
+  868 MHz, 55 cm collinear antenna; 254 km (158 miles), Long_Fast 915 MHz, 5.8 dBi outdoor antenna (other end 2 dBi); 166 km (103 miles),
+  868 MHz, 5 dBi and 6 dBi vertical. Conversions on the page: 90 m = 295 ft; 55 cm = 22 in (the app's). The table now says "868 MHz band (not
+  the US band)": the US band is 902 to 928 MHz per LoRa Configuration (fix round; the draft's "European band" was the writer's label
+  and is not on the page). Miles are the page's own figures. Fix round: both 354 km nodes were on towers (Node A on a tower with its
+  antenna about 65 m above sea level, no tower height given; Node B on a 90 m tower, 202 m above sea level); the page does not call
+  the 331 km antenna "outdoor" (it is "55 cm 868 MHz collinear"); it gives locations and heights only for the 354 km record.
+- 20 to 50 miles = 32 to 80 km (the app's conversion: 1 mile = 1.609 km). "Longer contacts ... only with high sites, outdoor antennas and
+  towers" overstated the page (fix round): the page gives sites only for the 354 km record and never says "only". The page now says
+  "The table shows what was used to go farther, and Meshtastic describes the sites for only one of those records". Tower on a peak: "consider a tower on mountain peak rather than a tall building"
+  (Choosing the right device role). Hops: LoRa Configuration (3, 7); "If you need to increase the hop count, apply changes only to
+  nodes at the network's edges, not those near the middle." (Configuration Tips). The warn "Don't count on 20 to 50 miles" is the app's
+  caution (D220).
+- Router: "Infrastructure node for extending network coverage by always rebroadcasting packets once. Visible in Nodes list."; ROUTER_LATE
+  "always rebroadcasts packets once but only after all other modes" (Device Configuration). "ONLY suitable ..."; "prematurely hop
+  gobble"; too many neighbouring routers, collisions (Choosing the right device role). "a small number of well-placed ROUTERS is usually
+  the most efficient and stable configuration"; "TEST your settings and hardware before you install in hard-to-reach locations"
+  (Configuration Tips). Repeater: "The Repeater role is deprecated. Switch to Router or Router Late." (iPhone Settings). Device
+  Configuration has no REPEATER role (consistent).
+- Relay warn: "Do not configure private channels on unattended nodes." (Encryption); Rebroadcast ALL "will rebroadcast ALL messages from
+  its primary mesh as well as other meshes", LOCAL_ONLY "Ignores observed messages from foreign meshes that are open or that it cannot
+  decrypt" (Device Configuration); same preset and slot, slot from the primary channel name (LoRa Configuration). The draft's "That a relay holding
+  no key would pass the group's messages is not stated by any page opened" was wrong (fix round). Encryption, re-opened 2026-12-15:
+  "Do not configure private channels on unattended nodes." then "Nodes relay traffic they can't decrypt, so an unattended router doesn't
+  need the key," then "and physical access to a node makes the key easy to extract." (one bullet, copied in three exact pieces); also
+  "Nodes need it to relay packets, including packets they can't decrypt." and "The rebroadcast mode controls whether a node relays
+  those." (the header). The reviewer's wording "A relay doesn't need the key to forward traffic" is not on the page as opened in the fix
+  round; the sentence above says the same. Device Configuration, re-opened: "ALL (Default) - This setting will rebroadcast ALL messages
+  from its primary mesh as well as other meshes" "with the same modem settings, including when encryption settings differ." LoRa
+  Configuration, re-opened: "When it's left at 0, most regions pick the slot from a hash of the primary channel's name."; "Nodes must
+  use the same frequency slot to hear each other." So the sources say a keyless relay can pass the group's messages if it shares
+  region, preset and slot. Not stated anywhere: how to give a keyless relay the group's slot (with the slot at 0 it comes from the
+  primary channel's name). "Don't put one up yet" is labelled this app's caution on the page (D220).
+- Power for a relay: Power Saving "disables Bluetooth, Serial, Wi-Fi, and the device's screen"; "particularly beneficial for devices
+  relying on low-current power sources, like solar panels" (Power Configuration); Router turns power saving on for ESP32 only and it
+  cannot be turned off (Device Configuration footnote 3). Solar panel and battery sizes: looked for on Power Configuration, Range Tests,
+  Choosing the right device role, ThinkNode Series; none given.
+- Not found: earth curvature, Fresnel zone, antenna height figures, a typical range table. Not written.
+
+### Radio batteries and charging (`surv-comms-power`, new)
+
+- US Department of Energy: "Keep spare batteries and a car charger for your phone."; "be sure your car is in a well-ventilated
+  place"; "Removing your car from the garage before charging, once danger has passed, is the safest option."; (fix round: the page now
+  uses only "take the car out of the garage before you charge from it" from this source, and quotes the checked topic Carbon monoxide
+  and burning fuel indoors word for word, "never run a car in an attached garage, even with the garage door open", from its list item
+  "A running vehicle: never run a car in an attached garage, even with the garage door open (CDC, CPSC)."; "well-ventilated" and "once
+  danger has passed" are no longer shown, so no carbon monoxide rule is restated in new words); "Reduce the brightness of
+  your screen, place your phone in airplane mode, and close apps you are not using". The Bluetooth-after-airplane-mode line is the app's
+  caution. Carbon monoxide is linked, not restated.
+- ThinkNode M1 manual: 1200 mAh; spec table battery life 100 hours maximum and 6 hours minimum, no conditions; current 85 mA maximum,
+  5.6 µA minimum (not shown); 5 V/1 A through Type-C; status light flashes red while powering on or charging (re-opened in the fix round: "Power on / Charging: Red LED
+  flashing"; the page now says it flashes as it powers on too); do not use an unsuitable
+  power supply; operating -10 to 50 °C (shown 14°F to 122°F); storage -20 to 60 °C (shown -4°F to 140°F); avoid damp or high-temperature
+  areas; do not use after submersion; stop if damaged or severely swollen; rotary switch counter-clockwise powers off; hold any button 5
+  seconds to sleep, any button wakes. 1200 mAh also on Meshtastic ThinkNode Series.
+- "Keep a power bank and the radio's own cable" and "time your own": the app's advice. "Carry the radio inside your coat below 14°F
+  (-10°C)" is the app's caution resting on the manual's rating (D227).
+- Power Configuration: Power Saving text above; "modifications to settings can be made by waking the device through pressing the user
+  button"; Light Sleep "ESP32 only", no effect on nRF52 or RP2040; "Battery life numbers: None". The ThinkNode M1 is nRF52840 (ThinkNode
+  Series). The warn "With Power Saving on, ... no phone and no Field Kit can reach it" follows from "disables Bluetooth"; "use it on a
+  fixed relay, not on a radio you carry" is the app's caution.
+- Paths: Android Settings → Device configuration → Power (Settings — Radio & User); iPhone Settings → Radio Configuration → Power
+  (iPhone Settings).
+- "The radio continues operating on the mesh — it just stops syncing with the app." (iPhone Bluetooth Device Connection).
+- Solar: no panel or battery size, and nothing on winter solar output, on any page opened; the page says so.
+- Links: Generators, Carbon monoxide and burning fuel indoors, Store fuel safely (existing topics, titles checked).
+
+## Conflicts and which was used
+
+- Position Configuration: smart broadcast minimum interval 30 s (text) against 15 min (CLI table); the Android guide Settings — Radio &
+  User gives 5 minutes: none shown.
+- Broadcast interval with smart broadcast off (fix round): Position Configuration "Default of `0` is 15 minutes" (text and CLI table)
+  against Android Settings — Radio & User, Broadcast Interval "The longest the node goes without broadcasting its position", default
+  1 hour. Both now shown ("every 15 minutes (Position configuration), or at least once an hour (Meshtastic, Android app)"), with "Check
+  Broadcast Interval on your own radio".
+- Position menu paths (fix round): Position Configuration gives Android "Settings > Position" and Apple "Settings > Device Configuration
+  > Position"; the app guides give Android Settings → Device configuration → Position (Settings — Radio & User) and iPhone Settings →
+  Radio Configuration → Position (iPhone Settings). The app guides' paths are shown (the guides describe the apps' own screens).
+- ADC multiplier "2 and 6" against CLI "2-4" (Power Configuration): not used.
+- iPhone User path: Settings → Radio Configuration → User (Settings page) against "Settings → User" (Getting Started, call signs): the
+  Settings page used.
+- Older Android Usage page against the 2.8 Android guides (see Radio set-up): the 2.8 guides used.
+- Default preset: LONG_FAST in the LoRa page against Long Turbo for a US node set from its own screen and the iPhone app's Long Turbo
+  recommendation: both stated; the group's choice is D221.
+- Known limitations say most devices hold 120 nodes; Let's talk about 2.8 says the node database sizes itself to the board: no figure
+  shown.
+- Encryption page names AEAD channels and signing from 2.8 and 2.8.1; stable firmware 2.7.26 has neither: the pages say only what holds
+  for both (header never encrypted, no forward secrecy, unsigned sender is a claim).
+
+## Fix round (2026-12-15)
+
+Against the independent review of Batch A (1 Critical, 8 Important, 11 Minor). Sources re-opened in this round, each found with the
+built-in search and fetched at the URL exactly as the search returned it (most came back as the fetch tool's stored copy of
+2026-12-15): Encryption (https://meshtastic.org/docs/overview/encryption), Device Configuration
+(https://meshtastic.org/docs/configuration/radio/device/), LoRa Configuration (https://meshtastic.org/docs/configuration/radio/lora),
+Range Tests (https://meshtastic.org/docs/overview/range-tests/), Android Firmware Updates
+(https://meshtastic.org/docs/software/android/user/firmware/), iPhone Firmware Updates
+(https://meshtastic.org/docs/software/apple/user/firmware/), ThinkNode M1 User Manual
+(https://elecrow.com/download/product/CIL12901M/ThinkNode-M1_User_Manual.pdf), iPhone Messages & Channels
+(https://meshtastic.org/docs/software/apple/user/messages/), Position Configuration
+(https://meshtastic.org/docs/configuration/radio/position/), Android Settings — Radio & User
+(https://meshtastic.org/docs/software/android/user/settings-radio-user/), Android Connections
+(https://meshtastic.org/docs/software/android/user/connections/), iPhone Getting Started
+(https://meshtastic.org/docs/software/apple/user/getting-started/), iPhone Settings (https://meshtastic.org/docs/software/apple/user/settings/).
+The fetch tool copies at most about 125 characters at a time; longer quotes below are joined from exact pieces.
+
+- C1 (home town): "a Central New York winter" became "a northern winter" (power, "Solar"). No other comms topic in this
+  worktree names the area.
+- I1 (channel name and the Comms card): the Comms card drops its "Meshtastic channel name" field (changed in parallel). The
+  private-channel sentence "Never type the channel key or the channel name into the Comms card, a note or a message (this app’s rule)."
+  stands and now agrees with the card. D253 notes this.
+- I2 (old titles): "is in Range and repeaters" became "is in How far radios reach" (meshtastic, radio-setup); the record headings and
+  intro above use the new titles.
+- I3 (relay): see the corrected "Relay warn" item under How far radios reach above. Warn rewritten from Encryption, Device
+  Configuration and LoRa Configuration; "A relay without the key has not been set up or tried: don’t put one up yet (this app’s
+  caution)." Summary: "Meshtastic keeps the Router role for a fixed radio in a very good spot, and a relay has not been tried yet." The
+  "What 20 to 50 miles takes" height item adds "(not yet tried: see A relay radio, below)". D220 corrected.
+- I4 (range claims): see the corrected range table and 20-to-50 items above.
+- I5 (firmware): Android Firmware Updates, re-opened: "Update the Meshtastic app itself, before or alongside firmware updates, to
+  ensure compatibility." (Pre-Update Checklist); the Update Warning dialog lists the pre-flight checks, read before tapping "I know what
+  I'm doing."; "Some boards ship with a bootloader that cannot take a Bluetooth update." with a warning card shown before you start;
+  "A stock nRF bootloader cannot reliably complete an interrupted over-the-air update."; recovery by connecting to a computer over USB
+  and re-flashing; "Battery above 50%, recommended." iPhone Firmware Updates, re-opened: "Some older radios do not support OTA
+  updates."; "If the radio appears bricked after a failed update, it can usually be recovered using the Meshtastic Flasher on a
+  computer." (the page says nothing about updating the app first). ThinkNode M1 manual, re-opened: its firmware section is a USB
+  procedure only (USB-A to Type-C cable, flasher.meshtastic.org, Select Target Device, elecrow, ThinkNode M1, a stable version, Flash,
+  Continue, Enter DFU Mode, Download UF2, copy to the ELECROWBOOT drive); it does not mention a Bluetooth update. ThinkNode M1 is
+  nRF52840 (ThinkNode Series, opened in Batch A). Page changes: step 1 "Update the Meshtastic app first"; the Android step reads the
+  warning's checks; a new Android step: if the app warns that the radio's bootloader can't take a Bluetooth update, "stop: don’t update
+  that radio from the phone (this app’s caution)"; the iPhone step adds "Some older radios can’t be updated this way"; a warn after
+  the steps gives the recovery (Meshtastic Flasher on a computer; USB re-flash; the M1 manual's one way). "Don't keep retrying from the
+  phone" is labelled this app's caution. D229.
+- I6 (iPhone-only key): iPhone Messages & Channels, re-opened: no control for making a random key is described; "Securely Encrypted —
+  the channel uses a 128-bit or 256-bit AES key." New warn: "Don’t make up a key and type it in ... If no one in the group has an
+  Android phone, wait until the iPhone steps have been tried on a radio (this app’s caution)." D228.
+- I7 (position interval): see Conflicts below; the page shows both figures.
+- I8 (car): see the corrected US Department of Energy item above. The page: "Take the car out of the garage before you charge from it
+  (US Department of Energy). Carbon monoxide and burning fuel indoors says: “never run a car in an attached garage, even with the garage
+  door open”. Read it before you run any engine to charge." The link stays.
+- M1 (what joining nearby meshes does): not confirmed. Android Connections, re-opened, says only that on a node with the Mesh Beacon
+  module you turn on "Listen for beacons" and tap Join or Add channel; the words "adds a channel from another mesh" are not on the page
+  as opened. iPhone Getting Started: Nearby Meshes is "Firmware 2.8 only"; Add appears when the mesh uses your preset and only needs its
+  channel added; it does not say what Join does. The advice to skip stays the app's advice (D225).
+- M2 (guided set-up): iPhone Getting Started, re-opened: the set-up opens by itself the first time a radio with no region connects, and
+  Set Up Radio reopens it; Nearby Meshes appears on both apps (iPhone on firmware 2.8; Android on nodes with the Mesh Beacon module). The
+  page now says "If it offers to join nearby meshes, skip that". The first-connect sentence was right and stays.
+- M3: the last update step adds "If the primary channel is back to the default, take Replace by QR code again, face to face, then
+  reset the node list (this app’s advice)."
+- M4: the QR warn adds "never print the code on a label or write it to an NFC tag, which the iPhone app offers (this app’s rule)".
+  iPhone Settings, re-opened: the share screen offers "Print Label" (Niimbot D110 label printer) and "a Write to NFC Tag button" (iOS 18
+  or later with NFC). Android NFC import was not confirmed: Android Connections mentions NFC only for connecting to a node.
+- M5: Android Settings — Radio & User, re-opened: Pairing Mode "Random PIN", "Fixed PIN", "No PIN (Just Works)". New item: "Never
+  choose the pairing mode No PIN (Just Works), which the Android app offers (this app’s caution)." (D226 note.)
+- M6: Device Configuration, re-opened: "The ROUTER role enables Power Saving by default (ESP32 only)."; "For the ROUTER role, the
+  power.is_power_saving behavior of sleep is enabled automatically and cannot be turned off." New sentence: "On an ESP32 radio, set
+  everything else before choosing Router (this app’s caution)."
+- M7: "European band" became "868 MHz band (not the US band)".
+- M8: "Check every radio" adds: if the Radio sheet says "Channel: unknown", Field Kit could not tell whether the main channel is
+  private, and sends and shows nothing (Field Kit: `src/mesh.js` sets the channel to unknown when channel 0 is not reported or its key
+  is not 16 or 32 bytes, holds what it hears until the verdict is private, and `canShare` needs private; `src/mesh-ui.js` shows
+  "Channel: " and the verdict).
+- M9: "(Overview: position reports)" became "(Overview)".
+- M10: see the corrected ThinkNode M1 item above.
+- `draft` removed from all five.
+
+# Comms pack (v7.13): Batch B
+
+Other radios: Handheld radios: FRS, GMRS, MURS, CB and ham (`surv-comms-handhelds`), A channel plan for handhelds
+(`surv-comms-channel-plan`), News from outside (`surv-comms-news`), Talking on the radio (`surv-comms-procedure`). Writer's record,
+2026-12-15. All four are drafts until review. Every page below was found with the built-in search and opened with fetch on the URL
+exactly as the search returned it (the FM 6-02.53 file was then fetched at the redirect address its server returned; nothing from it
+was used). The fetch tool returns a summary with short exact quotes
+(it will not copy more than about 125 characters at a time), so long rule texts were assembled from consecutive exact fragments,
+noted where it was done. Several fetches came from the fetch tool's stored copy (eCFR copies retrieved 2026-10-17 to 2026-10-24).
+Nothing below was written from memory. No `asOf` (no Meshtastic facts).
+
+## Sources opened (name, URL)
+
+- FCC, Family Radio Service (FRS), updated September 27, 2022: https://www.fcc.gov/general/family-radio-service-frs (About and Data tabs)
+- FCC, General Mobile Radio Service (GMRS), undated: https://www.fcc.gov/general-mobile-radio-service-gmrs
+- FCC, Citizens Band Radio Service, undated: https://www.fcc.gov/node/25325
+- FCC, Amateur Radio Service, undated (latest release listed 3/18/2021): https://www.fcc.gov/amateur-radio-service
+- FCC, Amateur operator class, April 20, 2017: https://www.fcc.gov/wireless/bureau-divisions/mobility-division/amateur-radio-service/operator-class
+- FCC, Volunteer Examiner Coordinators, March 20, 2024: https://www.fcc.gov/node/190786 (nothing used beyond "VECs coordinate examinations")
+- FCC, Wireless Telecommunications Bureau Fee Filing Guide, effective March 2, 2023:
+  https://www.fcc.gov/wireless/systems-utilities/universal-licensing-system/wireless-fees/personal-service-and-amateur
+- eCFR, 47 CFR Part 95 (up to date as of 10/20/2026): https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95
+  (Subparts A and B; the page's stored text stops at 120,000 characters, before Subparts D, E and J)
+- eCFR, 47 CFR Part 95 Subpart D, CB (up to date as of 10/15/2026): https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-D
+- eCFR, 47 CFR Part 95 Subpart E, GMRS (up to date as of 10/22/2026): https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-E/
+- eCFR, 47 CFR Part 97 (up to date as of 10/16/2026): https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97
+  (text stops inside § 97.301, before Subpart E); table of contents https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97?toc=1
+- eCFR, § 97.405 Station in distress (up to date as of 10/15/2026):
+  https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-E/section-97.405
+- GPO, Code of Federal Regulations, 47 CFR § 97.403 (10-1-02 edition):
+  https://www.govinfo.gov/content/pkg/CFR-2002-title47-vol5/pdf/CFR-2002-title47-vol5-sec97-403.pdf
+- Federal Register, FCC, Personal Radio Service Reform, final rule, 82 FR 41096, August 29, 2017 (FCC 17-57):
+  https://www.govinfo.gov/content/pkg/FR-2017-08-29/pdf/2017-17395.pdf
+- ARRL, Getting Your Technician License: https://www.arrl.org/getting-your-technician-license
+- ARRL, Part 97 Text (updated 16 January 2024): https://www.arrl.org/part-97-text (§ 97.25 only; Subpart E past the stored text)
+- ARRL Eastern Massachusetts Section, ITU Phonetics for Net Use: https://ema.arrl.org/itu-phonetics-for-net-use
+- Garmin, Rino 700 Owner's Manual, Channels and Codes (2025):
+  https://www8.garmin.com/manuals/webhelp/rino700/EN-US/GUID-67093D06-F14B-4D76-BB25-0D1FB3DE7CCF.html
+- National Weather Service, NOAA Weather Radio: https://www.weather.gov/nwr ; general information https://www.weather.gov/nwr/info/geninfo.html
+- National Weather Service, Using NWR SAME (created June 3, 2025): https://www.weather.gov/nwr/usingsame
+- National Weather Service, NWR receivers: https://www.weather.gov/nwr/nwr_receivers
+- National Weather Service, NWR Reception (created May 9, 2025): https://www.weather.gov/nwr/reception
+- National Weather Service Duluth, NWS Weather Radio: https://www.weather.gov/dlh/weatherradio (nothing used)
+- National Weather Service Marquette, NOAA Weather Radio All Hazards: https://www.weather.gov/mqt/nwrpg_basic_info (nothing used; says
+  "more than 985 transmitters", see conflicts)
+- FEMA, Emergency Alert System fact sheet (June 24, 2020):
+  https://www.ready.gov/sites/default/files/2020-08/emergency-alert-system-eas-fact-sheet_2020.pdf
+- FEMA, Integrated Public Alert & Warning System: https://www.fema.gov/node/480355
+- FEMA, National Public Warning System: https://fema.gov/node/495631
+- FCC, Interceptación y divulgación de comunicaciones por radio (consumer guide, Spanish edition, edited November 7, 2017):
+  https://www.fcc.gov/sites/default/files/interceptacion_y_divulgacion_de_comunicaciones_por_radio.pdf (writer's translation)
+- US Coast Guard, Radiotelephone Handbook, CGTTP 6-01.1A (16 January 2013), hosted by the New York State Division of Military and
+  Naval Affairs: https://dmna.ny.gov/nynm/training/CGTTP_601_1A_Radiotelephone_Handbook.pdf
+- US Army, FM 6-02.53 Tactical Radio Operations (5 August 2009): https://archive.org/download/MManuals/Fm6-02-53TacticalRadioOperations.pdf
+  (redirected by the server to ia601500.us.archive.org); stored text stops before Chapter 12: nothing used
+- US Army, ATP 6-02.53 Techniques for Tactical Radio Operations (13 February 2020): https://publi.cz/download/publication/4880?online=1;
+  stored text stops before Appendix I (procedure words): nothing used
+
+Failed (nothing retrieved, nothing used): FCC MURS page https://www.fcc.gov/node/25318 (client error, twice); FCC personal radio
+services PDF https://www.fcc.gov/sites/default/files/personal_radio_services.pdf; FCC https://Www.fcc.gov/node/25319,
+https://www.fcc.gov/node/23960, https://www.fcc.gov/node/180964, https://www.fcc.gov/node/190783 (Amateur, client error); FCC English
+interception guide https://Fcc.gov/sites/default/files/interception_and_divulgence_of_radio_communications.pdf (client error); its UNT
+and webharvest archive copies (empty wrappers or rate-limited); UNT archive of the FCC "Personal Radio Services: Keeping in Touch" guide
+(empty wrapper); Ready.gov Alerts https://www.ready.gov/alerts and Ready.gov Know your alerts and warnings PDF (client error).
+Blocked: customsmobile.com copy of § 97.403 (refused by the session's permission check; not on the source list anyway). Not opened:
+ARRL Quick Reference Operating Aids (the session's fetch budget ran out on that call).
+
+## Item by item: every number, rule, "never" and step order
+
+### Handheld radios: FRS, GMRS, MURS, CB and ham (`surv-comms-handhelds`, new; owner of licence rules and the emergency exception)
+
+- Every licence statement is introduced as the FCC's rules "in normal times" (section intro and each list's first line).
+- FRS: "FRS is licensed by rule"; no individual licence if the rules are followed; anyone regardless of age, personal or business, unless
+  representing a foreign government (FCC FRS, About). 22 channels; 2 W ERP on 1-7 and 15-22, 0.5 W ERP on 8-14 (FCC FRS, Data; eCFR
+  § 95.567 "on channels 8 through 14 does not exceed 0.5 Watts"). Channels 8-14 usual range "less than one-half mile"; 1-7 and 15-22
+  "longer range communications... depending on conditions" (FCC FRS). 0.8 km is the writer's conversion. "All channels are shared with
+  GMRS"; no channels exclusively assigned, users must cooperate (FCC FRS). Not modified, FCC-certified; a radio over the limits or on
+  467.5500, 467.5750, 467.6000, 467.6250, 467.6500, 467.6750, 467.7000, 467.7250 MHz is GMRS and needs a licence (FCC FRS). Antenna:
+  "The antenna must be a non-removable integral part of the FRS transmitter type." (eCFR § 95.587(b)(1)).
+- GMRS: "A valid individual license is required to operate a GMRS station." (eCFR § 95.1705); licence required, individuals only, 18 or
+  older, not a foreign government representative; ten-year term, renewal from 90 days before expiry (FCC GMRS). Fee $35 new and renewal
+  ("$35 - PRAM", "$35 - PRAN"; fee guide; the writer matched each fee to its row by the grouping of row labels, the table layout came
+  through jumbled). Immediate family members may operate: § 95.1705(c)(2), listing spouses, children, grandchildren, parents, siblings,
+  in-laws "among others" (fetch summary; the full list was not quoted). "Each household that wants GMRS needs its own licence" is the
+  writer's reading, labelled in the text. Call sign at the end of transmissions and at least every 15 minutes for longer ones, in English
+  or Morse (eCFR § 95.1751). "Coded messages or messages with hidden meanings ("10 codes" are permissible);" (eCFR § 95.1733(a)(3)).
+  Range "one to twenty-five miles" depending on station class, terrain and repeater use (FCC GMRS, quoted); 2 to 40 km is the writer's
+  conversion. Repeaters may not be linked via the internet or other networks to extend range (FCC GMRS).
+- MURS: only "the two watt limit is the power used for part 95 MURS devices which are also licensed by rule" (Personal Radio Service
+  Reform, 2017, exact fragment). The FCC MURS page failed; no MURS channels, antenna or use rules are given, and the page says so.
+- CB: no individual licence; anyone regardless of age except foreign governments, their representatives, federal agencies, and persons
+  under an active FCC cease-and-desist order; 40 channels 26.965-27.405 MHz, 10 kHz; no power increase, no linear or other amplifier;
+  structure antenna highest point no more than 20 feet above the building or tree or 60 feet above ground, lower within two miles of an
+  airport, no limit for vehicle and handheld antennas; emergency communications have priority on all channels at all times (FCC CB). 6 m
+  and 18 m are the writer's conversions. Power: AM or FM mean carrier no more than 4 W; SSB peak envelope power no more than 12 W
+  (eCFR § 95.967). 5-minute conversations, at least 1 minute before transmitting again on the same channel, emergency and traveler
+  assistance exempt (eCFR § 95.957; the FCC CB page words it "Transmissions are limited to 5 minutes continuously", see conflicts).
+- Ham: "Operation of an amateur station requires an amateur operator license grant from the FCC."; "Before receiving a license grant,
+  you must pass an examination administered by a team of volunteer examiners (VEs)." Technician, General, Amateur Extra (FCC Amateur).
+  Technician: "at least 26 questions from a 35 question written examination must be answered correctly." (FCC operator class). "An
+  amateur service license is normally granted for a 10-year term." (eCFR § 97.25; ARRL Part 97 text says the same; ARRL Technician page:
+  "US licenses are good for 10 years before renewal."). Fee $35 (fee guide). "small (2 meter) hand-held radios to stay in touch with
+  other hams in their area" (ARRL Technician). Identification "at the end of each communication, and at least every 10 minutes during a
+  communication" (eCFR § 97.119(a)); "messages encoded for the purpose of obscuring their meaning, except as otherwise provided herein"
+  (eCFR § 97.113(a)(4)); "The station apparatus must be under the physical control of a person named in an amateur station license
+  grant" (§ 97.5(a)); "When transmitting, each amateur station must have a control operator." (§ 97.7). "No family cover" is the
+  writer's reading of § 97.5 and § 97.7 against GMRS § 95.1705; no page says the words.
+- Emergency (all quoted):
+  - § 95.303 "Emergency messages": "Communications concerning the immediate safety of life or protection of property." (eCFR Part 95).
+  - § 95.1731(a): "Any GMRS channel may be used for emergency communications or for traveler assistance." and "Operators of GMRS
+    stations must, at all times and on all channels, give priority to emergency communications." (eCFR Subpart E).
+  - § 95.1705(c)(3): licensee "may allow anyone to operate his or her GMRS station if necessary to communicate an emergency message."
+  - § 95.531(b): "FRS units may be used for one-way communications that are emergency messages." (eCFR Part 95).
+  - § 95.367: "the highest transmitting power available may be used" for emergency messages where power is selectable; otherwise "the
+    minimum amount of transmitting power necessary to carry out the desired communications must be used."
+  - § 95.931: "CBRS Channel 9 may be used only for emergency communications or traveler assistance." (eCFR Subpart D).
+  - § 97.403, assembled from three exact fragments of the 2002 GPO edition: "No provision of these rules prevents the use by an amateur
+    station of any means of radiocommunication at its disposal" + "to provide essential communication needs in connection with the
+    immediate safety of human life" + "and immediate protection of property when normal communication systems are not available." The
+    current eCFR text of § 97.403 could not be opened (whole-part pages stop before Subpart E; no section page was returned by search);
+    the eCFR table of contents (as of 10/22/2026) still lists § 97.403 "Safety of life and protection of property".
+  - § 97.405 (current eCFR), assembled from exact fragments: (a) "No provision of these rules prevents the use by an amateur station in
+    distress of any means at its d" + "isposal to attract attention," (quoted separately as "any means at its disposal to attract
+    attention") + "make known its condition and location, and obtain assistance."; (b) "No provision of these rules prevents the use by
+    a station, in the exceptional circumstances describe" + "d in paragraph (a) of this section, of any means of radiocommunications at
+    its disposal to assist a station in distress."
+  - Warn block: "Without a ham licence, don't transmit on a ham radio ... use FRS, CB channel 9, or a GMRS licensee's radio with their
+    permission" is labelled this app's caution (question for Jordan logged).
+- Which radios to get: FRS for everyone (sourced facts above; § 95.531 FRS units may communicate with GMRS stations); "Get the same
+  model for the whole group" is this app's advice; GMRS one adult per household; ham one person at a time; weather radio per household
+  links News from outside.
+
+### A channel plan for handhelds (`surv-comms-channel-plan`, new; owner of frequencies and channel numbers)
+
+- FRS table, every cell from the FCC FRS Data tab: 1 462.5625, 2 462.5875, 3 462.6125, 4 462.6375, 5 462.6625, 6 462.6875,
+  7 462.7125 (2 W); 8 467.5625, 9 467.5875, 10 467.6125, 11 467.6375, 12 467.6625, 13 467.6875, 14 467.7125 (0.5 W); 15 462.5500,
+  16 462.5750, 17 462.6000, 18 462.6250, 19 462.6500, 20 462.6750, 21 462.7000, 22 462.7250 (2 W). ERP, 12.5 kHz channels. Three columns
+  of short cells: fits 360 px (the renderer adds the "Swipe sideways" cue only if a table is wider than its box).
+- Checked against eCFR § 95.1763 (GMRS): 462 MHz main 462.5500-462.7250 (= FRS 15-22), 462 MHz interstitial 462.5625-462.7125 (= FRS
+  1-7), 467 MHz interstitial 467.5625-467.7125 (= FRS 8-14), 467 MHz main 467.5500-467.7250 (GMRS only). All agree.
+- GMRS-only 467 MHz main channels: handheld, mobile and control stations only through a repeater or for brief tests (eCFR § 95.1763).
+  GMRS handheld ERP 5 W on 462 MHz interstitial, 0.5 W on 467 MHz interstitial (eCFR § 95.1767(b), (c)).
+- CB: 40 channels; channel 9 = 27.065 MHz; channel list 26.965 to 27.405 (eCFR § 95.963). The channel 9 use rule is quoted from
+  § 95.931 (owned by Handheld radios; repeated here in plain words next to the frequency).
+- Steps: main from 1-7 or 15-22 (FCC FRS power and range); backup and help channel choice: this app's advice; "Any GMRS channel may be
+  used for emergency communications" (§ 95.1731); check each radio's manual: this app's caution, from Garmin's 15R-22R repeater
+  channels; write on the Comms card.
+- Shared channels: "are available for use on a shared basis, and are not assigned by the FCC for the exclusive use of any person or
+  station"; operators "must cooperate in the selection and use of channels in order to avoid interference" (eCFR § 95.359).
+- Privacy codes (Garmin Rino 700): "two different squelch modes, Continuous Tone Controlled Squelch System (CTCSS) and Digital-Coded
+  Squelch (DCS)"; codes "allow you to filter calls from other users on the same channel, so you hear only the radios you want to hear";
+  calls without the same code in the same mode are ignored; "Squelch codes do not make your conversation private."; "To communicate ...
+  you must be on the same channel." § 95.1777: "audible and subaudible tones used for receiver squelch activation and selective calling".
+  "Turn the code off when you listen for help" and "say nothing a stranger shouldn't hear": this app's advice/caution.
+- Not found: any FCC page on CTCSS or privacy codes by name (the 2017 rule says voice-obscuring features do not provide "true security
+  against eavesdropping", about scramblers, not codes; not used). No FCC channel is set aside for FRS emergencies (none found).
+
+### News from outside (`surv-comms-news`, new)
+
+- Radio to keep: the lines of Get ready for fallout as they stand ("Keep a battery-powered or hand-crank radio. It keeps working when other
+  ways of getting news fail (Ready.gov). CDC prefers a NOAA weather radio."; "If the radio uses batteries, keep extra batteries with it
+  (CDC).") and Winter storms ("Have a battery-powered NOAA Weather Radio or other radio, a flashlight and extra batteries (National
+  Weather Service)."). Not reworded in those topics; agreed here.
+- NWR: "nationwide network of radio stations broadcasting continuous weather information" from the nearest NWS office; "24 hours a day,
+  7 days a week"; "more than 1000 transmitters"; all 50 states, coastal waters, Puerto Rico, US Virgin Islands, Pacific Territories;
+  natural, environmental and public safety hazards ("earthquakes or avalanches", chemical releases, "AMBER alerts or 911 Telephone
+  outages"); "NWR requires a special radio receiver or scanner capable of picking up the signal." (weather.gov/nwr and geninfo). Seven
+  channels 162.400 to 162.550 MHz (geninfo): not shown on the page (a frequency; the radio scans for it; left out, see rulings).
+- Reception: "about 40 miles from the transmitter"; forests, deserts and hills "tend to greatly reduce reception"; higher elevations
+  enhance; near a window facing the station, upper level, away from electronics; moving a few feet can change weak to strong; least
+  expensive models tend to have reception problems (NWR Reception). 64 km is the writer's conversion.
+- Receivers: battery backup "can be crucial"; 1050 Hz tone alert before most warnings and many watches, activates equipped receivers
+  even with audio off, useful at night; SAME lets you specify the area; Public Alert and NOAA All Hazards logos "meet certain technical
+  standards"; external antenna jack if reception is poor (NWR receivers).
+- SAME steps in order (Using NWR SAME): get the 6-digit code from the county list or 1-888-NWR-SAME (1-888-697-7263) (texting "Go" also
+  offered; not shown); the county table names the transmitter and frequency; "Then follow the directions in your radio's user's manual.";
+  quoted: "Do NOT program your radio for a louder or clearer station not designated as a SAME channel." "You will not receive alerts."
+  (consecutive sentences, confirmed). Placement step from NWR Reception. Writing it on the Comms card: this app's advice.
+- EAS: "The Emergency Alert System (EAS) is a national public warning system."; President can "address the American people within 10
+  minutes during a national emergency"; state and local authorities with broadcasters (FEMA fact sheet 2020). "The Emergency Alert
+  System (EAS) delivers alerts via AM, FM and satellite radio"; broadcast, cable and satellite TV (FEMA IPAWS).
+- NPWS: "are radio broadcast stations that work with FEMA to provide emergency alert and warning information"; "NPWS stations are
+  equipped with back-up communications equipment and power generators"; "continue broadcasting information to the public during and
+  after an event"; "The NPWS can directly reach more than 90% of the U.S. population"; table of 72 stations (FEMA NPWS). No station is
+  named on the page (the nearest would point to the group's area); "find the nearest on FEMA's list": this app's advice.
+- Shortwave: no federal, NWS, FEMA, Ready.gov or ARRL page found that advises on shortwave listening; the page says Field Kit has no
+  checked advice yet (question for Jordan).
+- Scanners (FCC Spanish guide, 2017, writer's translation): "La simple intercepción de comunicaciones por radio, como escuchar
+  accidentalmente la conversación de su vecino" (example includes hearing emergency services' reports on a scanner) is allowed;
+  recording "podría ser una transgresión de otras leyes federales o estatales"; divulging allowed for broadcasts "para el uso del público
+  en general", distress transmissions of "barcos, aviones, vehículos o personas", and "radio-aficionados u operadores de radio de Banda
+  [Civil]"; Section 705 "prohíbe a las personas interceptar comunicaciones de radio para su propio beneficio"; "Las leyes federales y
+  estatales prohíben la intercepción y divulgación de las comunicaciones por radio"; selling or publishing recordings of others'
+  conversations; scanners able to receive cellular frequencies may not be authorized, made, imported, sold or leased. "Use a scanner for
+  weather radio and public broadcasts" and "don't listen in on private calls": this app's advice/caution (the spec's non-goal).
+- Not found: state scanner laws (the guide only says other state laws may apply); public safety radio encryption.
+
+### Talking on the radio (`surv-comms-procedure`, new)
+
+- Procedure words, Coast Guard Radiotelephone Handbook 2013, Appendix B: ROGER "I have satisfactorily received your last transmission.";
+  OVER "Use to end a transmission when a response is required." / "Go ahead and transmit your reply."; OUT "Use to end a transmission
+  when no reply is required or expected."; WILCO "I have received your signal, understand it, and will comply." (addressee only; ROGER
+  included, never both); SAY AGAIN "Repeat all of your transmission."; I SAY AGAIN "Use to repeat all or a portion of a transmission.";
+  WAIT "I must pause for a few seconds."; WAIT - OUT "I must pause for longer than a few seconds."; BREAK "Indicates the separation of
+  text from other portions of the message."; CORRECTION "An error was made in this transmission."; I SPELL "Precedes a word spelled
+  phonetically."; THIS IS "This transmission is from the station whose designator immediately follows."; FIGURES "Numerals or numbers
+  follow."; NEGATIVE "No." The table words them in plain English ("satisfactorily" dropped from ROGER).
+- Call shape: "(CALL SIGN) - THIS IS (CALL SIGN) - (ANNOUNCE TRAFFIC) - OVER" (Section 4.a); "Transmit call signs only once when radio
+  conditions are favorable" (3.m); "Make all radiotelephone transmissions as clear and concise as possible."; "Release the push-to-talk
+  button after each phrase or two." (3.b); "End every transmission with one of the following prowords": OVER, OUT, WAIT, WAIT OUT (3.m).
+  The example call ("Base, THIS IS Sam, one message, OVER.") is the writer's. "Listen first": this app's advice.
+- Phonetic alphabet: ARRL EMA list Alfa to Zulu (Alfa, Juliett spellings); the Coast Guard list (3.c) is the same 26 words. "Cute
+  phonetics should be left for other ham activities." (ARRL EMA).
+- Numbers (3.d): 0 ZE-ROH, 1 WUN, 2 TOO, 3 TREE, 4 FOW-ER, 5 FIFE, 6 SIX, 7 SEV-UN, 8 AIT, 9 NINE-ER; numbers preceded by FIGURES.
+- Radio checks (Section 6): "Conduct radio checks to test equipment or when communication with another unit is doubtful."; strength:
+  Loud, Good, Weak, Very weak, Fading, Intermittent; readability: Clear, Readable, Distorted, With interference, Unreadable. "Check every
+  radio on each of the group's channels": this app's advice.
+- Tactical reports: `r:9line` "MEDEVAC 9-line", `r:mist` "MIST report" (labels as in `src/reports.js`).
+- Not used: US Army FM 6-02.53 (2009) and ATP 6-02.53 (2020) procedure tables (stored text cut off before them).
+
+## Conflicts and which was used
+
+- GMRS family: FCC GMRS page "any family member, regardless of age" against eCFR § 95.1705(c)(2) "immediate family members" (with a
+  list): the eCFR (narrower, the rule itself) is used.
+- CB time limit: FCC CB page "Transmissions are limited to 5 minutes continuously" against eCFR § 95.957 "each on-air conversation ... five
+  minutes", wait one minute "on the same channel": the eCFR wording used.
+- Technician privileges: FCC operator class "17 frequency bands above 50 MHz" against ARRL "All VHF/UHF Amateur bands (frequencies above
+  30 MHz)": neither band edge is shown; only ARRL's handheld-use line.
+- NWR transmitters: "more than 1000" (weather.gov/nwr) against "more than 985" (NWS Marquette, created 2017): the national page used.
+- § 97.403: current eCFR text not opened; 2002 GPO edition quoted (question for Jordan).
+
+## Fix round (2026-12-15)
+
+Against the independent review of Batch B (9 Important, 13 Minor). Sources opened in this round, each found with the built-in search
+and fetched at the URL exactly as the search returned it (several came back as the fetch tool's stored copy). The fetch tool copies at
+most about 125 characters at a time; longer quotes below are joined from exact pieces.
+
+- eCFR, § 95.1705 (up to date as of 10/22/2026): https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-E/section-95.1705.
+  (c)(2), four consecutive pieces: "Any individual who holds an individual license may allow his or her immediate family members to
+  operate" + "his or her GMRS station or stations." + "Immediate family members are the licensee's spouse, children, grandchildren,
+  stepchildren, parents, grandparents," + "stepparents, brothers, sisters, aunts, uncles, nieces, nephews, and in-laws."
+- Cornell LII, § 95.1767 (copy of the eCFR): https://www.law.cornell.edu/cfr/text/47/95.1767. (a) main channels: mobile, repeater and
+  base stations "must not exceed 50 Watts" transmitter output power; fixed stations 15 W. (b) 462 MHz interstitial: mobile, hand-held
+  portable and base "must not exceed 5 Watts" ERP. (c) 467 MHz interstitial: hand-held portable "must not exceed 0.5 Watt" ERP. No
+  paragraph names a hand-held figure for the main channels.
+- ecfr.io and Cornell LII, Subpart J index pages (https://ecfr.io/Title-47/Part-95/Subpart-J, https://www.law.cornell.edu/cfr/text/47/part-95/subpart-J):
+  section titles only (95.2763 MURS channels, 95.2767 power limit, 95.2741 antenna height, 95.2731 permissible uses, 95.2757 duration,
+  95.2761 certification). ecfr.io is current through December 11, 2026.
+- Syfert, § 95.2763 (eCFR text as of September 29, 2026, no history line): https://syfert.com/cfr/sections/47-95.2763.html.
+  "Five VHF channels are allotted for shared use in the MURS."; center frequencies "151.820, 151.880, 151.940, 154.570, and 154.600 MHz".
+  No channel numbers.
+- Syfert, § 95.2767 (eCFR text as of September 29, 2026): https://syfert.com/cfr/sections/47-95.2767.html. "the transmitter power output
+  does not exceed 2 Watts under normal operating conditions."
+- Cornell LII, § 95.2741: https://www.law.cornell.edu/cfr/text/47/95.2741. "The highest point of any MURS station antenna must not be
+  more than 18.3 meters (60 feet) above the ground" + "or 6.10 meters (20 feet) above the highest point of the structure on which it is
+  mounted." 6.1 m is the stored figure rounded.
+- Cornell LII, § 95.335 Operation of non-certified transmitters prohibited: https://www.law.cornell.edu/cfr/text/47/95.335. "no person
+  shall operate a transmitter in any Personal Radio Service unless it is a certified transmitter."; using one "voids the user's
+  authority to operate that station."; exceptions only as each subpart lists (§§ 95.735, 95.1735 named). Amateur equipment not mentioned.
+- Syfert, § 97.403 (eCFR text as of September 29, 2026, no history line): https://syfert.com/cfr/sections/47-97.403.html. Three
+  consecutive pieces: "No provision of these rules prevents the use by an amateur station of any means of radiocommunication" + "at its
+  disposal to provide essential communication needs in connection with the immediate safety of human life" + "and immediate protection
+  of property when normal communication systems are not available." The same words as the 2002 GPO edition quoted before. The eCFR
+  section page itself was not returned by any search.
+- FindLaw, § 97.115 (current as of January 2, 2025): https://codes.findlaw.com/cfr/title-47-telecommunication/cfr-sect-47-97-115/.
+  (b) "The third party may participate in stating the message where:" (b)(1) "The control operator is present at the control point and is
+  continuously monitoring" + "and supervising the third party's participation"; (b)(2) not a prior licensee whose licence was revoked
+  or not renewed after hearing (and other listed cases). (a) limits where third-party messages may go (US stations; foreign stations
+  only under conditions): not shown on the page.
+- US Coast Guard, Radiotelephone Handbook, CGTTP 6-01.1B (July 2018, signed 30 July 2018), on cisa.gov:
+  https://www.cisa.gov/sites/default/files/publications/CGTTP_6-01_1B_Radiotelephone_Handbook.pdf. Section 6: Signal Strength Loud,
+  Good, Weak, Very weak, Fading; Readability Clear, Readable, Distorted, With interference, Intermittent ("Signal alternates between
+  readable and unreadable."), Unreadable. 3.d numbers ZE-ROH to NINE-ER, unchanged. 4.a call format unchanged. Appendix B: CORRECTION
+  "An error was made in this transmission. Transmission will continue with the last word correctly transmitted."; ROGER, WILCO ("Used
+  only by the addressee"; "never use these two prowords together"), OVER, OUT, WAIT, WAIT - OUT, SAY AGAIN, I SAY AGAIN, BREAK,
+  I SPELL, THIS IS, FIGURES, NEGATIVE unchanged from 1A. 3.b "Make all radiotelephone transmissions as clear and concise as possible:";
+  "Release the push-to-talk button after each phrase or two"; 3.m call signs once; end with OVER, OUT, WAIT, WAIT OUT; 3.c alphabet
+  ALFA ... JULIETT ... ZULU; 3.f "Use the phonetic alphabet to spell out difficult words ... preceded by the proword I SPELL."; section 6
+  "Conduct radio checks to test equipment or when communication with another unit is doubtful." The record of changes for 1B lists
+  frequency removals and call sign changes only.
+- FCC Enforcement Advisory DA 18-980 (https://www.fcc.gov/node/215896): metadata page only again (no date, no body, no document links).
+  ARRL reflector thread on it (https://reflector.arrl.org/archives/list/arrl-odv@reflector.arrl.org/thread/VKVOAY4IM2GNAQ4IAT77UTWL6NMLZNDS):
+  ARRL's discussion, not the advisory; nothing used.
+- Failed: FCC MURS page https://www.fcc.gov/node/25318 (client error, a third time).
+- Not re-opened in this round: the FCC FRS and CB pages, NWS Using NWR SAME, the ARRL Technician page and the FCC Spanish interception
+  guide (the reviewer re-opened them; the fixes use only what the reviewer and the writer's record quote from them).
+
+Finding by finding:
+
+- I1: Procedure, "Reports in Field Kit": "the Reports section of Field Kit’s Emergency tab has two reports". The Emergency tab shows
+  Tools and "Reports (MEDEVAC, MIST)" as two sections (`src/emergency.html`). Source line "Field Kit’s Emergency tab, Reports (this app)".
+- I2: Handhelds warn now: "In normal times, without a ham licence don’t transmit on a ham radio unless a licensed operator is at the
+  controls supervising you (section 97.115, above). To call for help, use FRS, CB channel 9, or a GMRS licensee’s radio with their
+  permission. The ham emergency rules speak of “an amateur station” and “a station”; they do not say whether a person without a licence
+  may use a ham radio in distress (this app’s caution and reading)." § 97.403 and § 97.405 are quoted as they were. D235 updated.
+- I3: Handhelds summary: "The FCC’s emergency rules are quoted below. Without a ham licence, use FRS, CB channel 9 or a licensee’s GMRS
+  radio to call for help (this app’s caution)." Also "MURS and CB need no licence" and GMRS "covers the relatives the rule lists".
+- I4: GMRS list quotes § 95.1705(c)(2) in full (above), then "It does not cover friends, or anyone not on that list, even in your home:
+  anyone else in the group who wants GMRS needs their own licence (this app’s reading of the same rule)." Table cell and "Which radios to
+  get" say "the relatives the rule lists". D236 updated.
+- I5: Procedure, radio checks: strength "loud, good, weak, very weak or fading"; clarity "clear, readable, distorted, with interference,
+  intermittent or unreadable" (6-01.1B, section 6). The writer's record above had "Intermittent" under strength; it is a readability term.
+- I6: MURS from Subpart J: Handhelds says licensed by rule (2017 rule), "no more than 2 watts" (§ 95.2767), the antenna height rule
+  (§ 95.2741, 60 feet / 20 feet, 18.3 m / 6.1 m from the rule) and "Field Kit does not cover MURS’s other rules."; the channel plan has a
+  new "MURS channels" section with the five frequencies quoted (§ 95.2763) and, as this app's caution, "The rule gives them no numbers.
+  Check which number your radio gives each frequency in its own manual". Table power cell "No more than 2 watts output (eCFR, section
+  95.2767)". The "would not open" sentence is gone. D240 updated.
+- I7: "Which radios to get": "Get radios sold as FRS radios. In the personal radio services, which include FRS, GMRS, MURS and CB, “no
+  person shall operate a transmitter in any Personal Radio Service unless it is a certified transmitter” (eCFR, section 95.335). Treat a
+  radio sold for ham use as a ham radio, even if it can tune FRS channels: without a ham licence, don’t use one on FRS (this app’s
+  caution)." The rule is sourced; the advisory's body did not open, so the ham-radio sentence is the app's caution (D243). "Buy" was
+  first used and put Handheld radios fifth for the pinned search "what to buy" (Carbon monoxide out); "Get" restores it.
+- I8: News summary: "Set a weather radio to your county’s SAME code and to the station the Weather Service lists for it: set to a louder
+  or clearer station not listed as a SAME channel, it will not receive alerts." (Using NWR SAME, as quoted in the record above.)
+- I9: Channel plan: "GMRS power limits: handhelds up to 5 watts on channels 1 to 7 and 0.5 watt on channels 8 to 14 (effective radiated
+  power). On channels 15 to 22 and the eight GMRS-only frequencies the rule sets up to 50 watts transmitter output for mobile, repeater
+  and base stations, and names no separate figure for handhelds (eCFR, section 95.1767)." Handhelds' GMRS buying line points there.
+- M1: "For winter storms: Have a battery-powered NOAA Weather Radio or other radio, a flashlight and extra batteries (National Weather
+  Service). This line is the same as in Winter storms." The words after the colon match `surv-winter-storms` exactly.
+- M2: § 97.403 visible citation "(Code of Federal Regulations, section 97.403.)"; source line names the current eCFR text (Syfert copy,
+  September 29, 2026) and that it has the same words as the 2002 edition.
+- M3: "FRS is open to anyone for ordinary two-way talk (FCC, Family Radio Service). This rule also allows one-way calls for help:" before
+  the § 95.531 quote.
+- M4: table GMRS cell cites "(FCC, GMRS; eCFR, section 95.1705)".
+- M5: CB source dated April 13, 2017; table "4 watts output AM or FM" (§ 95.967) and MURS "2 watts output".
+- M6: CORRECTION: "I made a mistake in this transmission. I go on from the last word I said correctly." (6-01.1B Appendix B.)
+- M7: scanner line: "Never use what you hear for your own benefit (FCC, 2017). Never sell or publish recordings of what you hear (this
+  app’s caution)." The source line no longer claims the general recordings rule (D244).
+- M8: "would not open" (MURS), "no FCC page opened" (warn) and "no federal page opened" (Shortwave) are gone. Shortwave now: "Field Kit
+  does not cover shortwave radio: what to listen for, or which stations to expect."
+- M9: procedure cites CGTTP 6-01.1B (July 2018, cisa.gov); every item it supports was checked in 1B (above); visible "(Coast Guard, 2018)".
+- M10: handhelds source lines drop "467.5500 to 467.7250 MHz" and "26.965 to 27.405 MHz"; channel plan's licence sentences become
+  "Who needs a licence is in Handheld radios." and the power line names no licence; MURS frequencies only in the channel plan. The
+  handheld table keeps "0.5 watt on channels 8 to 14" (Task 3 ruling 2).
+- M11: "A licence is for one person: unlike GMRS, there is no family cover (this app’s reading of eCFR, sections 97.5 and 97.7)." New
+  line from § 97.115(b)(1): "Someone without a licence may help say a message over a ham station when “the control operator is present at
+  the control point and is continuously monitoring and supervising” them (Code of Federal Regulations, section 97.115). This is how
+  family members without a licence can talk on a ham radio (this app’s reading)."
+- M12: channel plan Help step: "What the rules allow in an emergency is in Handheld radios." (§ 95.1731 removed there and from its source line.)
+- M13: not done (optional; the ARRL page was not re-opened in this round).
+- Reviewer's ice-storm reading: SAME step 1 starts "Do this now, while the internet and phones work (this app’s advice)."; the NPWS line
+  says "now, while the internet works" (D245). The scanner narrowing ("use it for weather radio and broadcasts meant for the public") is
+  kept as this app's advice, unchanged.
+- Links added to Batch C topics: channel plan → "The group’s comms plan"; procedure → "Radio discipline"; news (alerts) → "Phones when
+  networks are partly up"; handhelds → "A channel plan for handhelds" from the MURS and buying sections.
+- `draft` removed from all four. Tables at 360 x 640: all five fit (326 = 326), no page overflow, no console errors.
+
+# Comms pack (v7.13): Batch C
+
+Plan, signals and hardening: Comms: where to start (`surv-comms-start`, hub), The group’s comms plan (`surv-comms-group-plan`), Signals
+within the group (`surv-comms-signals`), Radio discipline (`surv-comms-discipline`), EMP and protecting electronics (`surv-comms-emp`),
+Phones when networks are partly up (`surv-comms-phones`); one link block each added to Signal for rescue (to Signals within the group)
+and Get ready for fallout (to The group’s comms plan, in "A plan for being apart"). Writer's record, 2026-12-15. All six are drafts until
+review; `reviewed` 2026-12-15; `asOf` 2026-12-15 on Radio discipline only (it states Meshtastic facts, taken from the Batch A pages and
+their versions: firmware 2.7.26 and 2.8, Android app 2.8.5, iPhone app 2.7.30). Every page below was found with the built-in search and
+opened with fetch on the URL exactly as the search returned it, except one archive.org redirect the fetch tool itself returned (noted).
+Title and publisher were checked on each. Most fetches came from the fetch tool's stored copy. Nothing below was written from memory.
+The fetch budget for the session ran out during research; what was not opened is listed under "Failed or not opened".
+
+## Sources opened (name, URL)
+
+- CISA-EMP: CISA, Electromagnetic Pulse (topic page, undated): https://www.cisa.gov/topics/risk-management/electromagnetic-pulse
+- CISA-EMPGMD: CISA, Electromagnetic Pulse and Geomagnetic Disturbance (undated; latest dated item May 12, 2021): https://www.cisa.gov/emp-gmd
+- CISA-EMPG: CISA / National Coordinating Center for Communications (NCCIC), Electromagnetic Pulse (EMP) Protection and Resilience
+  Guidelines for Critical Infrastructure and Equipment, version 2.2, February 5, 2019:
+  https://www.cisa.gov/sites/default/files/publications/19_0307_CISA_EMP-Protection-Resilience-Guidelines.pdf (first 100,000 of 120,000
+  characters read by the writer; the last 20,000 read in the fix round, so all of the stored text is now read: it ends mid-sentence on
+  p. 35 at "For small electronics that are spares or backups, you can put the")
+- FEMA-PG3: FEMA, Planning Guidance for Response to a Nuclear Detonation, third edition (2022; record of change June 12, 2023):
+  https://www.fema.gov/sites/default/files/documents/fema_nuc-detonation-planning-guide.pdf (Section 1.8, pp. 40-41; p. 15; p. 43)
+- CDC-FAQ: CDC, Frequently Asked Questions about Radiation Emergencies (last reviewed April 19, 2022; updated April 12, 2024):
+  https://cdc.gov/radiation-emergencies/faq/index.html
+- EMPC-2004: Report of the Commission to Assess the Threat to the United States from Electromagnetic Pulse (EMP) Attack, Volume 1:
+  Executive Report (2004): https://apps.dtic.mil/sti/tr/pdf/ADA484497.pdf
+- EMPC-2008: Report of the Commission ... Critical National Infrastructures (April 2008): https://apps.dtic.mil/sti/pdfs/ADA484672.pdf
+  (both parts of the stored text read: Preface, chapters 1 and 2; chapters 3 and 6 not in the text)
+- DHS-SHIELD: DHS S&T, Electromagnetic Pulse Shielding Mitigations Best Practice (September 6, 2022):
+  https://www.dhs.gov/science-and-technology/publication/electromagnetic-pulse-shielding-mitigations-best-practice (landing page only:
+  no PDF link in the text, nothing used)
+- CISA-PACE: CISA (NCSWIC), Leveraging the PACE Plan into the Emergency Communications Ecosystem (undated):
+  https://cybersecurity.gov/sites/default/files/2023-05/23_0426_ncswic_PACE-Plan_508.pdf; landing page
+  https://cisa.gov/resources-tools/resources/leveraging-pace-plan-emergency-communications-ecosystem; flyers (undated):
+  https://www.cisa.gov/sites/default/files/2025-02/Updated_PACE_Flyer_022025.pdf,
+  https://cisa.gov/sites/default/files/2024-10/2024_NCSWICPTE_Set_Your_Pace_Flyer.pdf
+- FEMA-FCP: FEMA, Family Emergency Communication Plan (FEMA P-1094; date cut off at "July 201"), copy hosted by the National Weather
+  Service: https://www.weather.gov/media/ilx/Hydro/FSAW/family-emergency-communication-plan.pdf
+- FCC-CDE: FCC Consumer Connections, Communicating During an Emergency (file label 6.6.18):
+  https://www.fcc.gov/sites/default/files/communicating_during_an_emergency_english.pdf
+- FCC-TIPS: FCC, FCC/FEMA Tips for Communicating During an Emergency (web page, last updated September 3, 2019):
+  https://www.fcc.gov/emergency
+- FCC-WEA: FCC CGB, Wireless Emergency Alerts (consumer guide PDF, undated, mentions the October 4, 2023 test):
+  https://www.fcc.gov/sites/default/files/Wireless_Emergency_Alerts_wea.pdf; FCC WEA guide web page (last updated July 31, 2019):
+  https://www.fcc.gov/consumers/guides/wireless-emergency-alerts-wea
+- NPS-TRIP: National Park Service, Trip Plan (last updated July 10, 2023): https://www.nps.gov/articles/gtgtripplan.htm
+- NPS-OEP: National Park Service, Outdoor Emergency Plan (last updated June 21, 2023): https://home.nps.gov/articles/gtgemergencyplan.htm;
+  PDF https://www.nps.gov/subjects/healthandsafety/upload/NPS-Outdoor-Emergency-Plan-508c.pdf (nothing used from the PDF)
+- CDC-EVAC: CDC, What to Do to Evacuate in a Chemical Emergency (June 10, 2026): https://www.cdc.gov/chemicalemergencies/evacuate-how.html
+- ARRL-2019: ARRL, A Quick Trainer and Field Resource Guide for the Emergency Communicator (August 2019):
+  https://arrl.org/files/file/Public Service/ARES/ARESFieldResourcesManual_rev10-2019.pdf
+- UTAH: Be Ready Utah, Emergency Signaling: https://beready.utah.gov/?p=4067
+- BOATED: Boat Ed (Kalkomey, "official state-delegated provider"), paddlesports study guide, Whistle Signals:
+  https://www.boat-ed.com/paddlesports/studyGuide/Whistle-Signals/11109901_700137193
+- FM21-60: US Army FM 21-60, Visual Signals (September 30, 1987), text copy:
+  https://dn720307.ca.archive.org/0/items/fm21_60/fm21_60_text.pdf (title and date confirmed also on
+  https://elon.edu/assets/docs/rotc/FM 21-60 Visual Signals.pdf, which carries no figure text)
+- FAS-TC: FAS Secrecy blog, Army hand (March 2017): https://fas.org/blogs/secrecy/2017/03/army-hand (dates TC 3-21.60 to March 2017;
+  says nothing of FM 21-60)
+- FM6-02.53: US Army FM 6-02.53, Tactical Radio Operations (August 5, 2009): searched URL
+  https://archive.org/download/MManuals/Fm6-02-53TacticalRadioOperations.pdf, which the fetch tool returned as a redirect to
+  https://ia601500.us.archive.org/28/items/MManuals/Fm6-02-53TacticalRadioOperations.pdf, fetched (text to chapter 4 only)
+- Field Kit's own code and text (not web pages): `src/survival-tools.js` (Comms card standing line, SOS light warning), `src/tac-team.js`
+  (teammate age, 30 minutes dashed and hollow), `src/tac-tools.js` and `src/shell.html` ("Save map for offline", "Saved maps"),
+  `src/search.js` (screen titles "Markers", "Saved maps").
+- Batch A topics and older checked topics, quoted or cited by name: Meshtastic radios: strengths and limits, Set up the private channel,
+  Radio set-up and housekeeping, How far radios reach, Radio batteries and charging, Signal for rescue, Get ready for fallout, Fallout
+  warning, How long to stay in, Food from the land: where to start.
+
+## Failed or not opened
+
+- FCC-FEMA tips PDF https://Fcc.gov/sites/default/files/fcc-fema_tips_for_communicating_during_an_emergency.pdf: client error, nothing
+  retrieved (the web page FCC-TIPS was used instead).
+- Ready.gov https://www.ready.gov/plan and https://ready.gov/evacuation: client error, nothing retrieved. No Ready.gov page was opened
+  this batch; Ready.gov points are quoted from Get ready for fallout, where they were checked.
+- Ready.gov nuclear explosion (UNT web archive copy) https://webarchive.library.unt.edu/web/20201218020342/https://www.ready.gov/nuclear-explosion:
+  empty page. No Ready.gov EMP text was found.
+- US Army TC 3-21.60, Visual Signals (March 2017) https://irp.fas.org/doddir/army/tc3-21-60.pdf: empty, twice. The 1987 FM 21-60 text is
+  used instead and named with its year (D254).
+- army.mil, Adapting to Multi-Domain Battlefield: Developing Emissions Control SOP: not fetched, session fetch budget exhausted.
+- FEMA-PG3 Appendix 1.1 (EMP detail, pp. 168-170): not in the retrieved text.
+- EMPC-2008 telecommunications and transportation chapters (cell phones, handheld radios, vehicle tests): not in the retrieved text.
+- FM 6-02.53 chapter 11 (transmission security tables): not in the retrieved text.
+- No CISA page on phones was opened; the phones page rests on FCC, FEMA and the app's own pages.
+
+## Item by item: every number, rule, "never" and step order
+
+### Comms: where to start (`surv-comms-start`, new, hub)
+
+- PACE definitions (CISA-PACE flyers): Primary "The best and intended method of communications."; Alternate "Another common, but less
+  optimal method."; Contingency "may not be as fast, convenient, or reliable, but it can accomplish the task."; Emergency "method of last
+  resort", "may cause delays and affect operations". PACE "produces strategies and redundancies that maintain communications despite
+  disrupted communications networks." PACE plan PDF p. 2: Primary "a typical day-to-day method of communication"; Contingency used "if
+  both Primary & Alternate have failed"; Emergency "if all other levels are not working".
+- "Never use the same path twice": "The same communications path or method should never be used more than once" (p. 2); "Redundant
+  communications cannot rely on an impacted method" (p. 1); email, Facebook and texting no value if all depend on cellular data (p. 2).
+- Move on failure, trigger set beforehand: "A PACE plan moves from level to level based on failures of the current communication mode"
+  (p. 2); move "once failures of the current mode are confirmed", trigger points set in advance (p. 4).
+- Practise: "Public safety organizations should practice the PACE plan during training and exercises" (p. 2); training and exercises
+  "identify issues and leads to improvements" (p. 4); flyers: "Developing and practicing" PACE plans improves resiliency.
+- The group example table (phones, Meshtastic, handhelds, meeting points) is the app's suggestion, labelled on the page (D250).
+- "A Meshtastic radio is most often used through a phone connected to it": Meshtastic radios: strengths and limits ("connects a phone to
+  it, most often by Bluetooth"). "A flat phone can take the radio level down with it. Keep phones charged" is the app's caution (D250).
+- Gear table: phone text line FEMA-FCP ("If you are using a mobile phone, a text message may get through when a phone call will not.");
+  Meshtastic row from Meshtastic radios: strengths and limits; handheld row "Talking by voice, radio to radio" is labelled "this app's
+  summary" (no Batch B page in this worktree to cite; D251); battery or hand-crank radio row quoted from Get ready for fallout (Ready.gov:
+  "keeps working when other ways of getting news fail"; CDC NOAA weather radio; extra batteries); whistle row UTAH ("The sound of a whistle
+  can carry much further than the sound of a human voice").
+- Before anything happens, step order is the app's: plan, copies (FEMA-FCP: "Make copies of your Family Emergency Communication Plan for
+  each member of the household to carry" in a wallet, backpack or purse; post a copy in a central location such as the refrigerator),
+  private channel (Batch A), group plan, charge (FCC-CDE "Fully charge mobile phones, devices, batteries and portable rechargers."),
+  review yearly (FEMA-FCP "Review, update and practice your Family Emergency Communication Plan at least once a year").
+- "Keep it to yourselves": Signal for rescue sentence quoted word for word.
+- doFirst: items 1 and 5 CISA-PACE and FEMA-FCP as above; 2 FEMA-FCP; 3 and 4 point to pages.
+- Links: every comms topic by exact title, and u:commscard "Comms card". When written, the four Batch B pages (s:surv-comms-handhelds,
+  s:surv-comms-channel-plan, s:surv-comms-news, s:surv-comms-procedure) were not in the worktree and were left out. Since the merge
+  (cad9da8) the "Everything in Comms" list links them, and in the fix round the gear table names and links them by title (see "Fix
+  round (2026-12-15)" below).
+
+### The group’s comms plan (`surv-comms-group-plan`, new; owner of check-in practice)
+
+- Meeting places (FEMA-FCP): neighborhood ("a place in your neighborhood where your household members will meet"); "a place where your
+  family will meet if a disaster happens when you are not at home"; out of town ("could be the home of a relative or family friend").
+- Copies to carry, a copy posted at home, yearly review: FEMA-FCP as above. "A phone with a flat battery can't show the card; paper can"
+  is the app's caution.
+- Warn quotes the Comms card's standing line exactly: "Never type a channel key or password here." (`src/survival-tools.js`).
+- Check-in times: no source gives check-in times for a household group (looked for: FEMA-FCP, CISA-PACE, ARRL-2019, NPS pages). Picking
+  times, keeping a check-in to "who you are, and whether all is well" are the app's suggestions (D251). "Don't say where you are on a
+  channel outsiders can hear" points to Radio discipline.
+- Acting after a missed check-in: NPS-TRIP: the plan holds "expected return date and time"; the trusted contact first tries the number in
+  the plan, then contacts authorities if the visitor does not return "by the expected date and time noted in their Trip Plan". Written as
+  "tries to reach you, then acts"; the authorities step is not carried over (no 911 / no outside help assumed).
+- Listening times: ARRL-2019 Appendix 6 (Wilderness Protocol, p. 87): monitor "five minutes beginning at the top of the hour, every three
+  hours" from 7 AM to 7 PM. The page does not give battery as the reason; the battery reason is the app's suggestion, labelled (D251).
+  Its frequencies are not given (Batch B owns frequencies). FCC-CDE: "Switch phones and devices to power-saving modes and turn off when
+  not in use." ARRL-2019 p. 32: minimum power "conserves batteries". "A Meshtastic radio that is switched off can't pass messages on" is
+  the app's caution (follows from Overview's repeat-by-each-radio, not stated); "keep one radio on and charged at home" the app's
+  suggestion. Power Saving turns Bluetooth off: Radio batteries and charging (Power configuration).
+- Goes silent, step order is the app's: keep trying; go down PACE (CISA-PACE p. 2, 4); the map (Field Kit: `src/tac-team.js`, teammate
+  pin shows "how long ago it was heard", dashed and hollow after 30 minutes, only with the "Radio link (testing)" switch on and a private
+  primary); act at the agreed time, at least one other person (the app's caution, D252), tell someone where and when back (quoted
+  meaning from Food from the land: where to start, "tell someone where you are going and when you will be back (American Heart
+  Association, NYS DEC)"); NPS-OEP heading "Go to the last known place"; meeting points and notes.
+- "Terrain is the biggest limit": How far radios reach ("Terrain is the number one limit"). Batteries run down: Radio batteries and
+  charging.
+- Fallout warn: "Don't go out to get family: stay where you are (CDC)." quoted word for word from Fallout warning; How long to stay in
+  rules going out (as Food from the land: where to start says).
+- Meeting points list: FEMA-FCP (three places); "times to be at the meeting point" the app's suggestion; CDC-EVAC "Leave a note in your
+  home saying where you are going."; a note at the meeting point with the time is the app's suggestion; "anyone can read a note" the
+  app's caution (D256). Markers and Saved maps: Field Kit screens ("Markers", "Saved maps").
+- Keywords: "check-in" and "check in times" were tried and removed: they put this page second for the pinned search "check" and pushed
+  Hypothermia out of its first five (`NARROWED['check']`). See the rulings.
+
+### Signals within the group (`surv-comms-signals`, new)
+
+- BOATED: "Also make sure that everyone in your group knows and will be using the same signals."; "In some locations, paddlers also might
+  blow a whistle once to get another person's attention or five times to signal danger."; "In an emergency, paddlers usually blow a
+  whistle three times on a river" / "five times in coastal areas or harbors with larger vessels" (five-blast emergency not used: three is
+  the app's distress signal everywhere, as Signal for rescue says).
+- UTAH: whistle "can carry much further than the sound of a human voice and takes a lot less effort than shouting"; as long as you can
+  breathe you can blow a whistle; three blasts universal distress; lost at night, flash a light at passing aircraft in a repeated series
+  of three (written "At night, flash a light in a repeated series of three"); SOS is three dots, three dashes, three dots, a series of
+  threes; "Do This": practise signalling, then teach others how and when to use it.
+- Signal for rescue quoted word for word twice (summary "Three of anything ..."; the hostile-situation sentence).
+- SOS light: Field Kit `src/survival-tools.js` WARNING "A flashing screen can be seen from far away and gives away your position."
+  quoted; flashing SOS and a steady light (Start and steady buttons; design spec 5.4).
+- "Give each child a whistle and teach them three blasts for help" and "write the group's signals in Notes on the Comms card": the app's
+  suggestions, labelled (D255).
+- Hand and arm signals, FM21-60 (1987): HALT fig. 2-7 "Raise the hand upward to the full extent of the arm, palm to the front." held until
+  understood; FREEZE fig. 2-63 "Raise the fist to head level."; JOIN ME, FOLLOW ME, or COME FORWARD fig. 2-31 point toward the person,
+  "beckon by holding the arm horizontally to the front, palm up" and motion toward the body; ASSEMBLE or RALLY fig. 2-30 "Raise the arm
+  vertically overhead, palm to the front, and wave in large, horizontal circles."; DISREGARD PREVIOUS COMMAND (AS YOU WERE) fig. 2-4
+  "Raise both arms and cross wrists above the head, palms to the front." TAKE COVER (fig. 2-36) and ARE YOU READY (fig. 2-2) had no text
+  and are left out. No drawings (spec 8). The newer TC 3-21.60 (2017) could not be opened (D254).
+- Notes: CDC-EVAC as above; time and where you went, the app's suggestion; "No source opened gives marks or trail signs to leave" (looked
+  for on UTAH, NPS-OEP, CDC-EVAC; Army trail marks not found in FM21-60's retrieved text).
+
+### Radio discipline (`surv-comms-discipline`, new)
+
+- FM6-02.53 (2009): p. 3-7 para 3-36 "the radio is the most detectable means of electronic communications"; p. 4-1 para 4-4 frequency
+  hopping "hinders threat intercept and jamming units from locating or disrupting friendly communications" (written "Armies keep units
+  whose job is to intercept radio traffic and find where it comes from"; used only as the reason to keep transmissions short); p. 4-2 para
+  4-7 "operate on the minimum power necessary to maintain reliable communications". "Assume anything you send can be heard, and that the
+  signal can show roughly where you are" is the app's caution.
+- ARRL-2019 p. 32 "Listen much, transmit little."; p. 33 "Keep transmissions to a minimum."; p. 32 minimum power conserves batteries.
+- Open channel: Meshtastic default or public key readable by anyone (Encryption, via Batch A). "Any handheld radio channel, which anyone
+  tuned to it can hear" is the app's caution pointing to Batch B's pages (D257). The two "never say" items and "positions travel only on
+  the private Meshtastic channel; meeting points face to face or on paper" are the app's rule (D257).
+- Meshtastic defaults, each as Batch A states it (Batch A record, same pages): published default key readable by anyone (Encryption);
+  unchanged default channel shares location with all nodes in range (Configuration Tips); smart broadcast on by default, "more often only
+  when it has moved far enough to matter" (Position Configuration); header never encrypted, length visible (Encryption, Known
+  limitations); long name broadcast (Android app, Settings — Radio & User); public MQTT may publish locations of all nodes (Configuration
+  Tips); MQTT uplink and downlink off by default (Channel Configuration); position precision on the channel (Set up the private channel).
+  "Don't use a full real name or anything that says where you live" is the app's caution (D258).
+- Warn agrees with Batch A's private-channel rule word for word in substance: nothing sent or shown unless channel 0 has a private key;
+  never rely on a private second channel (Field Kit, v7.11).
+- SOS light warning quoted; "Use signals only when the need is worth it" is the app's caution.
+
+### EMP and protecting electronics (`surv-comms-emp`, new; owner of EMP)
+
+Every EMP claim on the page, with its source:
+- "An EMP (electromagnetic pulse) is a side effect of a nuclear detonation that produces a surge of energy, and the surge can damage
+  electronic devices": CDC-FAQ ("An EMP is a side effect of a nuclear detonation that produces a surge of energy."; "This surge can damage
+  electronic devices."). These are the CDC lines left for this pack (content-review, Get ready for fallout record).
+- "EMP attacks are linked with nuclear weapons exploded high above the earth": CISA-EMP / CISA-EMPGMD ("intentional attacks using
+  high-altitude nuclear detonations"; the pages also list specialized conventional munitions and non-nuclear directed energy devices, not
+  used). "About 25 to 250 miles (40 to 400 km) up": EMPC-2004 p. 4 "detonation of a nuclear warhead at altitudes of about 40 to 400
+  kilometers" (miles are the app's conversion: 40 km = 24.9 mi, 400 km = 248.5 mi, written "about 25 to 250").
+- "Effects can range from local to regional to continental": CISA-EMP ("Effects can range from highly local to regional to continental,
+  depending upon the nature of the incident").
+- Ground burst: FEMA-PG3 p. 15 "EMPs can disrupt or damage some electronic equipment within a few miles."; p. 40 "EMP from a low-altitude
+  detonation is generally limited to a Source Region EMP (SREMP)."; "Large voltage/current surges in long power lines and other
+  conductors that pass near the detonation."; p. 41 surges "can damage unprotected equipment plugged into wall sockets up to 9 miles away"
+  (14 km is the app's conversion of 9 miles = 14.5 km, written "14"); "Temporary (hours to days) power outages may extend tens of miles
+  beyond the blast damage area".
+- "No report ... of EMP harming people directly at the levels it studied": EMPC-2004 p. 4 "EMP is not reported in the scientific
+  literature to have direct effects on people in the parameter range of present interest."
+- Solar storms: CISA-EMPGMD ("extreme GMD events associated with solar coronal mass ejections"; "widespread and long-lasting damage to
+  electric power systems, satellites").
+- "Any electronics not protected against it, the electric grid, communications equipment, water systems and transport": CISA-EMP ("may
+  damage or disable large sections of the national electric grid"; "communications equipment, water and wastewater systems, and
+  transportation modes"; any electronics system not protected against extreme EMP events).
+- "Cables act as antennas": CISA-EMPG p. 13 "The primary issue is that cables act as antennas to conduct EMP energy to unprotected
+  equipment." Plugged in or connected to long wires and antennas most at risk: CISA-EMPG p. 13 with FEMA-PG3 p. 40-41 (surges in long
+  lines; equipment plugged into wall sockets).
+- "Small electronics without cables, such as cell phones and handheld two-way radios, are relatively resilient, but the networks and power
+  they depend on are not": CISA-EMPG p. 13 "small electronics without cables, such as cell phones and land mobile radios, are relatively
+  resilient to EMP" / "their supporting infrastructures are not" ("land mobile radios" written "handheld two-way radios"; "networks and
+  power" stands for "supporting infrastructures").
+- "Small devices can still be disrupted, especially if they are switched on or charging": CISA-EMPG p. 13 "small devices can be
+  disrupted, particularly if they are turned on and/or charging when the EMP occurs."
+- Radios: EMPC-2004 p. 28: radio systems connected to antennas, power lines, telephone lines or other extended conductors "subject to
+  substantial EMP damage"; devices not so connected "are likely to be operable in the post-attack interval". The page adds "Likely is
+  not certain." (the app's words, Review Focus 4).
+- Cars: EMPC-2004 p. 37 "temporary and in some cases unrecoverable engine shutdown".
+- Warn "No source opened promises that any device will survive an EMP, shielded or not": none of CISA-EMP, CISA-EMPGMD, CISA-EMPG,
+  FEMA-PG3, CDC-FAQ, EMPC-2004, EMPC-2008, DHS-SHIELD gives such a promise. "Plan as if phones and radios may fail" is the app's caution.
+- Spares (CISA-EMPG Table 1, Level 1, p. iii): "Unplug power, data, and antenna lines from spare equipment where feasible."; "Turn off
+  equipment that cannot be unplugged and is not actively being used."; "Wrap spare electronics with aluminum foil or put in Faraday
+  containers." Levels 3 and 4 (30 dB and 80 dB through 10 GHz) are for facilities and are not used. No source opened says how to make or
+  test a Faraday container or how well foil works (looked for: CISA-EMPG first 100,000 characters, DHS-SHIELD landing page, CISA-EMP,
+  FEMA-PG3): the page says so.
+- Which spares to keep is the app's suggestion (D259). "Put its antenna back on before you switch it on": How far radios reach ("Never
+  switch a radio on without its antenna", LoRa Antenna Selection, via Batch A); this reconciles CISA's "unplug antenna lines" with
+  Meshtastic's antenna warning.
+- Afterwards (CDC-FAQ): "If your electronic devices with batteries are not working, you can try taking the batteries out of the device",
+  then putting them back and restarting; "Other devices may only require resetting switches and circuit breakers to work again."; "Do not
+  go outside to reset breakers." FEMA-PG3 p. 43 "AM/FM radio is best, but television, cellphone, or internet options are viable, if
+  available."
+- Unknowns: EMPC-2008 Preface, only limited EMP vulnerability testing had been done for modern electronic systems and components, "the
+  Commission sponsored illustrative testing of current systems and infrastructure components"; chapter 1 "the simulator did not
+  completely replicate all characteristics of a threat-level EMP environment"; EMPC-2004 p. 16 "Very little research and development
+  addressing EMP-related system response protection and recovery issues has been done"; FEMA-PG3 p. 43 "there is uncertainty about what
+  would occur if a nuclear device exploded in a modern U.S. city"; CISA-EMPGMD "the historical rarity of extreme GMD events limits
+  availability of data useful for predictive analysis." "Nobody can say for sure whether a particular phone, radio or car would keep
+  working" is the app's caution resting on these.
+- Agreement: no other topic says "electromagnetic" (grep of src/survival at the start of the batch); Get ready for fallout's radio to keep
+  (battery or hand-crank, NOAA weather radio preferred, extra batteries) is linked, not restated; "Don't go outside to reset breakers"
+  agrees with Fallout warning's stay-inside rule.
+
+### Phones when networks are partly up (`surv-comms-phones`, new)
+
+- FCC-CDE: "Fully charge mobile phones, devices, batteries and portable rechargers."; "Try texting if calls don't go through."; "Call 911
+  only when necessary and limit non-emergency calls." (only the limit on non-emergency calls is used: no 911 in the app's text);
+  "Avoid repetitive redialing."; "Switch phones and devices to power-saving modes and turn off when not in use."
+- FCC-TIPS headings: "Charge Your Wireless Phone, Laptop, or Tablet if a Storm Is Coming"; "Make Sure Family and Other Contacts Know How
+  to Send Mobile Texts"; "Try Texting in Non-Emergency Situations"; "Limit Non-Emergency Phone Calls". The page is FCC's and names FEMA in
+  its title ("FCC and FEMA" on the topic page).
+- FEMA-FCP: "If you are using a mobile phone, a text message may get through when a phone call will not."; "Store at least one emergency
+  contact under the name 'In Case of Emergency' or 'ICE'"; a household landline and analog phone, battery backup if cordless, for when
+  "mobile phone service is unavailable".
+- Get ready for fallout quoted word for word: "Have several ways to get emergency alerts, including your area’s community alerts and the
+  FEMA app (Ready.gov)."
+- Battery: US Department of Energy and the Bluetooth line, both via Radio batteries and charging (Batch A record); car charging and
+  carbon monoxide by link.
+- WEA (FCC-WEA PDF): "Alerts are free. Customers do not pay to receive WEA."; "Consumers do not need to sign up for this service."; "A WEA
+  alert appears on the screen of the recipient's handset as a text-like message."; "accompanied by a unique attention signal and
+  vibration"; "Are WEAs text messages? No."; received "in the vicinity of and receiving service from a cell tower of a wireless carrier
+  that participates in WEA"; not "if your device is roaming on a provider network that does not support the WEA service"; "Participating
+  carriers may allow consumers to block all but National Alerts."; "Consumers cannot block National Alerts", issued "by the President of
+  the United States or the Administrator of FEMA". FCC WEA web page: "WEA enables government officials to target emergency alerts to
+  specific geographic areas". "With no working tower nearby, no alert can reach the phone" follows from the tower sentence.
+- Field Kit: "Save map for offline" (Tools sheet, `src/tac-tools.js`), "Saved maps" (`src/shell.html`), "Saved ... It works offline now."
+  (`src/map.js`); the app is an offline reference (shell meta description).
+- Not found: Wi-Fi calling, social media, how long a phone battery lasts, whether GPS works without cell service: none on the pages
+  opened; not written.
+
+### Link blocks on checked topics
+
+- Signal for rescue: one block `s:surv-comms-signals` "Signals within the group", after the hostile-situation paragraph; nothing else.
+- Get ready for fallout: one block `s:surv-comms-group-plan` "The group’s comms plan" at the end of "A plan for being apart"; nothing
+  else. `tests/test_survival_home.py` (v7.4 comparison) now filters this block as it filters the land pack's.
+
+## Conflicts and which was used
+
+- Whistle: five blasts mean "danger" (BOATED, some locations) and "emergency" in coastal areas (BOATED); three is distress (UTAH, Signal
+  for rescue). Three is used for help; one and five are shown as "in some places", for the group to agree (D255).
+- Hand and arm signals: FM 21-60 (1987) against the newer TC 3-21.60 (2017), which could not be opened. The 1987 text is used, named with
+  its year (D254).
+- EMP and radios: CISA-EMPG "relatively resilient" and EMPC-2004 "likely to be operable" against no source promising survival: the page
+  gives both and says "Likely is not certain" (more cautious reading).
+- Unplugging antenna lines from spares (CISA-EMPG) against "never switch a radio on without its antenna" (Meshtastic, via How far radios
+  reach): both kept, in order (store unplugged and off; antenna back on before switching on).
+- The Comms card has a "Meshtastic channel name" field; Set up the private channel (Batch A) says "Never type the channel key or the
+  channel name into the Comms card". This batch does not mention the channel name; logged for Jordan (D253). Fix round: the field is
+  gone and the group plan's warn now names the channel name too; D253 closed.
+- Meshtastic radios: strengths and limits still says "is in Range and repeaters" in its "What it can’t do" list after the retitle to "How
+  far radios reach" (Batch A text, not edited here; for Task 7). Fixed in the Batch A fix round.
+
+## Fix round (2026-12-15)
+
+Against the independent review of Batch C (no Critical, 6 Important, 8 Minor). Every Important and Minor finding is fixed; the calls
+made are in `docs/v7.13-rulings.md`, "Task 4 fix round". `draft` is removed from all six topics. Every page below was re-opened this
+round with WebSearch, then WebFetch of the URL exactly as the search returned it (one archive.org redirect, returned by the fetch tool
+itself, followed as before). The shared fetch budget ran out once (403) and refilled; nothing was left unopened for want of it.
+
+Sources re-opened this round (name, URL):
+
+- CISA-EMPG, characters 100,000 to the end:
+  https://www.cisa.gov/sites/default/files/publications/19_0307_CISA_EMP-Protection-Resilience-Guidelines.pdf. Heading "3. LEVEL 1
+  EMP GUIDELINES", "Level 1: Lowest cost; longer mission outages permitted.", p. 35: "Battery packs should be removed from small
+  electronics" / "as these batteries can work in conjunction with EMP to provide damaging energy into equipment circuits."; "For wireless
+  devices such as cell phones and other battery operated devices" / "(like portable radios and walkie-talkies), you should turn them off
+  and unplug them from any charging station or adapter."; step 2 "Use a power surge protector device (SPD) that provides fire
+  protection." (not used: for equipment that stays plugged in); "3. Use heavy-duty aluminum foil or inexpensive Faraday bags/cases." /
+  "For small electronics that are spares or backups, you can put the" (the stored text ends there: no how-to for foil or bags can be
+  read); "Use battery operated AM/FM/NOAA radios to receive alerts from the Emergency Alert System (EAS)" (p. 35).
+- FCC-WEA PDF: https://www.fcc.gov/sites/default/files/Wireless_Emergency_Alerts_wea.pdf (the search first returned
+  https://Fcc.gov/sites/default/files/Wireless_Emergency_Alerts_wea.pdf, which failed with a client error; a second search returned the
+  www URL). Title "Wireless Emergency Alerts", FCC Consumer and Governmental Affairs Bureau. "To receive a WEA message, your handset must
+  be WEA-capable, switched on, not on "airplane mode,""; "Your device must be turned on."; "Your device must not be on "airplane
+  mode.""
+- FEMA-FCP: https://www.weather.gov/media/ilx/Hydro/FSAW/family-emergency-communication-plan.pdf (FEMA P-1094, Catalog No. 17166-2,
+  "July 201"). "identify someone outside of your community or State who can act as a central point of contact"; "help your household
+  reconnect in a disaster"; "it may be easier to make a long distance phone call than to call across town"; "because local phone lines
+  can be jammed"; "You will want to let others know you are safe and where you are."; "Have each person practice sending a text message
+  or calling your out-of-town contact".
+- FM6-02.53: searched URL https://archive.org/download/MManuals/Fm6-02-53TacticalRadioOperations.pdf, returned by the fetch tool as a
+  redirect to https://ia601500.us.archive.org/28/items/MManuals/Fm6-02-53TacticalRadioOperations.pdf. Para 3-36 sits under the heading
+  "IMPROVED HIGH FREQUENCY RADIOS": "The IHFR is a SC, modular designed radio." ... "However, the radio" "is the most detectable means of
+  electronic communications": the subject is that HF radio, so the superlative is dropped from the page (review I-6). Para 4-7: "Using
+  lower power is particularly important at major command posts (CPs), which operate in multiple networks."; "all members of the network
+  operate on the minimum power necessary to maintain reliable communications."; "The ultimate goal is to reduce the electronic signature
+  at the CPs." The fetch read para 4-7 on p. 4-1; the writer's record said p. 4-2. The page cites the paragraph number only.
+- FEMA-PG3: https://www.fema.gov/sites/default/files/documents/fema_nuc-detonation-planning-guide.pdf. Page numbers checked (review M-7):
+  in the stored text each printed page number stands on its own line after the running header "Planning Guidance for Response to a
+  Nuclear Detonation, Third Edition" and before that page's text (Section 1, "1. Nuclear Detonation Impacts", follows the line "13",
+  as the contents give it). Read that way: "within a few miles" p. 15; "EMP from a low-altitude detonation is generally limited to a
+  Source Region EMP" p. 40; "Temporary (hours to days) power outages may extend tens of miles beyond the blast damage area" p. 40;
+  "plugged into wall sockets up to 9 miles away" p. 41; "AM/FM radio is best" and "uncertainty about what would occur" p. 43. The
+  record's pages stand; the review's p. 14 and p. 40 read each number as the foot of the page before. The source line (pages 15, 40,
+  41 and 43) is unchanged.
+- EMPC-2004: https://apps.dtic.mil/sti/tr/pdf/ADA484497.pdf, p. 16, "Conducting Research and Development": "Very little research and
+  development addressing EMP-related system response protection and recovery issues" "has been done for more than a decade." The page
+  now says "for more than a decade" (review M-7).
+- CISA-PACE: https://cybersecurity.gov/sites/default/files/2023-05/23_0426_ncswic_PACE-Plan_508.pdf, p. 2: "listing email, Facebook, and
+  texting as three levels of the plan are of no value" / "if they depend on the same device and communications path, i.e., cellular
+  data."; "The same communications path or method should never be used more than once." The hub now says "the same phone or network"
+  (review M-8).
+- UTAH: https://beready.utah.gov/?p=4067: lost at night, shine a flashlight up at passing aircraft; "flash a repeated series of three
+  flashes to call for help as well". The page now says "At night, to call for help, flash ..." (review M-3).
+- FM21-60: https://dn720307.ca.archive.org/0/items/fm21_60/fm21_60_text.pdf, ASSEMBLE (index 2-30): "Raise the arm vertically overhead,
+  palm to the front, and wave in large, horizontal circles," and "NOTE: Signal is normally followed by the signaler pointing to the
+  assembly or rally site." The page now says "Assemble or rally" and adds "Then point to where to gather." (review M-4).
+
+Finding by finding:
+
+- I-1 (EMP, CISA p. 35): "Protect spares" now has CISA's small-electronics steps: battery packs out of spare small electronics where the
+  battery comes out (with CISA's reason), phones, portable radios and walkie-talkies not in use switched off and off the charger, and a
+  battery-operated AM/FM/NOAA radio for alerts. Foil: CISA's "heavy-duty aluminum foil or inexpensive Faraday bags or cases" for small
+  spares. The no-how-to paragraph now says the copy of CISA's guide stops just as it starts to say how. The Meshtastic line: switched off
+  and off the charger, battery out if it comes out. No Batch A page says whether the ThinkNode M1's battery comes out, so the page says
+  "if the battery comes out". Summary: "off the charger", "take batteries out of spare small electronics where they come out". Link to
+  News from outside added. Source line now names page 35.
+- I-2 (phones and airplane mode): Wireless Emergency Alerts gains "A phone that is switched off or in airplane mode gets no alerts
+  (FCC)."; Save battery and the group plan's listening times gain the same, plus "Turn it back on, or take it out of airplane mode, at
+  each check-in time, and keep the battery or hand-crank radio for alerts in between (this app's suggestion)" (D263). The phones summary
+  says alerts reach "a phone that is on, out of airplane mode and near a working tower", and to turn the phone back on at check-in times.
+- I-3 (channel name): the group plan's warn now reads "Never put the channel key, the channel name or a password on the Comms card, on
+  paper, in a note or in a message (this app's rule, from Set up the private channel and share it by QR)", then the card's standing
+  line quoted as before. A link to Set up the private channel is added. D253 closed.
+- I-4 (out-of-town contact): "Write it down" gains the out-of-town contact with FEMA's reason (local lines jammed; long distance may get
+  through), to be written in Notes on the Comms card (the card has no field for it); practising a call or text to the contact (FEMA);
+  a "goes silent" step "Ask the out-of-town contact whether they have heard from them: the contact is there to help the group find each
+  other again (FEMA)"; the doFirst and summary name it. The hub's "Before anything happens" step and its gear row name it. It agrees
+  with Get ready for fallout's out-of-state contact (Ready.gov); FEMA's words are "outside of your community or State" (D262).
+- I-5 (goes silent): the map step is marked "(Android, in Chrome only: Meshtastic radios: strengths and limits)", with a link. No Batch A
+  page says where an iPhone user sees when a radio was last heard, so nothing is said. New step: "If the group never agreed how long to
+  wait before going to look, agree it now, together, and write it on the Comms card under If someone goes silent (this app's
+  suggestion)" (the card's field label is "If someone goes silent"); D252 stays open for the number. New list "If you are the one cut
+  off": keep trying each way in order at the check-in and listening times (CISA), phone back on then (D263); call or text the
+  out-of-town contact (FEMA); meeting point at the agreed time and a note with the time (D256); during a fallout warning, get inside and
+  stay inside at least 24 hours (Fallout warning: Ready.gov, CDC) and don't travel until How long to stay in says it is safe.
+- I-6 (Radio discipline): "the most detectable means" is gone from the summary and "Why it matters". Now: "Radio signals can be
+  intercepted, and armies keep units whose job is to intercept radio traffic and find where it comes from (US Army FM 6-02.53, 2009)"
+  (para 4-4). "Keep it short" cites para 4-7: minimum power for reliable communication, to reduce the electronic signature. Source line
+  now names paragraphs 4-4 and 4-7 only.
+- M-1: the hub's gear table names Handheld radios: FRS, GMRS, MURS, CB and ham, A channel plan for handhelds and Talking on the radio,
+  with link blocks, and the battery radio row points to News from outside (linked). "Before anything happens" gains "Agree the group's
+  handheld channels and write them on the Comms card under Handheld channels (A channel plan for handhelds)". Radio discipline's open
+  channel now cites A channel plan for handhelds ("No FRS, GMRS or CB channel belongs to anyone, and anyone on the same channel can hear
+  you, whatever privacy code they use", eCFR and Garmin as given there) instead of "this app's caution", and links it, Handheld radios
+  and Talking on the radio. Phones links News from outside under Wireless Emergency Alerts. "Talking by voice ... (this app's summary)"
+  stays: no Batch B page says "voice" in so many words.
+- M-2: this record's hub link note, rulings Task 4 item 4 and D251's note are updated.
+- M-3, M-4, M-7, M-8: as above.
+- M-5: the meeting-point Marker line adds "Leave Share with teammates off for these Markers (a new Marker starts with it off): meeting
+  points are agreed face to face or on paper (Radio discipline)". "Share with teammates" is the switch's label (`src/shell.html`); a new
+  marker starts with it off (`src/tac-markers.js`). Link to Radio discipline added.
+- M-6: the home radio line now states the trade-off from sourced text (a radio that is on sends its position every 15 minutes or at least
+  once an hour with smart broadcast off, Radio set-up and housekeeping; a signal can show roughly where it comes from, Radio
+  discipline), says a radio left on at home can point to where the group lives, and labels the app's choice: on at home for the
+  listening times and when the group is apart and needs it to pass messages on, otherwise off (D251).
+
+Searches checked on screen at 360 x 640 after the fix: the 123 pinned first fives are unchanged (`tests/test_search.py` passes).
+"signal" shows Signal for rescue, Signals within the group, SOS light first to third. Unpinned searches that moved: "contact" (the group
+plan enters fourth; Eye injury leaves fifth place), "town" (the group plan enters second; Latrines leaves fifth place), "airplane" (the
+group plan enters second, after Phones).
+
+# Comms pack (v7.13): diagrams
+
+One figure, drawn from the checked text only; no source opened. Every drawn text line is word for word in the topic's own text
+(not its captions); no number is drawn. Rendered at 360 px, inline and enlarged, day and night, and viewed
+(/tmp/figs-shots/, not tracked).
+
+## comms-line-of-sight (surv-comms-range, "What sets the range", after the first list, before the antenna warning)
+
+- Draws the same ground twice, one panel above the other: a hill between two valleys, with high ground at the far left and right.
+- Top panel, titled "Terrain is the number one limit" (What sets the range, item 1: "Terrain is the number one limit, and the best
+  way to increase range is to move your antenna higher"): two people with radios, antennas on, down in the valleys either side of
+  the hill; each radio's line stops at the hill's face with an X.
+- Bottom panel, titled "Radios up high at both ends" (What 20 to 50 miles takes, item 1: "Height: radios up high at both ends, or a
+  relay radio between them on high ground"): the same two people up on the high ground at the ends, their antennas above the
+  hilltop, joined by one line with an arrowhead at each end, labelled "A clear path between them" (item 2: "A clear path between
+  them, checked first with Meshtastic's Site Planner").
+- The antennas are drawn on every radio ("Never switch a radio on without its antenna").
+- Not drawn: a relay radio (the topic says "a relay radio between them on high ground (not yet tried ...)" and "A relay without the
+  key has not been set up or tried: don't put one up yet"); a tower, mast, roof or building; any distance or mile figure; hops; the
+  Site Planner; buildings and trees (the text names them as blocking too, but the figure keeps to terrain); antenna cables.
+- Caption: "Terrain is the number one limit, and the best way to increase range is to move your antenna higher." (What sets the
+  range, item 1, word for word, without its source note.)
+
+## comms-shield-spares (surv-comms-emp): not drawn
+
+- Considered: a spare radio with its battery out, switched off, off the charger, and wrapped in aluminum foil or in a Faraday bag
+  ("Protect spares"). Not drawn: the topic says the copy of CISA's guide opened "stops just as it starts to say how to use the foil
+  or bags", and "this app gives no figures or instructions for them". A drawing of a wrapped radio or a closed bag would show a
+  method the text does not give, and without one the remaining parts (a battery beside a radio, an unplugged charger) say no more
+  than the list does and are not recognisable as EMP protection without the caption.
+
+# Comms pack (v7.13): final fix wave
+
+Fixes from the whole-pack read and the final drive (2026-12-15); the calls are in `docs/v7.13-rulings.md`, "Task 8 fix wave".
+
+## Source re-opened
+
+- NPS-TRIP: National Park Service, Trip Plan (last updated July 10, 2023): https://www.nps.gov/articles/gtgtripplan.htm, found with
+  the built-in search and fetched as the search returned it; title and date checked. Trusted Contact steps, word for word: "If they
+  do not return from their activity by the expected date and time noted in their Trip Plan:"; "Try contacting the Visitor using the
+  contact number listed in their Trip Plan"; "If you do not hear from them, contact authorities and share with them the information
+  from the Visitor's Trip Plan". The plan holds "travel details, expected return date and time, and activity details"; "The more
+  details you provide the more help Search and Rescue authorities will have." The page names no 911, park or list of clothing or gear.
+  No other source was opened in this round.
+
+## Item by item
+
+- Group plan, Do first 2 and "goes silent" step 6: report them missing to emergency services or search and rescue if any phone works:
+  NPS-TRIP ("contact authorities", "Search and Rescue authorities"). Where they were going, when due back, what they were doing: the
+  plan's "travel details, expected return date and time, and activity details". "Where and when they were last heard from" is the
+  last of the travel details the group holds. No 911, no dial control. The step order (report, then look) is the app's.
+- Radio discipline and Handheld radios, the emergency exception: this app's rule (D265), resting on § 97.405 as quoted in Handheld
+  radios ("make known its condition and location") and Field Kit's MEDEVAC 9-line, line 1 "Location of the pickup site (grid
+  coordinates)" (`src/reports.js`).
+- News from outside, Do first: Ready.gov via Get ready for fallout and this page ("keeps working when other ways of getting news
+  fail"); FEMA IPAWS (EAS alerts on AM and FM, on this page); FEMA-PG3 p. 43 ("AM/FM radio is best, but television, cellphone, or
+  internet options are viable, if available", recorded for Batch C, now also a source of this page); NWS NOAA Weather Radio ("from the
+  nearest National Weather Service office, 24 hours a day, 7 days a week"); NWS NWR Reception (window facing the station, upper floor).
+  Car radio: this app's suggestion (D266); the garage line quoted word for word from Carbon monoxide and burning fuel indoors ("never
+  run a car in an attached garage, even with the garage door open (CDC, CPSC)"). "Any weather station you can hear will do for
+  listening": this app's reading of Using NWR SAME (D266).
+- Handheld radios, Do first: FRS for a family with no licence and the same model (FCC FRS; this app's advice, D237); over FRS power or
+  on the GMRS-only frequencies is a GMRS radio needing a licence (FCC FRS, as in the FRS section); calling for help (the page's
+  emergency section and its warn).
+- Hub: region, firmware and name before the private channel, the order Radio set-up gives ("region, firmware, name, then the private
+  channel, then a node list reset"). The PACE Do first: CISA-PACE (the same device and cellular data).
+- Radio set-up: the private-primary line (Field Kit, `src/mesh.js` and the v7.11 rule); "Replace copies it to the others" (Android
+  Messages & Channels: Replace applies the LoRa settings, as in the next item on the page); the names caution from Radio discipline.
+- Unit order in source lines: conversions only (65 m about 213 feet; 90 m 295 feet; 55 cm 22 inches; 100 m about 330 feet; 1 to 2 m
+  about 3 to 6 feet; 40 to 400 km about 25 to 250 miles, as the EMP page already gives it). No figure changed.
+- Comms card: Copy leaves out warned fields (`cardWarning`, the same check as the warning under each field); the standing line is
+  "Never type a channel key, channel name or password here."

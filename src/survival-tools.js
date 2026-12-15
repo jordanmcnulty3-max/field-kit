@@ -8,7 +8,8 @@
     sos: { label: 'SOS light', keywords: 'morse signal distress flash flashlight rescue screen light', draw: drawSos },
     daylight: { label: 'Daylight and moon', keywords: 'sunrise sunset sun moon moonrise moonset moon phase full moon new moon daylight day length twilight first light last light dawn dusk almanac', draw: drawDaylight },
     water: { label: 'Water planner', keywords: 'water how much water drinking water gallons litres liters storage store stock up emergency supply jugs containers drums barrels group people days calculator', draw: drawWater },
-    windchill: { label: 'Wind chill', keywords: 'wind chill windchill feels like how cold frostbite frostbite time exposed skin cold weather temperature wind speed mph freezing winter exposure chart national weather service', draw: drawWindChill }
+    windchill: { label: 'Wind chill', keywords: 'wind chill windchill feels like how cold frostbite frostbite time exposed skin cold weather temperature wind speed mph freezing winter exposure chart national weather service', draw: drawWindChill },
+    commscard: { label: 'Comms card', keywords: 'comms card comms plan pace plan', draw: drawCommsCard }
   };
 
   /* ---------- Water planner ----------
@@ -161,6 +162,150 @@
       i.value = String((n === null ? 0 : n) + Number(b.dataset.d));   // a blank or unreadable field starts from 0
       touch(b.dataset.wstep);
     });
+  }
+
+  /* ---------- Comms card ----------
+     One card per phone: free text for how the group reaches each other, saved as fk.commsCard on every keystroke and so in a
+     backup like any other fk. key. It holds no key by design: text that looks like a Meshtastic channel key, or a channel share link
+     (which holds the key), is warned about under its field (and still saved: warn, never block). No field for the channel name:
+     it is never written down (the private-channel topic says so). Stored strings only ever reach the page as a field value or textContent. */
+  const CC_FIELDS = [   // [stored name, label, multi-line]; the order the card shows and copies them
+    ['primary', 'Primary', false], ['alternate', 'Alternate', false], ['contingency', 'Contingency', false], ['emergency', 'Emergency', false],
+    ['handhelds', 'Handheld channels', true], ['checkIns', 'Check-in times', true],
+    ['silent', 'If someone goes silent', true], ['meeting', 'Meeting points', true], ['notes', 'Notes', true]
+  ];
+  const CC_MAX = 2000;
+  const CC_KEY_WARN = 'This looks like a channel key. Don’t keep keys here.';
+  const CC_LINK_WARN = 'This is a channel share link. It holds the key. Don’t keep it here.';
+  const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  /* A Meshtastic share link (meshtastic.org/e/, any scheme, www or not, ?add=true or not) carries the whole channel set, key
+     included, after the #: any such link with something after the # is warned, whatever it decodes to. */
+  const SHARE_LINK = /(?<![A-Za-z0-9-])(?:www\.)?meshtastic\.org\/e\/[^\s#]*#[^\s#]/i;
+  /* 16 or 32 bytes as hex: 32 or 64 hex digits standing alone, with or without 0x (as the Meshtastic CLI takes them). */
+  const HEX_KEY = /(?<![A-Za-z0-9])(?:0x)?(?:[0-9a-f]{64}|[0-9a-f]{32})(?![A-Za-z0-9])/i;
+  /* A 16- or 32-byte key as base64: 22 or 43 characters of one alphabet (+/ or the URL-safe -_), with the padding that length
+     takes (== or =) or none, whose last character leaves no bits over, as an encoder writes it. */
+  function b64Key(body, pad) {
+    const oneAlphabet = /^[A-Za-z0-9+/]+$/.test(body) || /^[A-Za-z0-9_-]+$/.test(body);
+    const spare = body.length === 22 && (pad === '' || pad === '==') ? 15 : body.length === 43 && (pad === '' || pad === '=') ? 3 : 0;   // bits left over
+    if (!oneAlphabet || !spare) return false;
+    const last = body.slice(-1), v = last === '+' || last === '-' ? 62 : last === '/' || last === '_' ? 63 : B64.indexOf(last);
+    return (v & spare) === 0;
+  }
+  /* The text is cut into runs of base64 characters and "=" (anything else ends a run: spaces, ":" of "base64:", brackets). In a
+     run only its end can be a key: the last stretch without "=" and the "=" after it, which must close the run ("psk=KEY" is
+     checked as KEY; "KEY==x" is glued to the x and is not). That stretch is checked whole, and, where it starts with a word of
+     letters joined on by + / - or _ ("key-KEY"), without that word. (Cutting at any + / - or _ would warn on about one longer
+     base64 string in three hundred; only after a word of letters, about one in two thousand.) */
+  function cardWarning(text) {
+    text = String(text);
+    if (SHARE_LINK.test(text)) return CC_LINK_WARN;
+    if (HEX_KEY.test(text)) return CC_KEY_WARN;
+    for (const run of text.match(/[A-Za-z0-9+/_=-]+/g) || []) {
+      const m = /([A-Za-z0-9+/_-]+)(=*)$/.exec(run);
+      if (!m) continue;
+      const [, body, pad] = m;
+      if (b64Key(body, pad)) return CC_KEY_WARN;
+      for (let i = 2; i < body.length; i++)
+        if ('+/_-'.includes(body[i - 1]) && /^[A-Za-z]+$/.test(body.slice(0, i - 1)) && b64Key(body.slice(i), pad)) return CC_KEY_WARN;
+    }
+    return '';
+  }
+  const readCard = () => {
+    const v = FK.store.get('commsCard', null), out = {};
+    for (const [k] of CC_FIELDS) out[k] = plain(v) && typeof v[k] === 'string' ? v[k].slice(0, CC_MAX) : '';
+    return out;
+  };
+  let ccFrozen = false;   // a restore is replacing storage: no save may land on top of it
+  FK.on('restoring', () => { ccFrozen = true; });
+  FK.on('restoreFailed', () => { ccFrozen = false; });
+  /* Scrolls node into what can be seen between the top bar and the tab bar (or the bottom of the visual viewport, which a phone
+     keyboard shrinks, as Ballistics does); a node taller than that keeps its top in view. */
+  function keepInView(node) {
+    const v = window.visualViewport, vis = v && Number.isFinite(v.height) ? { top: v.offsetTop || 0, height: v.height } : { top: 0, height: innerHeight };
+    const bar = document.querySelector('.tabbar'), top = document.querySelector('.top'), GAP = 8;
+    const barTop = bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : Infinity;
+    const lo = Math.min(barTop, vis.top + vis.height) - GAP, hi = Math.max(top ? top.getBoundingClientRect().bottom : 0, vis.top) + GAP;
+    const r = node.getBoundingClientRect();
+    let d = 0;
+    if (r.bottom > lo) d = r.bottom - lo;
+    if (r.top - d < hi) d = r.top - hi;
+    if (Math.abs(d) >= 1) scrollBy(0, d);
+  }
+
+  function drawCommsCard(el) {
+    const card = readCard();
+    const one = ([k, label, multi]) => {
+      const id = 'cc-' + k;
+      const attrs = ' id="' + id + '" data-cc="' + k + '" maxlength="' + CC_MAX + '" autocomplete="off" aria-describedby="' + id + 'Warn"';
+      return '<div class="cc-field"><label class="f" for="' + id + '">' + label + '</label>' +
+        (multi ? '<textarea' + attrs + ' rows="4"></textarea>' : '<input type="text"' + attrs + '>') +
+        '<p class="cc-warn" id="' + id + 'Warn" role="status"></p></div>';
+    };
+    el.innerHTML = '<p class="cc-help">Write down how the group reaches each other. Keep a paper copy too.</p>' +
+      '<p class="sv-warn cc-never">Never type a channel key, channel name or password here.</p>' +
+      '<p class="dl-err cc-save" role="status"></p>' +
+      '<fieldset class="sv-group cc-group"><legend>Ways to reach the group</legend>' + CC_FIELDS.slice(0, 4).map(one).join('') + '</fieldset>' +
+      CC_FIELDS.slice(4).map(one).join('') +
+      '<button type="button" class="btn full cc-copy">Copy</button>' +
+      '<p class="cc-copied" role="status"></p><div class="ps-text cc-out" hidden></div>';
+    const input = k => el.querySelector('[data-cc="' + k + '"]');
+    const saveMsg = el.querySelector('.cc-save'), copied = el.querySelector('.cc-copied'), out = el.querySelector('.cc-out');
+    const say = (p, t) => { if (p.textContent !== t) p.textContent = t; };   // a live region is only touched when its text changes
+    /* The warning under field k, as "Warning: …" (the label in bold, as the SOS page has it). Returns whether it newly appeared. */
+    const warn = k => {
+      const p = el.querySelector('#cc-' + k + 'Warn'), t = cardWarning(input(k).value), was = p.textContent;
+      if (was === (t && 'Warning: ' + t)) return false;
+      if (!t) { p.textContent = ''; return false; }
+      const b = document.createElement('strong');
+      b.textContent = 'Warning:';
+      p.replaceChildren(b, ' ' + t);
+      return true;
+    };
+    for (const [k] of CC_FIELDS) { input(k).value = card[k]; warn(k); }
+    const hideCopy = () => { say(copied, ''); out.hidden = true; say(out, ''); };   // any copy shown is now out of date
+
+    el.addEventListener('input', e => {
+      const i = e.target.closest('[data-cc]');
+      if (!i) return;
+      if (warn(i.dataset.cc)) keepInView(el.querySelector('#cc-' + i.dataset.cc + 'Warn'));   // seen even with the keyboard up
+      hideCopy();
+      if (ccFrozen) return;
+      const next = {};
+      for (const [k] of CC_FIELDS) next[k] = input(k).value;
+      say(saveMsg, FK.store.set('commsCard', next) ? '' : FK.FULL_MSG);
+    });
+    /* Another tab saved the card: show its fields here, except the one being typed in (that typing wins on the next save). */
+    const onStorage = e => {
+      if (e.storageArea !== localStorage || (e.key !== null && e.key !== 'fk.commsCard')) return;
+      const fresh = readCard();
+      let changed = false;
+      for (const [k] of CC_FIELDS) {
+        const i = input(k);
+        if (i === document.activeElement || i.value === fresh[k]) continue;
+        i.value = fresh[k]; warn(k); changed = true;
+      }
+      if (changed) hideCopy();
+    };
+    addEventListener('storage', onStorage);
+    el.querySelector('.cc-copy').addEventListener('click', async () => {
+      /* A field whose text is warned (a key or a share link) is left out: the copy is made to be sent on, and neither may be.
+         A value's later lines are indented two spaces, so they don't read as fields of their own. */
+      const filled = CC_FIELDS.map(([k, label]) => [label, input(k).value.trim()]).filter(([, v]) => v);
+      const kept = filled.filter(([, v]) => !cardWarning(v)), dropped = filled.length - kept.length;
+      const lines = kept.map(([label, v]) => label + ': ' + v.split('\n').map((l, i) => i && l ? '  ' + l : l).join('\n'));
+      const left = dropped ? 'Left out ' + dropped + (dropped === 1 ? ' field that looks' : ' fields that look') + ' like a channel key or share link.' : '';
+      out.hidden = true; out.textContent = '';
+      if (!lines.length) { copied.textContent = left ? 'Nothing was copied. ' + left : 'The card is empty, so nothing was copied.'; return; }
+      const text = ['Comms card', ...lines].join('\n');
+      try { await navigator.clipboard.writeText(text); copied.textContent = left ? 'Copied. ' + left : 'Copied'; }
+      catch {   // no clipboard here, or it was refused: the text is shown to copy by hand
+        copied.textContent = 'Couldn’t copy. Press and hold the text below to select it, then copy it.' + (left ? ' ' + left : '');
+        out.textContent = text; out.hidden = false;
+        keepInView(out);
+      }
+    });
+    return () => removeEventListener('storage', onStorage);
   }
 
   /* ---------- SOS light ---------- */

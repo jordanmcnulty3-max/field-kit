@@ -3,7 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
-  const APP_VERSION = '7.12';
+  const APP_VERSION = '7.13';
   /* What a grid that GEO.parseAny cannot read gets: the Position Add row and the map's Go to grid both show it. */
   const GRID_HELP = 'Couldn’t read that location. Try a grid like 18T VN 12345 67890, or 43.0000, -76.0000, or 43°00′00″N 76°00′00″W.';
   const BLOCKED_MSG = 'Location is blocked. Allow location for this site in Chrome’s site settings, then reload.';
@@ -678,7 +678,7 @@
     const when = new Date(b.saved);
     pendingRestore = file;
     msg.textContent = '';
-    $('#bkAsk').textContent = `Restore the backup${isNaN(when) ? '' : ' from ' + when.toLocaleString()}? It replaces the markers, routes and areas, tracks, profiles, patient logs and settings on this phone. Running tourniquet timers on this phone are kept.`;
+    $('#bkAsk').textContent = `Restore the backup${isNaN(when) ? '' : ' from ' + when.toLocaleString()}? It replaces the markers, routes and areas, tracks, profiles, patient logs, the comms card and settings on this phone. Running tourniquet timers on this phone are kept.`;
     paintRestore();
   });
   $('#bkGo').addEventListener('click', () => {

@@ -17,7 +17,7 @@
     "scanner",
     "police scanner"
   ],
-  "summary": "Keep a battery-powered or hand-crank radio, preferably a NOAA weather radio, and extra batteries. Set a weather radio’s SAME code for your county, or it may not sound for alerts. Emergency alerts go out on AM and FM radio, and FEMA’s warning stations have generators to keep broadcasting. Use a scanner only to listen: in normal times you may not pass on or profit from most of what you hear.",
+  "summary": "Keep a battery-powered or hand-crank radio, preferably a NOAA weather radio, and extra batteries. Set a weather radio to your county’s SAME code and to the station the Weather Service lists for it: set to a louder or clearer station not listed as a SAME channel, it will not receive alerts. Emergency alerts go out on AM and FM radio, and FEMA’s warning stations have generators to keep broadcasting. Use a scanner only to listen: in normal times you may not pass on or profit from most of what you hear.",
   "sections": [
     {
       "h": "The radio to keep",
@@ -25,7 +25,7 @@
         {
           "list": [
             "Keep a battery-powered or hand-crank radio. It keeps working when other ways of getting news fail (Ready.gov). CDC prefers a NOAA weather radio. If the radio uses batteries, keep extra batteries with it (CDC). These lines are the same as in Get ready for fallout.",
-            "Have a battery-powered NOAA Weather Radio or other radio, a flashlight and extra batteries for winter storms too (Winter storms, from the National Weather Service)."
+            "For winter storms: Have a battery-powered NOAA Weather Radio or other radio, a flashlight and extra batteries (National Weather Service). This line is the same as in Winter storms."
           ]
         },
         {
@@ -70,7 +70,7 @@
       "blocks": [
         {
           "steps": [
-            "Find your county’s 6-digit SAME code on the National Weather Service’s SAME code list, or by calling 1-888-697-7263 (1-888-NWR-SAME) (National Weather Service, Using NWR SAME).",
+            "Do this now, while the internet and phones work (this app’s advice). Find your county’s 6-digit SAME code on the National Weather Service’s SAME code list, or by calling 1-888-697-7263 (1-888-NWR-SAME) (National Weather Service, Using NWR SAME).",
             "The same list shows which transmitter covers your county and its frequency (Using NWR SAME).",
             "Program the code and that station into the radio by following the radio’s manual (Using NWR SAME).",
             "“Do NOT program your radio for a louder or clearer station not designated as a SAME channel. You will not receive alerts.” (Using NWR SAME.)",
@@ -92,8 +92,12 @@
             "The Emergency Alert System is a national public warning system (FEMA, 2020). It delivers alerts on AM, FM and satellite radio, and on broadcast, cable and satellite TV (FEMA, IPAWS).",
             "It lets the President address the country within 10 minutes in a national emergency (FEMA, 2020). State and local officials use it too, with broadcasters (FEMA, 2020).",
             "FEMA’s National Public Warning System stations are radio stations that work with FEMA to give alerts and warnings. They have backup communications equipment and generators, to keep broadcasting during and after an event, and reach more than 90 percent of people in the US (FEMA, National Public Warning System).",
-            "Find the nearest one on FEMA’s list of these stations, and write its frequency on the Comms card (this app’s advice)."
+            "Find the nearest one on FEMA’s list of these stations now, while the internet works, and write its frequency on the Comms card (this app’s advice)."
           ]
+        },
+        {
+          "link": "s:surv-comms-phones",
+          "label": "Phones when networks are partly up"
         }
       ]
     },
@@ -101,7 +105,7 @@
       "h": "Shortwave",
       "blocks": [
         {
-          "p": "Field Kit has no checked advice on shortwave radio yet: no federal page opened says what to listen for or which stations to expect. Don’t let a shortwave set take the place of the radio to keep above (this app’s caution)."
+          "p": "Field Kit does not cover shortwave radio: what to listen for, or which stations to expect. Don’t let a shortwave set take the place of the radio to keep above (this app’s caution)."
         }
       ]
     },
@@ -113,7 +117,7 @@
             "A scanner only receives. Use it for weather radio and broadcasts meant for the public (this app’s advice).",
             "In normal times the FCC says simply hearing radio communications, such as emergency services on a scanner, is allowed. Recording them could break other federal or state laws (FCC, Interception and divulgence of radio communications, 2017).",
             "You may pass on broadcasts meant for the general public, distress calls from ships, aircraft, vehicles or people, and ham and CB transmissions (FCC, 2017).",
-            "Federal and state laws forbid intercepting and passing on other radio communications. Never use what you hear for your own benefit, and never sell or publish recordings of other people’s conversations (FCC, 2017).",
+            "Federal and state laws forbid intercepting and passing on other radio communications. Never use what you hear for your own benefit (FCC, 2017). Never sell or publish recordings of what you hear (this app’s caution).",
             "Scanners sold in the US must not be able to receive cell phone frequencies (FCC, 2017). Don’t use one to listen in on anyone’s private calls (this app’s caution)."
           ]
         }
@@ -151,13 +155,12 @@
     },
     {
       "name": "FCC, Interception and Divulgence of Radio Communications, consumer guide (Spanish edition, fcc.gov, edited November 7, 2017)",
-      "used": "Simple interception, such as hearing emergency reports on a scanner, is allowed; recording may break other federal or state laws; divulging allowed for broadcasts for the general public, distress transmissions, ham and CB; Section 705 forbids interception for one’s own benefit; selling or publishing recordings of others’ conversations forbidden; scanners able to receive cellular frequencies may not be authorized or sold"
+      "used": "Simple interception, such as hearing emergency reports on a scanner, is allowed; recording may break other federal or state laws; divulging allowed for broadcasts for the general public, distress transmissions, ham and CB; Section 705 forbids interception for one’s own benefit; scanners able to receive cellular frequencies may not be authorized or sold"
     },
     {
       "name": "Get ready for fallout and Winter storms (Field Kit topics, checked; their lines quoted as they stand, with the sources they name: Ready.gov, CDC, National Weather Service)",
-      "used": "Battery-powered or hand-crank radio that keeps working when other ways of getting news fail (Ready.gov); CDC prefers a NOAA weather radio; extra batteries (CDC); battery-powered NOAA Weather Radio or other radio, flashlight and extra batteries (National Weather Service)"
+      "used": "Battery-powered or hand-crank radio that keeps working when other ways of getting news fail (Ready.gov); CDC prefers a NOAA weather radio; extra batteries (CDC); Winter storms’ line on a battery-powered NOAA Weather Radio or other radio, a flashlight and extra batteries (National Weather Service), quoted as it stands"
     }
   ],
-  "reviewed": "2026-12-15",
-  "draft": true
+  "reviewed": "2026-12-15"
 }

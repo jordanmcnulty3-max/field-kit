@@ -1581,15 +1581,28 @@ round); three say the steps have not yet been tried on the group's radios.
    update, and, if an update fails and the radio won't start, not to keep retrying from the phone but to recover it by USB from a
    computer. Say whether someone in the group has a computer to update and recover radios by USB, and whether the first update should
    be tried on one radio before the others.
+
+Comms pack (v7.13), other radios (handhelds, channel plan, news, radio procedure): numbers 235 to 245. The four pages were
+checked by an independent review and fixed; they are no longer drafts.
+
 235. **Emergency use of ham radios by people without a licence (surv-comms-handhelds).** The FCC's emergency rules for ham radio
    (§ 97.403 and § 97.405) speak of "an amateur station" and "a station"; no FCC page opened says a person without a licence may
    transmit on one. Today the page quotes the rules word for word and, as this app's caution, says: without a ham licence, don't
    transmit on a ham radio; to call for help use FRS, CB channel 9, or a GMRS licensee's radio with their permission. Say if you want
    this checked with a licensed ham or the ARRL before release. § 97.403 is quoted from the 2002 printed edition because the current
    eCFR page for that section would not open; a reviewer should compare it with today's eCFR.
+   After review: today's text (eCFR as of September 29, 2026, Syfert's copy) is word for word the 2002 text, and the page now cites it as
+   current. The caution is worded for normal times: without a ham licence, don't transmit on a ham radio unless a licensed operator is at
+   the controls supervising you (§ 97.115, which the page now quotes as how family members without a licence can talk on ham radio). The
+   distress case is left open: the page says the rules do not say whether a person without a licence may use a ham radio in distress
+   (this app's caution and reading). The ARRL check before release still stands.
 236. **GMRS for a group of friends (surv-comms-handhelds).** A GMRS licence lets the licensee's immediate family use the station, not
    friends. Today the page says each household that wants GMRS needs its own licence ($35, 10 years, 18 or older) and recommends FRS for
    everyone, GMRS only for a household that wants more power or a repeater. Say whether the group wants GMRS at all.
+   After review: the page quotes the rule's full list (spouse, children, grandchildren, stepchildren, parents, grandparents,
+   stepparents, brothers, sisters, aunts, uncles, nieces, nephews, in-laws), wherever they live, and says, as this app's reading, that
+   friends and anyone else not on the list, even in your home, need their own licence. So one licence may cover relatives in several
+   of the group's households. Say whether that changes who in the group should get one.
 237. **Same radio model for everyone (surv-comms-handhelds).** No source says to buy one model; it is this app's advice, so channels
    and settings match. Say if the group already owns mixed radios.
 238. **Main, backup and help channels (surv-comms-channel-plan).** The page tells the group to pick three FRS channels from 1 to 7 or
@@ -1600,6 +1613,21 @@ round); three say the steps have not yet been tried on the group's radios.
    whether the group uses a code at all.
 240. **MURS (surv-comms-handhelds).** The FCC's MURS page would not open; the page says MURS is licensed by rule at 2 watts and gives no
    channels or other rules. Say whether anyone in the group has MURS radios; if so the page needs another attempt at the FCC page.
+   After review: the MURS rules were read from copies of the current eCFR (Subpart J). The pages now give MURS's five frequencies, its
+   2-watt limit and its antenna height rule, and say Field Kit does not cover MURS's other rules (such as what it may be used for). The
+   rule gives the channels no numbers; the channel plan says, as this app's caution, to check each radio's manual. The FCC's MURS page
+   still fails.
+243. **Radios sold for ham use, on FRS (surv-comms-handhelds).** The rules say only certified transmitters may be used in the personal
+   radio services (FRS, GMRS, MURS, CB). Cheap multi-band ham handhelds can often be set to FRS channels. The FCC advisory on such radios
+   (DA 18-980) opened only as a summary page. Today the page says, as this app's caution: get radios sold as FRS radios, and treat a
+   radio sold for ham use as a ham radio even if it can tune FRS channels, so without a ham licence don't use one on FRS. Say if anyone
+   in the group already owns such a radio.
+244. **Recordings from a scanner (surv-comms-news).** The FCC guide opened (Spanish edition) forbids using what you hear for your own
+   benefit; the review read its recordings line as about cordless phone conversations. Today the page says, as this app's caution:
+   never sell or publish recordings of what you hear. Say if you agree.
+245. **Set up the weather radio and find the FEMA station now (surv-comms-news).** Both need the internet or a phone (the NWS county
+   list or its phone number; FEMA's station list). Today the page says, as this app's advice, to do both now, while the internet and
+   phones work, and write them on the Comms card. Say if the group wants this on its checklist.
 241. **Shortwave (surv-comms-news).** No federal, NWS, FEMA, Ready.gov or ARRL page found says what to listen for on shortwave. Today the
    page says Field Kit has no checked advice on it yet and not to let a shortwave set replace the battery or hand-crank radio. Say
    whether you want shortwave researched further.

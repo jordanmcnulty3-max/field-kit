@@ -32,10 +32,14 @@
           "steps": [
             "Main: one FRS channel from 1 to 7 or 15 to 22. These allow up to 2 watts and can reach farther than channels 8 to 14, which allow half a watt and usually reach less than half a mile (0.8 km) (FCC, Family Radio Service).",
             "Backup: a second channel from the same set, to move to if the main one is busy or noisy (this app’s advice).",
-            "Help: the channel everyone listens on at check-in times and calls on when something is wrong (this app’s advice). Any GMRS channel may be used for emergency communications (eCFR, section 95.1731); the emergency rules are in Handheld radios.",
+            "Help: the channel everyone listens on at check-in times and calls on when something is wrong (this app’s advice). What the rules allow in an emergency is in Handheld radios.",
             "Check each radio: find the channel number in the radio’s own manual and make sure its frequency matches the table below. Some radios add extra channels, such as repeater channels (Garmin, Rino 700 manual), so the same number may not mean the same thing on every model (this app’s caution).",
             "Write the three channels, and any code the group uses, on the Comms card and on paper."
           ]
+        },
+        {
+          "link": "s:surv-comms-group-plan",
+          "label": "The group’s comms plan"
         },
         {
           "link": "u:commscard",
@@ -176,8 +180,8 @@
         },
         {
           "list": [
-            "Eight more frequencies, 467.5500 to 467.7250 MHz, are GMRS only. A radio that uses them is a GMRS radio and needs a licence (FCC, Family Radio Service). Handhelds may use them only through a repeater or for brief tests (eCFR, section 95.1763).",
-            "With a GMRS licence, a handheld may use up to 5 watts on channels 1 to 7 and 0.5 watt on channels 8 to 14 (eCFR, section 95.1767)."
+            "Eight more frequencies, 467.5500 to 467.7250 MHz, are GMRS only (FCC, Family Radio Service). Handhelds may use them only through a repeater or for brief tests (eCFR, section 95.1763). Who needs a licence is in Handheld radios.",
+            "GMRS power limits: handhelds up to 5 watts on channels 1 to 7 and 0.5 watt on channels 8 to 14 (effective radiated power). On channels 15 to 22 and the eight GMRS-only frequencies the rule sets up to 50 watts transmitter output for mobile, repeater and base stations, and names no separate figure for handhelds (eCFR, section 95.1767)."
           ]
         }
       ]
@@ -189,6 +193,17 @@
           "list": [
             "CB has 40 channels from 26.965 to 27.405 MHz (eCFR, section 95.963).",
             "Channel 9 is 27.065 MHz (eCFR, section 95.963). It is only for emergencies and help for travelers (eCFR, section 95.931)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "MURS channels",
+      "blocks": [
+        {
+          "list": [
+            "MURS has five channels, shared by all users: “151.820, 151.880, 151.940, 154.570, and 154.600 MHz” (eCFR, section 95.2763).",
+            "The rule gives them no numbers. Check which number your radio gives each frequency in its own manual (this app’s caution)."
           ]
         }
       ]
@@ -218,14 +233,13 @@
       "used": "The 22-channel table (channel, frequency, power); 12.5 kHz channels; 2 W ERP on 1 to 7 and 15 to 22, 0.5 W on 8 to 14; 8 to 14 usually less than one-half mile; all channels shared with GMRS; 467.5500 to 467.7250 MHz make a radio GMRS; no channel assigned exclusively, users must cooperate"
     },
     {
-      "name": "eCFR, Title 47 Part 95, Subparts A, D and E (ecfr.gov, up to date as of October 2026)",
-      "used": "Section 95.359 (shared channels, cooperate); 95.963 (CB channels 1 to 40, 26.965 to 27.405 MHz, channel 9 27.065 MHz); 95.931 (channel 9 emergencies and traveler assistance only); 95.1731 (any GMRS channel for emergencies); 95.1763 (GMRS channels; 467 MHz main channels for handhelds only through a repeater or brief tests); 95.1767 (5 W ERP handheld on 462 MHz interstitial, 0.5 W on 467 MHz interstitial); 95.1777 (tones for squelch and selective calling)"
+      "name": "eCFR, Title 47 Part 95, Subparts A, D, E and J (ecfr.gov, up to date as of October 2026; Subpart J and section 95.1767 read from copies of the current eCFR text at syfert.com, as of September 29, 2026, and law.cornell.edu)",
+      "used": "Section 95.359 (shared channels, cooperate); 95.963 (CB channels 1 to 40, 26.965 to 27.405 MHz, channel 9 27.065 MHz); 95.931 (channel 9 emergencies and traveler assistance only); 95.1763 (GMRS channels; 467 MHz main channels for handhelds only through a repeater or brief tests); 95.1767 (5 W ERP handheld on 462 MHz interstitial, 0.5 W on 467 MHz interstitial; 50 W transmitter output for mobile, repeater and base stations on the main channels); 95.1777 (tones for squelch and selective calling); 95.2763 (five MURS channels, shared)"
     },
     {
       "name": "Garmin, Rino 700 Owner’s Manual, Channels and Codes (garmin.com, 2025)",
       "used": "Same channel needed to talk; repeater channels 15R to 22R; CTCSS and DCS squelch codes filter calls so you hear only the radios you want; squelch codes do not make your conversation private, anyone on the channel can hear; calls without the same code in the same mode are ignored"
     }
   ],
-  "reviewed": "2026-12-15",
-  "draft": true
+  "reviewed": "2026-12-15"
 }

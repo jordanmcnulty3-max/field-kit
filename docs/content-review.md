@@ -9040,6 +9040,122 @@ ARRL Quick Reference Operating Aids (the session's fetch budget ran out on that 
 - NWR transmitters: "more than 1000" (weather.gov/nwr) against "more than 985" (NWS Marquette, created 2017): the national page used.
 - § 97.403: current eCFR text not opened; 2002 GPO edition quoted (question for Jordan).
 
+## Fix round (2026-12-15)
+
+Against the independent review of Batch B (9 Important, 13 Minor). Sources opened in this round, each found with the built-in search
+and fetched at the URL exactly as the search returned it (several came back as the fetch tool's stored copy). The fetch tool copies at
+most about 125 characters at a time; longer quotes below are joined from exact pieces.
+
+- eCFR, § 95.1705 (up to date as of 10/22/2026): https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-E/section-95.1705.
+  (c)(2), four consecutive pieces: "Any individual who holds an individual license may allow his or her immediate family members to
+  operate" + "his or her GMRS station or stations." + "Immediate family members are the licensee's spouse, children, grandchildren,
+  stepchildren, parents, grandparents," + "stepparents, brothers, sisters, aunts, uncles, nieces, nephews, and in-laws."
+- Cornell LII, § 95.1767 (copy of the eCFR): https://www.law.cornell.edu/cfr/text/47/95.1767. (a) main channels: mobile, repeater and
+  base stations "must not exceed 50 Watts" transmitter output power; fixed stations 15 W. (b) 462 MHz interstitial: mobile, hand-held
+  portable and base "must not exceed 5 Watts" ERP. (c) 467 MHz interstitial: hand-held portable "must not exceed 0.5 Watt" ERP. No
+  paragraph names a hand-held figure for the main channels.
+- ecfr.io and Cornell LII, Subpart J index pages (https://ecfr.io/Title-47/Part-95/Subpart-J, https://www.law.cornell.edu/cfr/text/47/part-95/subpart-J):
+  section titles only (95.2763 MURS channels, 95.2767 power limit, 95.2741 antenna height, 95.2731 permissible uses, 95.2757 duration,
+  95.2761 certification). ecfr.io is current through December 11, 2026.
+- Syfert, § 95.2763 (eCFR text as of September 29, 2026, no history line): https://syfert.com/cfr/sections/47-95.2763.html.
+  "Five VHF channels are allotted for shared use in the MURS."; center frequencies "151.820, 151.880, 151.940, 154.570, and 154.600 MHz".
+  No channel numbers.
+- Syfert, § 95.2767 (eCFR text as of September 29, 2026): https://syfert.com/cfr/sections/47-95.2767.html. "the transmitter power output
+  does not exceed 2 Watts under normal operating conditions."
+- Cornell LII, § 95.2741: https://www.law.cornell.edu/cfr/text/47/95.2741. "The highest point of any MURS station antenna must not be
+  more than 18.3 meters (60 feet) above the ground" + "or 6.10 meters (20 feet) above the highest point of the structure on which it is
+  mounted." 6.1 m is the stored figure rounded.
+- Cornell LII, § 95.335 Operation of non-certified transmitters prohibited: https://www.law.cornell.edu/cfr/text/47/95.335. "no person
+  shall operate a transmitter in any Personal Radio Service unless it is a certified transmitter."; using one "voids the user's
+  authority to operate that station."; exceptions only as each subpart lists (§§ 95.735, 95.1735 named). Amateur equipment not mentioned.
+- Syfert, § 97.403 (eCFR text as of September 29, 2026, no history line): https://syfert.com/cfr/sections/47-97.403.html. Three
+  consecutive pieces: "No provision of these rules prevents the use by an amateur station of any means of radiocommunication" + "at its
+  disposal to provide essential communication needs in connection with the immediate safety of human life" + "and immediate protection
+  of property when normal communication systems are not available." The same words as the 2002 GPO edition quoted before. The eCFR
+  section page itself was not returned by any search.
+- FindLaw, § 97.115 (current as of January 2, 2025): https://codes.findlaw.com/cfr/title-47-telecommunication/cfr-sect-47-97-115/.
+  (b) "The third party may participate in stating the message where:" (b)(1) "The control operator is present at the control point and is
+  continuously monitoring" + "and supervising the third party's participation"; (b)(2) not a prior licensee whose licence was revoked
+  or not renewed after hearing (and other listed cases). (a) limits where third-party messages may go (US stations; foreign stations
+  only under conditions): not shown on the page.
+- US Coast Guard, Radiotelephone Handbook, CGTTP 6-01.1B (July 2018, signed 30 July 2018), on cisa.gov:
+  https://www.cisa.gov/sites/default/files/publications/CGTTP_6-01_1B_Radiotelephone_Handbook.pdf. Section 6: Signal Strength Loud,
+  Good, Weak, Very weak, Fading; Readability Clear, Readable, Distorted, With interference, Intermittent ("Signal alternates between
+  readable and unreadable."), Unreadable. 3.d numbers ZE-ROH to NINE-ER, unchanged. 4.a call format unchanged. Appendix B: CORRECTION
+  "An error was made in this transmission. Transmission will continue with the last word correctly transmitted."; ROGER, WILCO ("Used
+  only by the addressee"; "never use these two prowords together"), OVER, OUT, WAIT, WAIT - OUT, SAY AGAIN, I SAY AGAIN, BREAK,
+  I SPELL, THIS IS, FIGURES, NEGATIVE unchanged from 1A. 3.b "Make all radiotelephone transmissions as clear and concise as possible:";
+  "Release the push-to-talk button after each phrase or two"; 3.m call signs once; end with OVER, OUT, WAIT, WAIT OUT; 3.c alphabet
+  ALFA ... JULIETT ... ZULU; 3.f "Use the phonetic alphabet to spell out difficult words ... preceded by the proword I SPELL."; section 6
+  "Conduct radio checks to test equipment or when communication with another unit is doubtful." The record of changes for 1B lists
+  frequency removals and call sign changes only.
+- FCC Enforcement Advisory DA 18-980 (https://www.fcc.gov/node/215896): metadata page only again (no date, no body, no document links).
+  ARRL reflector thread on it (https://reflector.arrl.org/archives/list/arrl-odv@reflector.arrl.org/thread/VKVOAY4IM2GNAQ4IAT77UTWL6NMLZNDS):
+  ARRL's discussion, not the advisory; nothing used.
+- Failed: FCC MURS page https://www.fcc.gov/node/25318 (client error, a third time).
+- Not re-opened in this round: the FCC FRS and CB pages, NWS Using NWR SAME, the ARRL Technician page and the FCC Spanish interception
+  guide (the reviewer re-opened them; the fixes use only what the reviewer and the writer's record quote from them).
+
+Finding by finding:
+
+- I1: Procedure, "Reports in Field Kit": "the Reports section of Field Kit’s Emergency tab has two reports". The Emergency tab shows
+  Tools and "Reports (MEDEVAC, MIST)" as two sections (`src/emergency.html`). Source line "Field Kit’s Emergency tab, Reports (this app)".
+- I2: Handhelds warn now: "In normal times, without a ham licence don’t transmit on a ham radio unless a licensed operator is at the
+  controls supervising you (section 97.115, above). To call for help, use FRS, CB channel 9, or a GMRS licensee’s radio with their
+  permission. The ham emergency rules speak of “an amateur station” and “a station”; they do not say whether a person without a licence
+  may use a ham radio in distress (this app’s caution and reading)." § 97.403 and § 97.405 are quoted as they were. D235 updated.
+- I3: Handhelds summary: "The FCC’s emergency rules are quoted below. Without a ham licence, use FRS, CB channel 9 or a licensee’s GMRS
+  radio to call for help (this app’s caution)." Also "MURS and CB need no licence" and GMRS "covers the relatives the rule lists".
+- I4: GMRS list quotes § 95.1705(c)(2) in full (above), then "It does not cover friends, or anyone not on that list, even in your home:
+  anyone else in the group who wants GMRS needs their own licence (this app’s reading of the same rule)." Table cell and "Which radios to
+  get" say "the relatives the rule lists". D236 updated.
+- I5: Procedure, radio checks: strength "loud, good, weak, very weak or fading"; clarity "clear, readable, distorted, with interference,
+  intermittent or unreadable" (6-01.1B, section 6). The writer's record above had "Intermittent" under strength; it is a readability term.
+- I6: MURS from Subpart J: Handhelds says licensed by rule (2017 rule), "no more than 2 watts" (§ 95.2767), the antenna height rule
+  (§ 95.2741, 60 feet / 20 feet, 18.3 m / 6.1 m from the rule) and "Field Kit does not cover MURS’s other rules."; the channel plan has a
+  new "MURS channels" section with the five frequencies quoted (§ 95.2763) and, as this app's caution, "The rule gives them no numbers.
+  Check which number your radio gives each frequency in its own manual". Table power cell "No more than 2 watts output (eCFR, section
+  95.2767)". The "would not open" sentence is gone. D240 updated.
+- I7: "Which radios to get": "Get radios sold as FRS radios. In the personal radio services, which include FRS, GMRS, MURS and CB, “no
+  person shall operate a transmitter in any Personal Radio Service unless it is a certified transmitter” (eCFR, section 95.335). Treat a
+  radio sold for ham use as a ham radio, even if it can tune FRS channels: without a ham licence, don’t use one on FRS (this app’s
+  caution)." The rule is sourced; the advisory's body did not open, so the ham-radio sentence is the app's caution (D243). "Buy" was
+  first used and put Handheld radios fifth for the pinned search "what to buy" (Carbon monoxide out); "Get" restores it.
+- I8: News summary: "Set a weather radio to your county’s SAME code and to the station the Weather Service lists for it: set to a louder
+  or clearer station not listed as a SAME channel, it will not receive alerts." (Using NWR SAME, as quoted in the record above.)
+- I9: Channel plan: "GMRS power limits: handhelds up to 5 watts on channels 1 to 7 and 0.5 watt on channels 8 to 14 (effective radiated
+  power). On channels 15 to 22 and the eight GMRS-only frequencies the rule sets up to 50 watts transmitter output for mobile, repeater
+  and base stations, and names no separate figure for handhelds (eCFR, section 95.1767)." Handhelds' GMRS buying line points there.
+- M1: "For winter storms: Have a battery-powered NOAA Weather Radio or other radio, a flashlight and extra batteries (National Weather
+  Service). This line is the same as in Winter storms." The words after the colon match `surv-winter-storms` exactly.
+- M2: § 97.403 visible citation "(Code of Federal Regulations, section 97.403.)"; source line names the current eCFR text (Syfert copy,
+  September 29, 2026) and that it has the same words as the 2002 edition.
+- M3: "FRS is open to anyone for ordinary two-way talk (FCC, Family Radio Service). This rule also allows one-way calls for help:" before
+  the § 95.531 quote.
+- M4: table GMRS cell cites "(FCC, GMRS; eCFR, section 95.1705)".
+- M5: CB source dated April 13, 2017; table "4 watts output AM or FM" (§ 95.967) and MURS "2 watts output".
+- M6: CORRECTION: "I made a mistake in this transmission. I go on from the last word I said correctly." (6-01.1B Appendix B.)
+- M7: scanner line: "Never use what you hear for your own benefit (FCC, 2017). Never sell or publish recordings of what you hear (this
+  app’s caution)." The source line no longer claims the general recordings rule (D244).
+- M8: "would not open" (MURS), "no FCC page opened" (warn) and "no federal page opened" (Shortwave) are gone. Shortwave now: "Field Kit
+  does not cover shortwave radio: what to listen for, or which stations to expect."
+- M9: procedure cites CGTTP 6-01.1B (July 2018, cisa.gov); every item it supports was checked in 1B (above); visible "(Coast Guard, 2018)".
+- M10: handhelds source lines drop "467.5500 to 467.7250 MHz" and "26.965 to 27.405 MHz"; channel plan's licence sentences become
+  "Who needs a licence is in Handheld radios." and the power line names no licence; MURS frequencies only in the channel plan. The
+  handheld table keeps "0.5 watt on channels 8 to 14" (Task 3 ruling 2).
+- M11: "A licence is for one person: unlike GMRS, there is no family cover (this app’s reading of eCFR, sections 97.5 and 97.7)." New
+  line from § 97.115(b)(1): "Someone without a licence may help say a message over a ham station when “the control operator is present at
+  the control point and is continuously monitoring and supervising” them (Code of Federal Regulations, section 97.115). This is how
+  family members without a licence can talk on a ham radio (this app’s reading)."
+- M12: channel plan Help step: "What the rules allow in an emergency is in Handheld radios." (§ 95.1731 removed there and from its source line.)
+- M13: not done (optional; the ARRL page was not re-opened in this round).
+- Reviewer's ice-storm reading: SAME step 1 starts "Do this now, while the internet and phones work (this app’s advice)."; the NPWS line
+  says "now, while the internet works" (D245). The scanner narrowing ("use it for weather radio and broadcasts meant for the public") is
+  kept as this app's advice, unchanged.
+- Links added to Batch C topics: channel plan → "The group’s comms plan"; procedure → "Radio discipline"; news (alerts) → "Phones when
+  networks are partly up"; handhelds → "A channel plan for handhelds" from the MURS and buying sections.
+- `draft` removed from all four. Tables at 360 x 640: all five fit (326 = 326), no page overflow, no console errors.
+
 # Comms pack (v7.13): Batch C
 
 Plan, signals and hardening: Comms: where to start (`surv-comms-start`, hub), The group’s comms plan (`surv-comms-group-plan`), Signals

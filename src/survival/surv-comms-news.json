@@ -18,6 +18,12 @@
     "police scanner"
   ],
   "summary": "Keep a battery-powered or hand-crank radio, preferably a NOAA weather radio, and extra batteries. Set a weather radio to your county’s SAME code and to the station the Weather Service lists for it: set to a louder or clearer station not listed as a SAME channel, it will not receive alerts. Emergency alerts go out on AM and FM radio, and FEMA’s warning stations have generators to keep broadcasting. Use a scanner only to listen: in normal times you may not pass on or profit from most of what you hear.",
+  "doFirst": [
+    "Switch on a battery or hand-crank radio: it still works when other ways of getting news fail (Ready.gov).",
+    "Tune to a local AM or FM station. Alerts go out on AM and FM radio (FEMA), and FEMA’s planners say AM/FM radio is best for news (FEMA, 2022).",
+    "A weather radio carries the nearest Weather Service office 24 hours a day. Poor reception? Move it to a window upstairs (National Weather Service).",
+    "Only a car radio? It gets AM and FM too (this app’s suggestion). If you run the engine, Carbon monoxide and burning fuel indoors says: “never run a car in an attached garage, even with the garage door open”."
+  ],
   "sections": [
     {
       "h": "The radio to keep",
@@ -35,6 +41,10 @@
         {
           "link": "s:surv-winter-storms",
           "label": "Winter storms"
+        },
+        {
+          "link": "s:surv-carbon-monoxide",
+          "label": "Carbon monoxide and burning fuel indoors"
         }
       ]
     },
@@ -73,7 +83,7 @@
             "Do this now, while the internet and phones work (this app’s advice). Find your county’s 6-digit SAME code on the National Weather Service’s SAME code list, or by calling 1-888-697-7263 (1-888-NWR-SAME) (National Weather Service, Using NWR SAME).",
             "The same list shows which transmitter covers your county and its frequency (Using NWR SAME).",
             "Program the code and that station into the radio by following the radio’s manual (Using NWR SAME).",
-            "“Do NOT program your radio for a louder or clearer station not designated as a SAME channel. You will not receive alerts.” (Using NWR SAME.)",
+            "“Do NOT program your radio for a louder or clearer station not designated as a SAME channel. You will not receive alerts.” (Using NWR SAME.) For listening, any weather station you can hear will do; the SAME code and its station are what bring the alerts (this app’s reading).",
             "Put the radio near a window facing the station, on an upper floor, away from other electronics. Moving it a few feet can turn a weak signal into a strong one (NWR reception).",
             "Write the code and the station on the Comms card (this app’s advice)."
           ]
@@ -160,6 +170,14 @@
     {
       "name": "Get ready for fallout and Winter storms (Field Kit topics, checked; their lines quoted as they stand, with the sources they name: Ready.gov, CDC, National Weather Service)",
       "used": "Battery-powered or hand-crank radio that keeps working when other ways of getting news fail (Ready.gov); CDC prefers a NOAA weather radio; extra batteries (CDC); Winter storms’ line on a battery-powered NOAA Weather Radio or other radio, a flashlight and extra batteries (National Weather Service), quoted as it stands"
+    },
+    {
+      "name": "FEMA, Planning Guidance for Response to a Nuclear Detonation, third edition (2022; record of change June 12, 2023), page 43",
+      "used": "AM/FM radio is best, but television, cellphone or internet options are viable, if available"
+    },
+    {
+      "name": "Carbon monoxide and burning fuel indoors (a checked topic in this app)",
+      "used": "“never run a car in an attached garage, even with the garage door open”, quoted word for word (CDC, CPSC, as given there)"
     }
   ],
   "reviewed": "2026-12-15"

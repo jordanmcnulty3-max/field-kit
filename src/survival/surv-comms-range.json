@@ -61,7 +61,7 @@
       "h": "What distances to expect",
       "blocks": [
         {
-          "p": "Meshtastic’s own pages describe communication over a few miles (several kilometers) (Meshtastic, Overview). No Meshtastic page opened gives a figure for two people carrying radios at ground level. It varies with the ground between you: test your own."
+          "p": "Meshtastic’s own pages describe communication over a few miles (several kilometers) (Meshtastic, Overview). Field Kit has no checked figure for two people carrying radios at ground level. It varies with the ground between you: test your own."
         },
         {
           "p": "Records are not what to expect. The longest ground-to-ground contacts Meshtastic lists, and how they were made (Meshtastic, Range tests):"
@@ -109,7 +109,7 @@
           ]
         },
         {
-          "warn": "Don’t count on 20 to 50 miles. Plan as if the radios reach a few miles, and treat anything farther as a bonus until it has been tested from the places you would use (this app’s caution)."
+          "warn": "Don’t count on 20 to 50 miles (32 to 80 km). Plan as if the radios reach a few miles, and treat anything farther as a bonus until it has been tested from the places you would use (this app’s caution)."
         }
       ]
     },
@@ -126,7 +126,14 @@
           ]
         },
         {
-          "warn": "A relay left on a hill or roof can be taken. Meshtastic says not to put private channels on radios left unattended: radios relay traffic they can’t decrypt, so an unattended router doesn’t need the key, and physical access to a radio makes the key easy to take (Meshtastic, Encryption). With Rebroadcast mode at All, the default, a relay repeats messages from other meshes with the same modem settings, even when their encryption differs (Device configuration). It must still share the group’s region, preset and frequency slot, and with the slot left at 0 the slot comes from the primary channel’s name (LoRa configuration). A relay without the key has not been set up or tried: don’t put one up yet (this app’s caution)."
+          "warn": "A relay left on a hill or roof can be taken. Meshtastic says not to put private channels on radios left unattended: physical access to a radio makes the key easy to take (Meshtastic, Encryption). A relay without the key has not been set up or tried: don’t put one up yet (this app’s caution)."
+        },
+        {
+          "list": [
+            "A relay doesn’t need the key: radios relay traffic they can’t decrypt (Meshtastic, Encryption).",
+            "With Rebroadcast mode at All, the default, a relay repeats messages from other meshes with the same modem settings, even when their encryption differs (Device configuration).",
+            "It must still share the group’s region, preset and frequency slot. With the slot left at 0, the slot comes from the primary channel’s name (LoRa configuration)."
+          ]
         }
       ]
     },
@@ -134,7 +141,7 @@
       "h": "Powering a relay",
       "blocks": [
         {
-          "p": "A relay on a hill needs its own power. Meshtastic’s Power Saving setting turns off Bluetooth, the screen and other parts and suits radios on low-current sources like solar panels; on ESP32 radios the Router role turns it on and it can’t be turned off (Meshtastic, Power configuration and Device configuration). On an ESP32 radio, set everything else before choosing Router (this app’s caution). No source opened gives a solar panel or battery size for a relay."
+          "p": "A relay on a hill needs its own power. Meshtastic’s Power Saving setting turns off Bluetooth, the screen and other parts and suits radios on low-current sources like solar panels; on ESP32 radios the Router role turns it on and it can’t be turned off (Meshtastic, Power configuration and Device configuration). On an ESP32 radio, set everything else before choosing Router (this app’s caution). Field Kit has no checked source for a solar panel or battery size for a relay."
         },
         {
           "link": "s:surv-comms-power",
@@ -158,7 +165,7 @@
     },
     {
       "name": "Meshtastic, Site Planner (docs version 2.8, undated)",
-      "used": "Predicts range and coverage from terrain (NASA SRTM, about 90 meters), antenna height, power and gain; does not account for buildings or trees; always verify predictions with real-world testing"
+      "used": "Predicts range and coverage from terrain (NASA SRTM, about 295 feet (90 m)), antenna height, power and gain; does not account for buildings or trees; always verify predictions with real-world testing"
     },
     {
       "name": "Meshtastic, LoRa Antenna Selection (docs version 2.8, undated)",
@@ -166,7 +173,7 @@
     },
     {
       "name": "Meshtastic, Range Tests (docs version 2.8, undated)",
-      "used": "Ground-to-ground records: 354 km (220 miles), tropospheric duct after sunset, partly over sea, both nodes on towers (Node A antenna about 65 m above sea level; Node B on a 90 m tower with a homemade J-pole); 331 km (205 miles), 868 MHz, Very Long Slow, 55 cm collinear antenna; 254 km (158 miles), 915 MHz, Long Fast, 5.8 dBi outdoor antenna; 166 km (103 miles), 868 MHz, 5 and 6 dBi antennas; sites given only for the 354 km record"
+      "used": "Ground-to-ground records: 220 miles (354 km), tropospheric duct after sunset, partly over sea, both nodes on towers (Node A antenna about 213 feet (65 m) above sea level; Node B on a 295-foot (90 m) tower with a homemade J-pole); 205 miles (331 km), 868 MHz, Very Long Slow, 22-inch (55 cm) collinear antenna; 158 miles (254 km), 915 MHz, Long Fast, 5.8 dBi outdoor antenna; 103 miles (166 km), 868 MHz, 5 and 6 dBi antennas; sites given only for the 220-mile record"
     },
     {
       "name": "Meshtastic, Overview (docs version 2.8, undated)",

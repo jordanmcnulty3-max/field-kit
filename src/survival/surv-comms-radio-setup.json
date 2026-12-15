@@ -31,6 +31,9 @@
           "p": "Order for a new radio: region, firmware, name, then the private channel, then a node list reset."
         },
         {
+          "p": "The private channel must be the primary channel (channel 0) itself: Field Kit refuses a radio with a public primary channel, even with a private second channel (Field Kit)."
+        },
+        {
           "link": "s:surv-comms-private-channel",
           "label": "Set up the private channel and share it by QR"
         }
@@ -56,7 +59,7 @@
           "list": [
             "Radios hear each other only when they share the same region and modem preset (LoRa configuration). They must also share a frequency slot; left at 0, the slot comes from the primary channel’s name (LoRa configuration).",
             "Sharing the channel by QR code with Replace applies the sender’s LoRa settings (Meshtastic, Android app), so every radio gets the same preset.",
-            "The default preset is Long Fast, but a US radio whose region is first set from its own screen starts on Long Turbo, and Long Fast and Long Turbo radios can’t hear each other (LoRa configuration). The iPhone app 2.7.30 recommends Long Turbo for US radios (App Store notes). Agree one preset and set it on the radio that shares the channel.",
+            "The default preset is Long Fast, but a US radio whose region is first set from its own screen starts on Long Turbo, and Long Fast and Long Turbo radios can’t hear each other (LoRa configuration). The iPhone app 2.7.30 recommends Long Turbo for US radios (App Store notes). Agree one preset and set it on the radio that shares the channel: Replace copies it to the others.",
             "Firmware: on 2026-12-15 the stable release was 2.7.26, and 2.8 was a test (alpha) release that “isn’t ready for wide deployment” (Meshtastic blog, Let’s talk about 2.8). Choose Stable, “recommended for most users” (Meshtastic, Firmware updates). Never leave a radio on 2.8.0 (Let’s talk about 2.8).",
             "Moving a radio to 2.8 changes its node number and turns position and telemetry broadcasts off: check Position afterwards (Let’s talk about 2.8)."
           ]
@@ -110,7 +113,7 @@
           "list": [
             "The long name is the name your radio broadcasts: up to 24 bytes on firmware 2.8, 39 on older firmware. The short name is up to four characters (Meshtastic, Android app).",
             "Where: Android, Settings, User. iPhone, Settings, Radio Configuration, User.",
-            "Field Kit shows teammates by these names; a radio with none shows as “Radio” and four letters or digits (Field Kit). Use names the group will recognise."
+            "Field Kit shows teammates by these names; a radio with none shows as “Radio” and four letters or digits (Field Kit). Use names the group will recognise, but not a full real name or anything that says where you live (Radio discipline)."
           ]
         }
       ]
@@ -123,7 +126,7 @@
             "Smart broadcast is on by default: the radio sends its position more often only when it has moved far enough to matter, by default about 330 feet (100 m) (Meshtastic, Position configuration).",
             "With smart broadcast off, Meshtastic’s pages give different defaults for how often the radio sends its position: every 15 minutes (Position configuration), or at least once an hour (Meshtastic, Android app). Check Broadcast Interval on your own radio.",
             "The GPS tries for a fix every 2 minutes by default (Position configuration).",
-            "How exact the position is, is set on the channel (Set up the private channel).",
+            "How exact the position is, is set on the channel (Set up the private channel and share it by QR).",
             "Where: Android, Settings, Device configuration, Position. iPhone, Settings, Radio Configuration, Position (Broadcast Position, GPS Mode)."
           ]
         }
@@ -187,7 +190,7 @@
     },
     {
       "name": "Meshtastic, iPhone app guides: Getting Started; Settings; Firmware Updates (docs version 2.8, undated)",
-      "used": "Set Up Radio on the Connect screen or top of Radio Configuration; Settings, Radio Configuration, LoRa, Device, Position, Bluetooth, User; Settings, App Settings, Data Management, NodeDB Reset, Preserve Favorites; Settings, Firmware Updates, Update Firmware; App Settings, Firmware Channel; within 1 to 2 meters, app in the foreground, don’t close the app; guided set-up opens on first connect with no region, Nearby Meshes on firmware 2.8; some older radios do not support OTA updates; a radio bricked after a failed update can usually be recovered using the Meshtastic Flasher on a computer"
+      "used": "Set Up Radio on the Connect screen or top of Radio Configuration; Settings, Radio Configuration, LoRa, Device, Position, Bluetooth, User; Settings, App Settings, Data Management, NodeDB Reset, Preserve Favorites; Settings, Firmware Updates, Update Firmware; App Settings, Firmware Channel; within about 3 to 6 feet (1 to 2 m), app in the foreground, don’t close the app; guided set-up opens on first connect with no region, Nearby Meshes on firmware 2.8; some older radios do not support OTA updates; a radio bricked after a failed update can usually be recovered using the Meshtastic Flasher on a computer"
     },
     {
       "name": "Meshtastic, Choosing The Right Device Role (blog, November 10, 2024, updated September 24, 2025)",
@@ -199,7 +202,7 @@
     },
     {
       "name": "Meshtastic, Position Configuration (docs version 2.8, undated)",
-      "used": "Smart broadcast on by default, minimum distance 100 meters; broadcast interval 15 minutes with smart broadcast off; GPS update interval 2 minutes"
+      "used": "Smart broadcast on by default, minimum distance about 330 feet (100 m); broadcast interval 15 minutes with smart broadcast off; GPS update interval 2 minutes"
     },
     {
       "name": "Meshtastic, ThinkNode Series (docs version 2.8, undated)",
@@ -228,6 +231,10 @@
     {
       "name": "Meshtastic release notes: firmware releases list (github.com/meshtastic/firmware and api.meshtastic.org), Android app releases (github.com/meshtastic/Meshtastic-Android), iPhone app App Store listing; checked 2026-12-15",
       "used": "Versions checked against: firmware 2.7.26 (newest stable, labelled Beta) and 2.8.3 (newest alpha); Android app 2.8.5 (Latest, November 27); iPhone app 2.7.30 (needs iOS 17.5 or later; recommends Long Turbo for US radios)"
+    },
+    {
+      "name": "Radio discipline and Set up the private channel and share it by QR (other topics in this app)",
+      "used": "Don’t use a full real name or anything that says where you live in the broadcast long name; position precision is set on the channel"
     }
   ],
   "reviewed": "2026-12-15",

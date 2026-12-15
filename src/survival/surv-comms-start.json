@@ -13,10 +13,10 @@
   ],
   "summary": "Agree four ways to reach each other, in order: primary, alternate, contingency and emergency (PACE), so that when one fails the next still works. Write them on the Comms card and on paper. Phones while the networks work; Meshtastic radios for text with no network; handheld radios for voice; a battery or hand-crank radio for news; whistles, lights, hand signals, notes and meeting points when nothing else works. Every page in this category is linked at the end.",
   "doFirst": [
-    "Agree four ways to reach each other, in order (PACE, below), and make sure no two of them rely on the same phone or network (CISA).",
+    "Agree four ways to reach each other, in order (PACE, below). Make sure no two of them rely on the same network, and that not all of them need a phone (CISA).",
     "Fill in the Comms card on each phone, and make a paper copy for each person to carry (FEMA).",
     "Agree check-in times, what to do when someone goes silent, and meeting points: The group’s comms plan.",
-    "Before anyone relies on a Meshtastic radio, set up the group’s private channel on every radio.",
+    "Before anyone relies on a Meshtastic radio, set each radio’s region, firmware and name (Radio set-up and housekeeping), then set up the group’s private channel on every radio.",
     "Practise the plan (CISA), and review and update it at least once a year (FEMA)."
   ],
   "sections": [
@@ -183,7 +183,7 @@
             "Agree the group’s four ways, in order, and write them on the Comms card on each phone.",
             "Make copies of the plan for each person to carry in a wallet, backpack or purse, and post one at home in a central place, such as the refrigerator (FEMA).",
             "Agree the group’s handheld channels and write them on the Comms card under Handheld channels (A channel plan for handhelds).",
-            "Set up the private channel on every Meshtastic radio before anyone relies on them.",
+            "Set each Meshtastic radio’s region, firmware and name (Radio set-up and housekeeping), then set up the private channel on every radio, before anyone relies on them.",
             "Agree check-in times, an out-of-town contact, what to do when someone goes silent, and meeting points (The group’s comms plan).",
             "Fully charge phones, batteries and portable chargers (FCC), and keep them charged.",
             "Review, update and practise the plan at least once a year (FEMA)."
@@ -192,6 +192,10 @@
         {
           "link": "s:surv-comms-channel-plan",
           "label": "A channel plan for handhelds"
+        },
+        {
+          "link": "s:surv-comms-radio-setup",
+          "label": "Radio set-up and housekeeping"
         },
         {
           "link": "s:surv-comms-private-channel",

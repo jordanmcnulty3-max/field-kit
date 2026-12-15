@@ -1482,11 +1482,13 @@ def _app_labels():
     return labels
 
 
-# The two checked topics the comms pack may add one link block to (comms plan, Global Constraints), and the target of each
-COMMS_POINTERS = {'surv-signal-for-rescue': 's:surv-comms-signals', 'surv-fallout-get-ready': 's:surv-comms-group-plan'}
+# The checked topics the comms pack may add one link block to (comms plan, Global Constraints; Winter storms by the lead's call in
+# the final fix wave, so the "ice storm" search reaches News from outside), and the target of each
+COMMS_POINTERS = {'surv-signal-for-rescue': 's:surv-comms-signals', 'surv-fallout-get-ready': 's:surv-comms-group-plan',
+                  'surv-winter-storms': 's:surv-comms-news'}
 
 
-def test_every_link_in_every_comms_topic_and_the_two_pointers_resolves_and_is_labelled_as_the_app_names_its_target():
+def test_every_link_in_every_comms_topic_and_the_three_pointers_resolves_and_is_labelled_as_the_app_names_its_target():
     topics, known, app = _shipped('survival'), _known_keys(), _app_labels()
     assert (app['u:commscard'], app['u:sos'], app['r:9line'], app['r:mist']) == ('Comms card', 'SOS light', 'MEDEVAC 9-line', 'MIST report')
     seen = 0
@@ -1517,7 +1519,7 @@ COMMS_BASE = 'c9223bf'   # the comms pack's first commit: category lead and sear
 
 
 @pytest.mark.parametrize('tid,target', sorted(COMMS_POINTERS.items()))
-def test_the_two_checked_topics_differ_from_before_the_comms_content_by_one_added_link_block(tid, target):
+def test_the_three_checked_topics_differ_from_before_the_comms_content_by_one_added_link_block(tid, target):
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     r = subprocess.run(['git', 'show', f'{COMMS_BASE}:src/survival/{tid}.json'], cwd=root, capture_output=True, text=True, encoding='utf-8')
     if r.returncode != 0:   # a clone without the base commit must not pass this check by skipping it

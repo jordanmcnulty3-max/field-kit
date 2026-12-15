@@ -22,7 +22,7 @@
             "Keep spare batteries and a car charger for your phone (US Department of Energy).",
             "Keep a power bank and the radio’s own charging cable with each radio (this app’s advice).",
             "The ThinkNode M1 charges through its USB-C port at 5 V, 1 A. Its red light flashes while it charges, and also as it powers on. Its manual warns against an unsuitable power supply (ThinkNode M1 user manual).",
-            "Save phone battery: lower the screen brightness, use airplane mode and close apps you aren’t using (US Department of Energy). If the phone has to stay connected to the radio, check Bluetooth is still on after airplane mode (this app’s caution).",
+            "Save phone battery: lower the screen brightness, use airplane mode and close apps you aren’t using (US Department of Energy). A phone in airplane mode gets no alerts (Phones when networks are partly up). If the phone has to stay connected to the radio, check Bluetooth is still on after airplane mode (this app’s caution).",
             "A radio keeps working on the mesh when the phone disconnects; it just stops passing messages to the app (Meshtastic, iPhone app)."
           ]
         }
@@ -46,7 +46,7 @@
         {
           "list": [
             "The ThinkNode M1 has a 1200 mAh battery (Meshtastic, ThinkNode series). Its manual lists battery life from 6 hours to 100 hours without saying under what conditions (ThinkNode M1 user manual).",
-            "No Meshtastic page opened gives battery life figures (Meshtastic, Power configuration).",
+            "Field Kit has no battery life figures from Meshtastic: its Power configuration page gives none.",
             "Time your own: charge a radio full, use it as the group would, and note how long it lasts (this app’s advice)."
           ]
         }
@@ -86,7 +86,7 @@
       "h": "Solar",
       "blocks": [
         {
-          "p": "Meshtastic suggests Power Saving for radios on solar panels (Power configuration). No source opened gives a panel or battery size for a radio, or how well solar charges in a northern winter, so this app gives none."
+          "p": "Meshtastic suggests Power Saving for radios on solar panels (Power configuration). Field Kit has no checked source for a panel or battery size for a radio, or for how well solar charges in a northern winter, so it gives none."
         },
         {
           "link": "s:surv-comms-range",
@@ -147,6 +147,10 @@
     {
       "name": "Meshtastic release notes: firmware releases list (github.com/meshtastic/firmware and api.meshtastic.org), Android app releases (github.com/meshtastic/Meshtastic-Android), iPhone app App Store listing; checked 2026-12-15",
       "used": "Versions checked against: firmware 2.7.26 (newest stable, labelled Beta) and 2.8.3 (newest alpha); Android app 2.8.5 (Latest, November 27); iPhone app 2.7.30 (needs iOS 17.5 or later; recommends Long Turbo for US radios)"
+    },
+    {
+      "name": "Phones when networks are partly up (a topic in this app)",
+      "used": "A phone that is switched off or in airplane mode gets no alerts (FCC, as given there)"
     }
   ],
   "reviewed": "2026-12-15",

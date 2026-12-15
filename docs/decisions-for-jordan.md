@@ -1707,3 +1707,17 @@ Comms pack (v7.13), plan, signals and hardening: numbers 250 to 263. All six pag
    airplane mode gets no emergency alerts. To save battery the pages still suggest power-saving modes and airplane mode, and now add,
    as this app's suggestion, to turn the phone back on (or out of airplane mode) at each check-in time and to keep the battery or
    hand-crank radio for alerts in between. Say whether one phone in the group should stay on all the time for alerts instead.
+265. **Saying where you are when calling for help (surv-comms-discipline, surv-comms-handhelds).** Radio discipline's rule (never say
+   where anyone is on an open channel) now has one exception, as this app's rule: when you call for help in an emergency, say where you
+   are, plainly. Handheld radios says the same in its emergency section and its Do first. Both rest on the ham rule that lets a station
+   in distress "make known its condition and location" and on the MEDEVAC 9-line, whose first line is the location. Say if the group
+   wants a narrower exception (for example, only to emergency services, never on the group's own channels).
+266. **News in the moment (surv-comms-news).** News from outside now has a Do first: switch on a battery or hand-crank radio, tune to a
+   local AM or FM station, use a weather radio, and, as this app's suggestion, a car radio, with the Carbon monoxide page's garage line
+   quoted. A line after the SAME warning says, as this app's reading, that any weather station you can hear will do for listening; the
+   SAME code is what brings the alerts. Say if the group wants the car radio left out (it drains the car battery with the engine off;
+   no checked source says how fast).
+267. **Reporting a teammate missing (surv-comms-group-plan).** The group plan now says, in its Do first and its "goes silent" steps, to
+   report a teammate missing to emergency services or search and rescue if any phone works, once the agreed time has passed, with what
+   the plan holds (National Park Service trip plan: the contact "contact[s] authorities" and shares the plan). Plain text only: no 911
+   button, dial control or link. Say whether the report should come before the group goes to look, as now, or after.

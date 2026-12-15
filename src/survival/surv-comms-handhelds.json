@@ -19,9 +19,14 @@
     "call sign"
   ],
   "summary": "In normal times FRS radios need no licence: anyone may use them, up to 2 watts. GMRS needs an FCC licence (18 or older, $35, 10 years) that also covers the relatives the rule lists. MURS and CB need no licence. Ham radio needs each person to pass an exam. The FCC’s emergency rules are quoted below. Without a ham licence, use FRS, CB channel 9 or a licensee’s GMRS radio to call for help (this app’s caution). For a group of friends, FRS radios for everyone is the simplest start.",
+  "doFirst": [
+    "For a family with no licence: FRS radios, the same model for everyone if you can (FCC, Family Radio Service; this app’s advice). More in Which radios to get, below.",
+    "A radio that goes over the FRS power limits or uses the eight GMRS-only channels is a GMRS radio and needs a licence (FCC, Family Radio Service).",
+    "To call for help: FRS, CB channel 9, or a GMRS licensee’s radio with their permission, and say where you are, plainly (In an emergency, below)."
+  ],
   "sections": [
     {
-      "h": "The four kinds, in normal times",
+      "h": "The five kinds, in normal times",
       "blocks": [
         {
           "p": "These are the FCC’s rules in normal times. The FCC page each one comes from is named in brackets."
@@ -156,6 +161,17 @@
         },
         {
           "warn": "In normal times, without a ham licence don’t transmit on a ham radio unless a licensed operator is at the controls supervising you (section 97.115, above). To call for help, use FRS, CB channel 9, or a GMRS licensee’s radio with their permission. The ham emergency rules speak of “an amateur station” and “a station”; they do not say whether a person without a licence may use a ham radio in distress (this app’s caution and reading)."
+        },
+        {
+          "p": "When you call for help, say where you are, plainly: the ham rule above speaks of a station in distress making known “its condition and location”, and the MEDEVAC 9-line starts with the location. Radio discipline’s rule against saying where anyone is does not apply then (this app’s rule)."
+        },
+        {
+          "link": "s:surv-comms-discipline",
+          "label": "Radio discipline"
+        },
+        {
+          "link": "r:9line",
+          "label": "MEDEVAC 9-line"
         }
       ]
     },
@@ -169,7 +185,7 @@
             "A household that wants more power or a repeater: one adult gets a GMRS licence, which covers the relatives the rule lists, not friends (eCFR, section 95.1705). The power on each channel is in A channel plan for handhelds.",
             "Anyone who wants to reach farther and learn more: a ham licence, one person at a time (FCC, Amateur Radio Service).",
             "Each household: a weather radio for news from outside, receive only (News from outside).",
-            "Radios for texting and positions without a licence are covered in Meshtastic radios: strengths and limits."
+            "Meshtastic radios, for texting and positions, are covered in Meshtastic radios: strengths and limits."
           ]
         },
         {
@@ -235,6 +251,10 @@
     {
       "name": "ARRL, Getting Your Technician License (arrl.org, undated)",
       "used": "Technician holders use small (2 meter) handheld radios to keep in touch with other hams in their area"
+    },
+    {
+      "name": "Field Kit’s Emergency tab, Reports (this app) and Radio discipline (a topic in this app)",
+      "used": "Line 1 of the MEDEVAC 9-line is the location of the pickup site; the rule never to say where anyone is on an open channel, and its exception for calling for help"
     }
   ],
   "reviewed": "2026-12-15"

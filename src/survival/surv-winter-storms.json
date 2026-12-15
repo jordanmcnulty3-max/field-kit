@@ -119,6 +119,10 @@
           ]
         },
         {
+          "link": "s:surv-comms-news",
+          "label": "News from outside"
+        },
+        {
           "link": "c:home-heat-kit",
           "label": "Home heat kit"
         },

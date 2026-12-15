@@ -180,7 +180,7 @@
         },
         {
           "list": [
-            "Eight more frequencies, 467.5500 to 467.7250 MHz, are GMRS only (FCC, Family Radio Service). Handhelds may use them only through a repeater or for brief tests (eCFR, section 95.1763). Who needs a licence is in Handheld radios.",
+            "Eight more frequencies, 467.5500 to 467.7250 MHz, are GMRS only (FCC, Family Radio Service). GMRS licensees’ handhelds may use them only through a repeater or for brief tests (eCFR, section 95.1763). Who needs a licence is in Handheld radios.",
             "GMRS power limits: handhelds up to 5 watts on channels 1 to 7 and 0.5 watt on channels 8 to 14 (effective radiated power). On channels 15 to 22 and the eight GMRS-only frequencies the rule sets up to 50 watts transmitter output for mobile, repeater and base stations, and names no separate figure for handhelds (eCFR, section 95.1767)."
           ]
         }

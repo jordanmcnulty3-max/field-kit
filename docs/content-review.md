@@ -9606,3 +9606,45 @@ One figure, drawn from the checked text only; no source opened. Every drawn text
   or bags", and "this app gives no figures or instructions for them". A drawing of a wrapped radio or a closed bag would show a
   method the text does not give, and without one the remaining parts (a battery beside a radio, an unplugged charger) say no more
   than the list does and are not recognisable as EMP protection without the caption.
+
+# Comms pack (v7.13): final fix wave
+
+Fixes from the whole-pack read and the final drive (2026-12-15); the calls are in `docs/v7.13-rulings.md`, "Task 8 fix wave".
+
+## Source re-opened
+
+- NPS-TRIP: National Park Service, Trip Plan (last updated July 10, 2023): https://www.nps.gov/articles/gtgtripplan.htm, found with
+  the built-in search and fetched as the search returned it; title and date checked. Trusted Contact steps, word for word: "If they
+  do not return from their activity by the expected date and time noted in their Trip Plan:"; "Try contacting the Visitor using the
+  contact number listed in their Trip Plan"; "If you do not hear from them, contact authorities and share with them the information
+  from the Visitor's Trip Plan". The plan holds "travel details, expected return date and time, and activity details"; "The more
+  details you provide the more help Search and Rescue authorities will have." The page names no 911, park or list of clothing or gear.
+  No other source was opened in this round.
+
+## Item by item
+
+- Group plan, Do first 2 and "goes silent" step 6: report them missing to emergency services or search and rescue if any phone works:
+  NPS-TRIP ("contact authorities", "Search and Rescue authorities"). Where they were going, when due back, what they were doing: the
+  plan's "travel details, expected return date and time, and activity details". "Where and when they were last heard from" is the
+  last of the travel details the group holds. No 911, no dial control. The step order (report, then look) is the app's.
+- Radio discipline and Handheld radios, the emergency exception: this app's rule (D265), resting on § 97.405 as quoted in Handheld
+  radios ("make known its condition and location") and Field Kit's MEDEVAC 9-line, line 1 "Location of the pickup site (grid
+  coordinates)" (`src/reports.js`).
+- News from outside, Do first: Ready.gov via Get ready for fallout and this page ("keeps working when other ways of getting news
+  fail"); FEMA IPAWS (EAS alerts on AM and FM, on this page); FEMA-PG3 p. 43 ("AM/FM radio is best, but television, cellphone, or
+  internet options are viable, if available", recorded for Batch C, now also a source of this page); NWS NOAA Weather Radio ("from the
+  nearest National Weather Service office, 24 hours a day, 7 days a week"); NWS NWR Reception (window facing the station, upper floor).
+  Car radio: this app's suggestion (D266); the garage line quoted word for word from Carbon monoxide and burning fuel indoors ("never
+  run a car in an attached garage, even with the garage door open (CDC, CPSC)"). "Any weather station you can hear will do for
+  listening": this app's reading of Using NWR SAME (D266).
+- Handheld radios, Do first: FRS for a family with no licence and the same model (FCC FRS; this app's advice, D237); over FRS power or
+  on the GMRS-only frequencies is a GMRS radio needing a licence (FCC FRS, as in the FRS section); calling for help (the page's
+  emergency section and its warn).
+- Hub: region, firmware and name before the private channel, the order Radio set-up gives ("region, firmware, name, then the private
+  channel, then a node list reset"). The PACE Do first: CISA-PACE (the same device and cellular data).
+- Radio set-up: the private-primary line (Field Kit, `src/mesh.js` and the v7.11 rule); "Replace copies it to the others" (Android
+  Messages & Channels: Replace applies the LoRa settings, as in the next item on the page); the names caution from Radio discipline.
+- Unit order in source lines: conversions only (65 m about 213 feet; 90 m 295 feet; 55 cm 22 inches; 100 m about 330 feet; 1 to 2 m
+  about 3 to 6 feet; 40 to 400 km about 25 to 250 miles, as the EMP page already gives it). No figure changed.
+- Comms card: Copy leaves out warned fields (`cardWarning`, the same check as the warning under each field); the standing line is
+  "Never type a channel key, channel name or password here."

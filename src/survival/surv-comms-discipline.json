@@ -9,7 +9,7 @@
     "transmission security",
     "radio silence"
   ],
-  "summary": "Radio signals can be intercepted, and a signal can show roughly where it was sent from. Transmit only when you need to, keep it short, use the lowest power that works, and never say where anyone is or what the group plans on a channel outsiders can hear. On the factory settings a Meshtastic radio shares its position with anyone in range.",
+  "summary": "Radio signals can be intercepted, and a signal can show roughly where it was sent from. Transmit only when you need to, keep it short, use the lowest power that works, and never say where anyone is or what the group plans on a channel outsiders can hear, except when you call for help. On the factory settings a Meshtastic radio shares its position with anyone in range.",
   "sections": [
     {
       "h": "Why it matters",
@@ -60,7 +60,10 @@
           ]
         },
         {
-          "p": "Positions travel only on the group’s private Meshtastic channel; meeting points are agreed face to face or on paper (this app’s rule)."
+          "p": "Except when you call for help in an emergency: then say where you are, plainly. Handheld radios quotes the ham rule that lets a station in distress “make known its condition and location”, and the MEDEVAC 9-line starts with the location (this app’s rule)."
+        },
+        {
+          "p": "Over the radio, positions travel only on the group’s private Meshtastic channel; meeting points are agreed face to face or on paper (this app’s rule)."
         },
         {
           "link": "s:surv-comms-channel-plan",
@@ -69,6 +72,10 @@
         {
           "link": "s:surv-comms-handhelds",
           "label": "Handheld radios: FRS, GMRS, MURS, CB and ham"
+        },
+        {
+          "link": "r:9line",
+          "label": "MEDEVAC 9-line"
         }
       ]
     },
@@ -130,7 +137,7 @@
       "used": "“Listen much, transmit little.”; keep transmissions to a minimum; minimum power conserves batteries"
     },
     {
-      "name": "Meshtastic (docs version 2.8): Encryption; Known Limitations of Meshtastic’s Encryption; Configuration Tips; Position Configuration; Channel Configuration; Android app, Settings — Radio & User as opened for the Meshtastic topics in this app, checked against firmware 2.7.26 (stable) and 2.8, the Android app 2.8.5 and the iPhone app 2.7.30",
+      "name": "Meshtastic (docs version 2.8): Encryption; Known Limitations of Meshtastic’s Encryption; Configuration Tips; Position Configuration; Channel Configuration; Android app, Settings — Radio & User as used for the Meshtastic topics in this app, checked against firmware 2.7.26 (stable) and 2.8, the Android app 2.8.5 and the iPhone app 2.7.30",
       "used": "Default primary key published and readable by anyone; unchanged default channel shares location with all nodes in range; smart broadcast on by default; header never encrypted; message length not hidden; the long name is broadcast; public MQTT may publish the locations of all nodes; MQTT uplink and downlink off by default; position precision set per channel"
     },
     {
@@ -139,7 +146,11 @@
     },
     {
       "name": "Signal for rescue, A channel plan for handhelds, Handheld radios: FRS, GMRS, MURS, CB and ham, Talking on the radio (topics in this app)",
-      "used": "The hostile-situation sentence, quoted word for word; no FRS, GMRS or CB channel belongs to anyone; anyone on the same channel can hear you, whatever privacy code they use (eCFR and Garmin, as given there)"
+      "used": "The hostile-situation sentence, quoted word for word; no FRS, GMRS or CB channel belongs to anyone; anyone on the same channel can hear you, whatever privacy code they use (eCFR and Garmin, as given there); a station in distress may make known its condition and location (eCFR, section 97.405, quoted in Handheld radios)"
+    },
+    {
+      "name": "Field Kit’s Emergency tab, Reports (this app)",
+      "used": "Line 1 of the MEDEVAC 9-line is the location of the pickup site"
     }
   ],
   "reviewed": "2026-12-15",

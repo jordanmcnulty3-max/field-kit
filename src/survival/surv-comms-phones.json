@@ -9,7 +9,9 @@
     "wea",
     "phone battery",
     "busy network",
-    "offline maps"
+    "offline maps",
+    "no signal",
+    "no service"
   ],
   "summary": "Text rather than call: a text may get through when a call will not. Limit calls and don’t keep redialing. Charge everything while you can and use power-saving modes, but turn the phone back on at check-in times. Wireless Emergency Alerts are free and need no sign-up, but only reach a phone that is on, out of airplane mode and near a working tower. Save maps for offline use before you need them.",
   "sections": [
@@ -63,7 +65,7 @@
             "Lower the screen brightness, use airplane mode and close apps you aren’t using (US Department of Energy, as given in Radio batteries and charging).",
             "A phone that is switched off or in airplane mode gets no alerts (FCC). Turn it back on, or take it out of airplane mode, at each check-in time, and keep the battery or hand-crank radio for alerts in between (this app’s suggestion).",
             "If the phone runs a Meshtastic radio, check Bluetooth is still on after airplane mode (Radio batteries and charging).",
-            "Charge from a car only as Radio batteries and charging says, and read Carbon monoxide first."
+            "Charge from a car only as Radio batteries and charging says, and read Carbon monoxide and burning fuel indoors first."
           ]
         },
         {

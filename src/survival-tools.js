@@ -243,7 +243,7 @@
         '<p class="cc-warn" id="' + id + 'Warn" role="status"></p></div>';
     };
     el.innerHTML = '<p class="cc-help">Write down how the group reaches each other. Keep a paper copy too.</p>' +
-      '<p class="sv-warn cc-never">Never type a channel key or password here.</p>' +
+      '<p class="sv-warn cc-never">Never type a channel key, channel name or password here.</p>' +
       '<p class="dl-err cc-save" role="status"></p>' +
       '<fieldset class="sv-group cc-group"><legend>Ways to reach the group</legend>' + CC_FIELDS.slice(0, 4).map(one).join('') + '</fieldset>' +
       CC_FIELDS.slice(4).map(one).join('') +
@@ -289,13 +289,18 @@
     };
     addEventListener('storage', onStorage);
     el.querySelector('.cc-copy').addEventListener('click', async () => {
-      const lines = CC_FIELDS.map(([k, label]) => [label, input(k).value.trim()]).filter(([, v]) => v).map(([label, v]) => label + ': ' + v);
+      /* A field whose text is warned (a key or a share link) is left out: the copy is made to be sent on, and neither may be.
+         A value's later lines are indented two spaces, so they don't read as fields of their own. */
+      const filled = CC_FIELDS.map(([k, label]) => [label, input(k).value.trim()]).filter(([, v]) => v);
+      const kept = filled.filter(([, v]) => !cardWarning(v)), dropped = filled.length - kept.length;
+      const lines = kept.map(([label, v]) => label + ': ' + v.split('\n').map((l, i) => i && l ? '  ' + l : l).join('\n'));
+      const left = dropped ? 'Left out ' + dropped + (dropped === 1 ? ' field that looks' : ' fields that look') + ' like a channel key or share link.' : '';
       out.hidden = true; out.textContent = '';
-      if (!lines.length) { copied.textContent = 'The card is empty, so nothing was copied.'; return; }
+      if (!lines.length) { copied.textContent = left ? 'Nothing was copied. ' + left : 'The card is empty, so nothing was copied.'; return; }
       const text = ['Comms card', ...lines].join('\n');
-      try { await navigator.clipboard.writeText(text); copied.textContent = 'Copied'; }
+      try { await navigator.clipboard.writeText(text); copied.textContent = left ? 'Copied. ' + left : 'Copied'; }
       catch {   // no clipboard here, or it was refused: the text is shown to copy by hand
-        copied.textContent = 'Couldn’t copy. Press and hold the text below to select it, then copy it.';
+        copied.textContent = 'Couldn’t copy. Press and hold the text below to select it, then copy it.' + (left ? ' ' + left : '');
         out.textContent = text; out.hidden = false;
         keepInView(out);
       }

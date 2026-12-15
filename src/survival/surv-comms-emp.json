@@ -45,7 +45,7 @@
           ]
         },
         {
-          "warn": "No source opened promises that any device will survive an EMP, shielded or not. Plan as if phones and radios may fail: keep the plan on paper and agree meeting points (this app’s caution)."
+          "warn": "No source Field Kit has checked promises that any device will survive an EMP, shielded or not. Plan as if phones and radios may fail: keep the plan on paper and agree meeting points (this app’s caution)."
         },
         {
           "link": "s:surv-comms-group-plan",
@@ -77,7 +77,7 @@
           ]
         },
         {
-          "p": "The copy of CISA’s guide opened stops just as it starts to say how to use the foil or bags, and no other source opened says how to make or test a Faraday container, or how well foil works, so this app gives no figures or instructions for them."
+          "p": "Field Kit has no checked source on how to make or test a Faraday container, or how well foil works, so it gives no figures or instructions."
         },
         {
           "list": [
@@ -150,7 +150,7 @@
     },
     {
       "name": "Report of the Commission to Assess the Threat to the United States from Electromagnetic Pulse (EMP) Attack, Volume 1: Executive Report (2004), pages 4, 16, 28 and 37",
-      "used": "High-altitude EMP from a warhead detonated at about 40 to 400 kilometers; not reported in the scientific literature to have direct effects on people at the levels of interest; very little research on protection and recovery for more than a decade; radios connected to antennas or long conductors subject to substantial damage, those not connected likely to be operable; temporary and in some cases unrecoverable engine shutdown in cars and trucks"
+      "used": "High-altitude EMP from a warhead detonated at about 25 to 250 miles (40 to 400 km) up; not reported in the scientific literature to have direct effects on people at the levels of interest; very little research on protection and recovery for more than a decade; radios connected to antennas or long conductors subject to substantial damage, those not connected likely to be operable; temporary and in some cases unrecoverable engine shutdown in cars and trucks"
     },
     {
       "name": "Report of the Commission to Assess the Threat to the United States from Electromagnetic Pulse (EMP) Attack: Critical National Infrastructures (April 2008), Preface and chapter 1",

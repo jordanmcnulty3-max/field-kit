@@ -12,7 +12,7 @@ from .test_survival_topic import XSS, wait_hash
 CC = '#/survival/tool/commscard'
 KEY = 'fk.commsCard'
 HELP = 'Write down how the group reaches each other. Keep a paper copy too.'
-NEVER = 'Never type a channel key or password here.'
+NEVER = 'Never type a channel key, channel name or password here.'
 WARN = 'This looks like a channel key. Don’t keep keys here.'
 LINK_WARN = 'This is a channel share link. It holds the key. Don’t keep it here.'
 # (stored field name, visible label), in the order the card shows and copies them
@@ -196,8 +196,9 @@ def test_a_channel_share_link_warns_that_it_holds_the_key(page, app_url, text):
 
 def test_the_meshtastic_channel_name_field_is_gone_and_a_stored_one_is_dropped(page, app_url):
     boot(page, app_url, raw={KEY: json.dumps({'primary': 'Radio', 'meshChannel': 'GrpNet'})})
-    text = page.inner_text('#survPage')
+    text = page.inner_text('#survPage').replace(NEVER, '')   # the standing line names the channel name only to say never type it
     assert 'channel name' not in text.lower() and 'GrpNet' not in text
+    assert page.locator('#survPage .cc-never').inner_text() == NEVER
     assert page.locator('#survPage input, #survPage textarea').count() == len(FIELDS) == 9
     field(page, 'Notes').fill('n')
     assert 'meshChannel' not in stored(page) and stored(page)['primary'] == 'Radio'
@@ -303,7 +304,61 @@ def test_copy_puts_the_card_as_plain_text_on_the_clipboard(page, app_url):
     field(page, 'Notes').fill('Line one\nLine two')
     page.locator('#survPage').get_by_role('button', name='Copy', exact=True).click()
     expect(page.locator('#survPage .cc-copied')).to_have_text('Copied')
-    assert page.evaluate('window.__copied') == 'Comms card\nPrimary: Radio, main channel\nEmergency: Whistle, three blasts\nNotes: Line one\nLine two'
+    # a value's later lines are indented, so they don't read as fields of their own
+    assert page.evaluate('window.__copied') == 'Comms card\nPrimary: Radio, main channel\nEmergency: Whistle, three blasts\nNotes: Line one\n  Line two'
+
+
+def test_copy_indents_every_later_line_of_a_multi_line_field(page, app_url):
+    boot(page, app_url, init=CLIP_OK)
+    field(page, 'Handheld channels').fill('Main 3\nBackup 17\n\nHelp 9')
+    field(page, 'Check-in times').fill('8 am')
+    page.locator('#survPage').get_by_role('button', name='Copy', exact=True).click()
+    expect(page.locator('#survPage .cc-copied')).to_have_text('Copied')
+    assert page.evaluate('window.__copied') == 'Comms card\nHandheld channels: Main 3\n  Backup 17\n\n  Help 9\nCheck-in times: 8 am'
+
+
+LEFT_OUT_1 = 'Left out 1 field that looks like a channel key or share link.'
+LEFT_OUT_2 = 'Left out 2 fields that look like a channel key or share link.'
+
+
+def test_copy_leaves_out_a_warned_field_and_says_so(page, app_url):
+    boot(page, app_url, init=CLIP_OK)
+    field(page, 'Primary').fill('Phones: text first')
+    field(page, 'Notes').fill('Our channel: https://meshtastic.org/e/#' + FRAG16)
+    page.locator('#survPage').get_by_role('button', name='Copy', exact=True).click()
+    expect(page.locator('#survPage .cc-copied')).to_have_text('Copied. ' + LEFT_OUT_1)
+    assert page.evaluate('window.__copied') == 'Comms card\nPrimary: Phones: text first'
+    assert stored(page)['notes'].startswith('Our channel:')   # still kept on the card: warn, never block
+
+
+def test_copy_leaves_out_every_warned_field_key_or_link(page, app_url):
+    boot(page, app_url, init=CLIP_OK)
+    field(page, 'Alternate').fill('psk=' + K16)
+    field(page, 'Meeting points').fill('The old barn')
+    field(page, 'Notes').fill('https://meshtastic.org/e/#' + FRAG32)
+    page.locator('#survPage').get_by_role('button', name='Copy', exact=True).click()
+    expect(page.locator('#survPage .cc-copied')).to_have_text('Copied. ' + LEFT_OUT_2)
+    copied = page.evaluate('window.__copied')
+    assert copied == 'Comms card\nMeeting points: The old barn'
+    assert K16 not in copied and 'meshtastic.org/e/' not in copied
+
+
+def test_copy_with_only_warned_fields_copies_nothing_and_says_so(page, app_url):
+    boot(page, app_url, init=CLIP_OK)
+    field(page, 'Notes').fill(K32)
+    page.locator('#survPage').get_by_role('button', name='Copy', exact=True).click()
+    expect(page.locator('#survPage .cc-copied')).to_have_text('Nothing was copied. ' + LEFT_OUT_1)
+    assert page.evaluate('window.__copied') is None
+
+
+def test_copy_that_fails_leaves_out_warned_fields_from_the_text_shown(page, app_url):
+    boot(page, app_url, init=CLIP_REFUSED)
+    field(page, 'Primary').fill('Radio')
+    field(page, 'Notes').fill(HEX16)
+    page.locator('#survPage').get_by_role('button', name='Copy', exact=True).click()
+    expect(page.locator('#survPage .cc-copied')).to_contain_text('Couldn’t copy')
+    expect(page.locator('#survPage .cc-copied')).to_contain_text(LEFT_OUT_1)
+    assert page.locator('#survPage .cc-out').inner_text() == 'Comms card\nPrimary: Radio'
 
 
 def test_copy_sends_nothing_anywhere_else(page, app_url):

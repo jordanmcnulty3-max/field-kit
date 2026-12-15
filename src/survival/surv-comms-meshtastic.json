@@ -1,0 +1,167 @@
+{
+  "id": "surv-comms-meshtastic",
+  "title": "What a Meshtastic radio can and can’t do",
+  "category": "comms",
+  "keywords": [
+    "meshtastic",
+    "mesh radio",
+    "lora",
+    "lora radio",
+    "thinknode",
+    "mesh network",
+    "text without cell service",
+    "off grid texting",
+    "radio link",
+    "hops"
+  ],
+  "summary": "A Meshtastic radio sends short text messages and positions from radio to radio, with no cell service or internet. Each radio repeats what it hears, 3 hops unless changed. Meshtastic’s own pages speak of a few miles (several kilometers); terrain sets the limit. Only the message is encrypted, and only a private key keeps it private: on the factory settings anyone can read it. Field Kit uses a radio only when its primary channel has a private key.",
+  "sections": [
+    {
+      "h": "What it is",
+      "blocks": [
+        {
+          "p": "Meshtastic carries text messages and position reports across a wireless mesh of radios, with no internet or cell service (Meshtastic, Overview). Each person carries a small radio and connects a phone to it, most often by Bluetooth (Overview; Meshtastic, Android app)."
+        },
+        {
+          "p": "A message reaches a distant radio by being repeated from radio to radio along the way (Overview). Each repeat is a hop. A radio sends with a hop limit of 3 unless it is changed, and the most is 7 (Meshtastic, LoRa configuration). A radio that gets a message with no hops left does not repeat it (Overview)."
+        },
+        {
+          "p": "The ThinkNode M1, a radio the group has looked at, has a 1200 mAh battery, built-in GPS and a small e-ink screen (Meshtastic, ThinkNode series)."
+        }
+      ]
+    },
+    {
+      "h": "What it can do",
+      "blocks": [
+        {
+          "list": [
+            "Send short text messages to everyone on the group’s channel, and direct messages to one radio (Meshtastic, iPhone app guide).",
+            "Share each radio’s position, so the group can see where everyone’s radio is (Overview: position reports).",
+            "Work with no phone network at all: the radios reach each other directly or through other radios (Overview).",
+            "Hold up to eight channels (Overview). The group needs one: its own private primary channel."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "What it can’t do",
+      "blocks": [
+        {
+          "list": [
+            "Voice: it carries text messages and position reports (Overview), not speech.",
+            "A fixed range: terrain is the number one limit (Meshtastic, Site Planner introduction). What to expect, and what it takes to go farther, is in Range and repeaters.",
+            "Store and forward a marker: radios do not store markers shared from Field Kit. A teammate whose radio was off or out of range when one went out does not get it until someone uses Send again (Field Kit).",
+            "Hide that you are sending: only the message itself is encrypted. The packet header is never encrypted (Meshtastic, Encryption), and anyone can see how long each message is (Meshtastic, Known limitations of encryption).",
+            "Keep anything private on the factory settings: the default primary channel uses a published key, and anything sent with it can be read by anyone (Encryption). Left unchanged, your location is shared with every radio in range on the default channel (Meshtastic, Configuration tips)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-range",
+          "label": "Range and repeaters"
+        }
+      ]
+    },
+    {
+      "h": "What the encryption covers",
+      "blocks": [
+        {
+          "list": [
+            "On a channel with a private key, the message is encrypted: a 16-byte key gives AES-128 and a 32-byte key AES-256 (Encryption). Any radio holding the key can read it (Overview).",
+            "The packet header is never encrypted (Encryption), and message length is not hidden (Known limitations).",
+            "Anyone holding the channel key can send as any other member of the channel: treat the sender of a channel message as a claim, not a proof (Encryption, Known limitations).",
+            "There is no forward secrecy: anything sent on a channel can be read later by anyone who gets the key (Encryption). Change the channel key from time to time, and don’t put the private channel on a radio left unattended (Encryption).",
+            "Positions can be sent exact, approximate or not at all, set for each channel (Meshtastic, Channel configuration). On a channel with a public key the firmware limits precision to about 2,392 feet (729 m) (Channel configuration)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-private-channel",
+          "label": "Set up the private channel and share it by QR"
+        }
+      ]
+    },
+    {
+      "h": "Android, iPhone and one app at a time",
+      "blocks": [
+        {
+          "list": [
+            "Android and iPhone both have the official Meshtastic app, and channels are set up there (Meshtastic, Android and iPhone app guides).",
+            "Field Kit’s radio link works only in Chrome on Android. On iPhone, Safari cannot reach a Bluetooth radio, so iPhone users use the Meshtastic app, which still shares with the group (Field Kit).",
+            "One app per radio at a time. While the Meshtastic app holds the radio, Field Kit can’t connect, and says: “Couldn’t connect. If the Meshtastic app is open, close it and try again.” (Field Kit)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "How Field Kit fits",
+      "blocks": [
+        {
+          "p": "Field Kit can connect to a radio itself, behind the “Radio link (testing)” switch in Settings, which is off unless you turn it on. It then shows teammates’ radios on the map and shares the markers you choose, as Meshtastic waypoints that the Meshtastic app also shows. It does not send texts and does not change any radio setting (Field Kit)."
+        },
+        {
+          "warn": "Field Kit sends nothing and shows nothing from the radio unless the radio’s primary channel (channel 0, the first) has a private key. A factory-fresh radio, the default key in any form, and an empty or one-byte key all count as public. A public primary channel with a private second channel is refused too: make the primary channel itself private (Field Kit)."
+        },
+        {
+          "link": "s:surv-comms-private-channel",
+          "label": "Set up the private channel and share it by QR"
+        },
+        {
+          "link": "s:surv-comms-radio-setup",
+          "label": "Radio set-up and housekeeping"
+        },
+        {
+          "link": "s:surv-comms-power",
+          "label": "Keeping radios powered"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Meshtastic, Overview (docs version 2.8, undated)",
+      "used": "Text messages and position reports across a mesh, no internet or cellular service; phones connect over Bluetooth, Wi-Fi, Ethernet or serial; messages repeated node to node; hops; hop limit 0 is not repeated; several kilometers; up to eight channels; broadcasts encrypted with the channel key, any node holding the key can read them; only the application message is encrypted"
+    },
+    {
+      "name": "Meshtastic, LoRa Configuration (docs version 2.8, undated)",
+      "used": "Max hops default 3, no more than 7"
+    },
+    {
+      "name": "Meshtastic, Encryption (docs version 2.8, undated)",
+      "used": "Payload encrypted, header never encrypted; 16-byte key AES-128, 32-byte AES-256; default primary key published and readable by anyone; no forward secrecy; unsigned channel sender is a claim, not a proof; no private channels on unattended nodes; change channel keys from time to time"
+    },
+    {
+      "name": "Meshtastic, Known Limitations of Meshtastic’s Encryption (docs version 2.8, undated)",
+      "used": "Anyone with the channel key can send as another user; message length not hidden"
+    },
+    {
+      "name": "Meshtastic, Configuration Tips (docs version 2.8, undated)",
+      "used": "An unchanged default channel shares your location with all nodes in range on the default channel"
+    },
+    {
+      "name": "Meshtastic, Channel Configuration (docs version 2.8, undated)",
+      "used": "Position precision per channel, 0 never sent, 32 full precision; public-key channels limited to 15 bits (729 m, 2392 feet)"
+    },
+    {
+      "name": "Meshtastic Site Planner introduction (Meshtastic blog, January 17, 2025)",
+      "used": "Terrain is the number one limitation for Meshtastic signals"
+    },
+    {
+      "name": "Meshtastic, ThinkNode Series (docs version 2.8, undated)",
+      "used": "ThinkNode M1: nRF52840, 1200 mAh battery, built-in GPS, 1.54 inch e-ink display"
+    },
+    {
+      "name": "Meshtastic, Apple app guides: Getting Started; Messages & Channels (docs version 2.8, undated); Android app guides: Messages & Channels; Connections (docs version 2.8, undated)",
+      "used": "Direct messages readable only by sender and recipient; channels set up in the app; Bluetooth Low Energy the default and most common connection on Android (Connections)"
+    },
+    {
+      "name": "Field Kit’s own radio link (this app, from version 7.11)",
+      "used": "The Radio link (testing) switch in Settings, off unless turned on; Android Chrome only, iPhone users use the Meshtastic app; nothing sent or shown unless the primary channel (channel 0) has a private key; the factory default key in any form, an empty or one-byte key and a public primary with a private second channel are refused; “Channel: private” on the Radio sheet; “Couldn’t connect. If the Meshtastic app is open, close it and try again.”; markers shared as Meshtastic waypoints and not stored by radios; radios heard only through the internet are never teammates; stale node list"
+    },
+    {
+      "name": "Meshtastic release notes: firmware releases list (github.com/meshtastic/firmware and api.meshtastic.org), Android app releases (github.com/meshtastic/Meshtastic-Android), iPhone app App Store listing; checked 2026-12-15",
+      "used": "Versions checked against: firmware 2.7.26 (newest stable, labelled Beta) and 2.8.3 (newest alpha); Android app 2.8.5 (Latest, November 27); iPhone app 2.7.30 (needs iOS 17.5 or later; recommends Long Turbo for US radios)"
+    }
+  ],
+  "reviewed": "2026-12-15",
+  "asOf": "2026-12-15",
+  "draft": true
+}

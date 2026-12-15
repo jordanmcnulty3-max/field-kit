@@ -1,0 +1,155 @@
+{
+  "id": "surv-comms-power",
+  "title": "Keeping radios powered",
+  "category": "comms",
+  "keywords": [
+    "radio battery",
+    "meshtastic battery",
+    "charge radio",
+    "charging radio",
+    "power bank",
+    "power saving",
+    "battery saving",
+    "radio in cold"
+  ],
+  "summary": "Charge radios and phones whenever you have power, and keep a power bank and the right cable with each radio. The ThinkNode M1 has a 1200 mAh battery and charges by USB-C; its maker gives no battery life you can plan on, so time your own. Its manual rates it from 14°F to 122°F (-10 to 50°C): keep it inside your coat when colder. Power Saving is for a fixed relay, not a radio you carry. Run generators and cars only as their own pages say.",
+  "sections": [
+    {
+      "h": "Charge and carry",
+      "blocks": [
+        {
+          "list": [
+            "Keep spare batteries and a car charger for your phone (US Department of Energy).",
+            "Keep a power bank and the radio’s own charging cable with each radio (this app’s advice).",
+            "The ThinkNode M1 charges through its USB-C port at 5 V, 1 A, and its red light flashes while it charges. Its manual warns against an unsuitable power supply (ThinkNode M1 user manual).",
+            "Save phone battery: lower the screen brightness, use airplane mode and close apps you aren’t using (US Department of Energy). If the phone has to stay connected to the radio, check Bluetooth is still on after airplane mode (this app’s caution).",
+            "A radio keeps working on the mesh when the phone disconnects; it just stops passing messages to the app (Meshtastic, iPhone app)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Charging from a car",
+      "blocks": [
+        {
+          "p": "Keep the car in a well-ventilated place, and take it out of the garage before charging, once any danger has passed (US Department of Energy). Read Carbon monoxide before you run any engine to charge."
+        },
+        {
+          "link": "s:surv-carbon-monoxide",
+          "label": "Carbon monoxide and burning fuel indoors"
+        }
+      ]
+    },
+    {
+      "h": "Battery life",
+      "blocks": [
+        {
+          "list": [
+            "The ThinkNode M1 has a 1200 mAh battery (Meshtastic, ThinkNode series). Its manual lists battery life from 6 hours to 100 hours without saying under what conditions (ThinkNode M1 user manual).",
+            "No Meshtastic page opened gives battery life figures (Meshtastic, Power configuration).",
+            "Time your own: charge a radio full, use it as the group would, and note how long it lasts (this app’s advice)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Battery-saving settings",
+      "blocks": [
+        {
+          "p": "Power Saving turns off Bluetooth, serial, Wi-Fi and the screen to save power, and suits radios on low-current sources like solar panels. With it on, wake the radio with its button to change settings (Meshtastic, Power configuration)."
+        },
+        {
+          "warn": "With Power Saving on, the radio’s Bluetooth is off, so no phone and no Field Kit can reach it. Use it on a fixed relay, not on a radio you carry (this app’s caution)."
+        },
+        {
+          "list": [
+            "Some settings depend on the chip: light sleep is for ESP32 radios and does nothing on nRF52 radios such as the ThinkNode M1 (Power configuration, ThinkNode series).",
+            "Where: Android, Settings, Device configuration, Power. iPhone, Settings, Radio Configuration, Power (Meshtastic apps).",
+            "ThinkNode M1: hold any button 5 seconds to put it to sleep, and press any button to wake it. Turn the rotary switch counter-clockwise to switch it off (ThinkNode M1 user manual)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Cold and damp",
+      "blocks": [
+        {
+          "list": [
+            "The ThinkNode M1’s manual rates it for use from 14°F to 122°F (-10 to 50°C), and for storage from -4°F to 140°F (-20 to 60°C) (ThinkNode M1 user manual).",
+            "When it is colder than 14°F (-10°C), carry the radio inside your coat (this app’s caution).",
+            "Keep it out of damp and hot places. Don’t use it after it has been under water, and stop using it if it is damaged or the battery swells (ThinkNode M1 user manual)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Solar",
+      "blocks": [
+        {
+          "p": "Meshtastic suggests Power Saving for radios on solar panels (Power configuration). No source opened gives a panel or battery size for a radio, or how well solar charges in a Central New York winter, so this app gives none."
+        },
+        {
+          "link": "s:surv-comms-range",
+          "label": "Range and repeaters"
+        }
+      ]
+    },
+    {
+      "h": "Generators and fuel",
+      "blocks": [
+        {
+          "p": "If you run a generator to charge radios and phones, follow these pages."
+        },
+        {
+          "link": "s:surv-generators",
+          "label": "Generators"
+        },
+        {
+          "link": "s:surv-carbon-monoxide",
+          "label": "Carbon monoxide and burning fuel indoors"
+        },
+        {
+          "link": "s:surv-store-fuel",
+          "label": "Store fuel safely"
+        },
+        {
+          "link": "s:surv-comms-meshtastic",
+          "label": "What a Meshtastic radio can and can’t do"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "US Department of Energy, Keeping Mobile Devices Charged (September 16, 2019)",
+      "used": "Spare batteries and a car charger for your phone; car in a well-ventilated place; remove the car from the garage before charging, once danger has passed; reduce brightness, airplane mode, close apps"
+    },
+    {
+      "name": "Elecrow, ThinkNode M1 User Manual (undated; shows firmware 2.7.26)",
+      "used": "1200 mAh; battery life 100 hours maximum, 6 hours minimum, no conditions given; 5 V/1 A through Type-C; red light flashes while charging; unsuitable power supply; operating -10 to 50 °C, storage -20 to 60 °C; avoid damp or high-temperature areas; not after submersion; stop if damaged or swollen; rotary switch counter-clockwise to power off; hold any button 5 seconds to sleep, any button wakes"
+    },
+    {
+      "name": "Meshtastic, ThinkNode Series (docs version 2.8, undated)",
+      "used": "ThinkNode M1: nRF52840, 1200 mAh rechargeable battery, USB-C"
+    },
+    {
+      "name": "Meshtastic, Power Configuration (docs version 2.8, undated)",
+      "used": "Power Saving disables Bluetooth, serial, Wi-Fi and the screen, beneficial for low-current sources like solar panels; wake with the user button; light sleep ESP32 only, no effect on nRF52 or RP2040; no battery life figures"
+    },
+    {
+      "name": "Meshtastic, Android app guide: Settings — Radio & User; iPhone app guides: Settings; Bluetooth Device Connection (docs version 2.8, undated)",
+      "used": "Settings, Device configuration, Power (Android); Settings, Radio Configuration, Power (iPhone); the radio continues operating on the mesh after a disconnect, it just stops syncing with the app"
+    },
+    {
+      "name": "Generators; Carbon monoxide and burning fuel indoors; Store fuel safely (other topics in this app)",
+      "used": "Generator, engine and fuel safety, linked rather than restated"
+    },
+    {
+      "name": "Meshtastic release notes: firmware releases list (github.com/meshtastic/firmware and api.meshtastic.org), Android app releases (github.com/meshtastic/Meshtastic-Android), iPhone app App Store listing; checked 2026-12-15",
+      "used": "Versions checked against: firmware 2.7.26 (newest stable, labelled Beta) and 2.8.3 (newest alpha); Android app 2.8.5 (Latest, November 27); iPhone app 2.7.30 (needs iOS 17.5 or later; recommends Long Turbo for US radios)"
+    }
+  ],
+  "reviewed": "2026-12-15",
+  "asOf": "2026-12-15",
+  "draft": true
+}

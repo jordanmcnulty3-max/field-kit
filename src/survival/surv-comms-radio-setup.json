@@ -1,0 +1,223 @@
+{
+  "id": "surv-comms-radio-setup",
+  "title": "Radio set-up and housekeeping",
+  "category": "comms",
+  "keywords": [
+    "meshtastic setup",
+    "radio setup",
+    "set region",
+    "us region",
+    "firmware update",
+    "update firmware",
+    "node list",
+    "reset node list",
+    "nodedb reset",
+    "device role",
+    "long name",
+    "short name",
+    "bluetooth pin"
+  ],
+  "summary": "Set each radio’s region to US first: a radio with no region does not transmit. Keep every radio on the stable firmware and the same preset. Leave the role at Client and the hop limit at 3. Give each radio a name the group knows. Once the private channel is set, reset each radio’s node list. Update firmware from the app with a charged battery, close to the phone, and never interrupt it.",
+  "sections": [
+    {
+      "h": "Before you start",
+      "blocks": [
+        {
+          "p": "These steps come from Meshtastic's own guides and have not yet been tried on the group's radios."
+        },
+        {
+          "p": "Checked on 2026-12-15 against Meshtastic’s guides for the Android app 2.8.5 and the iPhone app 2.7.30, and firmware 2.7.26 (the current stable release) and 2.8 (still a test release). Menus move between versions: if a step does not match your screen, look for the same words on the screen it names."
+        },
+        {
+          "p": "Order for a new radio: region, firmware, name, then the private channel, then a node list reset."
+        },
+        {
+          "link": "s:surv-comms-private-channel",
+          "label": "Set up the private channel and share it by QR"
+        }
+      ]
+    },
+    {
+      "h": "Region first",
+      "blocks": [
+        {
+          "list": [
+            "A new radio’s region is unset, and as long as it is unset the radio shows a message and does not transmit (Meshtastic, LoRa configuration).",
+            "In the United States the region is US, 902.0 to 928.0 MHz (LoRa configuration).",
+            "The first time you connect a radio with no region, the app opens a short guided set-up: region, preset and names (Meshtastic, Android and iPhone apps). On Android it also offers to join nearby meshes: skip that, the group’s channel comes by QR code next (this app’s advice).",
+            "To change it later: Android, Settings, LoRa, Region on the Options card. iPhone, Settings, Radio Configuration, LoRa, or Set Up Radio at the top of Radio Configuration."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Same preset, same firmware",
+      "blocks": [
+        {
+          "list": [
+            "Radios hear each other only when they share the same region and modem preset (LoRa configuration). They must also share a frequency slot; left at 0, the slot comes from the primary channel’s name (LoRa configuration).",
+            "Sharing the channel by QR code with Replace applies the sender’s LoRa settings (Meshtastic, Android app), so every radio gets the same preset.",
+            "The default preset is Long Fast, but a US radio whose region is first set from its own screen starts on Long Turbo, and Long Fast and Long Turbo radios can’t hear each other (LoRa configuration). The iPhone app 2.7.30 recommends Long Turbo for US radios (App Store notes). Agree one preset and set it on the radio that shares the channel.",
+            "Firmware: on 2026-12-15 the stable release was 2.7.26, and 2.8 was a test (alpha) release that “isn’t ready for wide deployment” (Meshtastic blog, Let’s talk about 2.8). Choose Stable, “recommended for most users” (Meshtastic, Firmware updates). Never leave a radio on 2.8.0 (Let’s talk about 2.8).",
+            "Moving a radio to 2.8 changes its node number and turns position and telemetry broadcasts off: check Position afterwards (Let’s talk about 2.8)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Update the firmware",
+      "blocks": [
+        {
+          "p": "Interrupting a firmware update can leave the radio unable to boot (Meshtastic, Firmware updates, Android). Note your settings first: they may reset on a major version change."
+        },
+        {
+          "steps": [
+            "Charge the radio above 50 percent (Android guide).",
+            "Android: connect by Bluetooth, go to Settings, Advanced, Firmware Update. Choose the version from Stable, tap Update via BLE, then tap I know what I’m doing. Leave “Erase device during update” off: it removes all settings.",
+            "iPhone: check Settings, App Settings, Firmware Channel is Stable. Go to Settings, Firmware Updates and tap Update Firmware. Keep the radio within about 3 to 6 feet (1 to 2 m) of the phone and the Meshtastic app open on screen.",
+            "Wait until it finishes. Don’t disconnect, close the app or walk away.",
+            "Check the region, the channel and Position afterwards (this app’s advice)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Role and hops",
+      "blocks": [
+        {
+          "list": [
+            "Leave the role at Client, the default. Meshtastic: “When in doubt about what role you should go with, simply sticking with Client is a safe bet.” (Choosing the right device role).",
+            "One person carrying two radios: set one to Client and the other to Client Mute, which does not repeat other radios’ messages (Choosing the right device role, Device configuration).",
+            "Router is “ONLY suitable for stationary devices placed in extremely strategic locations” (Choosing the right device role). Its place is in Range and repeaters.",
+            "Leave Max Hops at 3: “Really, 3 is fine.” The most is 7 (LoRa configuration). Field Kit sends with the radio’s own hop limit (Field Kit).",
+            "Where: Android, Settings, Device configuration, Device (it asks you to confirm before Router). iPhone, Settings, Radio Configuration, Device."
+          ]
+        },
+        {
+          "link": "s:surv-comms-range",
+          "label": "Range and repeaters"
+        }
+      ]
+    },
+    {
+      "h": "Names",
+      "blocks": [
+        {
+          "list": [
+            "The long name is the name your radio broadcasts: up to 24 bytes on firmware 2.8, 39 on older firmware. The short name is up to four characters (Meshtastic, Android app).",
+            "Where: Android, Settings, User. iPhone, Settings, Radio Configuration, User.",
+            "Field Kit shows teammates by these names; a radio with none shows as “Radio” and four letters or digits (Field Kit). Use names the group will recognise."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Position settings",
+      "blocks": [
+        {
+          "list": [
+            "Smart broadcast is on by default: the radio sends its position more often only when it has moved far enough to matter, by default about 330 feet (100 m) (Meshtastic, Position configuration).",
+            "With smart broadcast off, the radio sends its position every 15 minutes by default (Position configuration).",
+            "The GPS tries for a fix every 2 minutes by default (Position configuration).",
+            "How exact the position is, is set on the channel (Set up the private channel).",
+            "Where: Android, Settings, Device configuration, Position. iPhone, Settings, Radio Configuration, Position (Broadcast Position, GPS Mode)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Bluetooth PIN",
+      "blocks": [
+        {
+          "list": [
+            "Pairing: a radio with a screen shows a six-digit PIN to type in. A radio with no screen uses a published default PIN (Meshtastic, Android app).",
+            "On a radio with no screen, set a fixed PIN of your own: six digits from 100000 to 999999, in Android Settings, Device configuration, Bluetooth, or iPhone Settings, Radio Configuration, Bluetooth (Meshtastic apps). Anyone who pairs with the radio can reach its settings (this app’s caution).",
+            "Never write the PIN in Field Kit."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Reset the node list",
+      "blocks": [
+        {
+          "p": "The node list is every radio your radio has heard. Radios heard before the private channel was set stay on it, and Field Kit can show them as old teammates (Field Kit). Reset it on each radio once the private channel is set, and again whenever strangers show as teammates."
+        },
+        {
+          "steps": [
+            "Android: Settings, Administration, under Device Actions, NodeDB reset. Turn Preserve Favorites on if you have marked teammates as favorites, then confirm (Meshtastic, Android app).",
+            "iPhone: Settings, App Settings, Data Management, NodeDB Reset. It resets the node list on the connected radio; choose Preserve Favorites to keep them (Meshtastic, iPhone app)."
+          ]
+        },
+        {
+          "warn": "Factory reset sits beside NodeDB reset on Android. It erases all settings, channels and keys, and cannot be undone (Meshtastic, Android app)."
+        }
+      ]
+    },
+    {
+      "h": "Keep it off the internet",
+      "blocks": [
+        {
+          "list": [
+            "Leave MQTT uplink and downlink off on every channel; they are off by default (Channel configuration).",
+            "Connecting a radio to the public MQTT server may publish the locations of all radios in your mesh to the internet (Meshtastic, Configuration tips).",
+            "Field Kit never treats a radio heard only through the internet as a teammate (Field Kit)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-meshtastic",
+          "label": "What a Meshtastic radio can and can’t do"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Meshtastic, LoRa Configuration (docs version 2.8, undated)",
+      "used": "Region default unset, no transmit until set; US 902.0 to 928.0 MHz; identical region and preset needed; frequency slot from the primary channel name when 0, same slot needed; Long Fast default, Long Turbo for a US radio set from its own screen, the two can’t hear each other; Max Hops default 3, no more than 7, “Really, 3 is fine.”"
+    },
+    {
+      "name": "Meshtastic, Android app guides: Connections; Settings — Radio & User; Settings — Modules & Admin; Firmware Updates; Messages & Channels (docs version 2.8, undated)",
+      "used": "Guided set-up (region, preset, names, nearby meshes); Settings, LoRa, Region on the Options card; Device configuration, Device, Position, Bluetooth; Router confirmation; Settings, User, long name 24 bytes on 2.8 (39 older), short name four characters; PIN on screen, default PIN without screen; fixed PIN six digits 100000 to 999999; Settings, Administration, Device Actions, NodeDB reset with Preserve Favorites; Factory reset erases all settings, channels and keys, cannot be undone; Settings, Advanced, Firmware Update, Update via BLE, I know what I’m doing; battery above 50 percent; interrupting can leave the node unable to boot; settings may reset on major versions; Erase device during update; Replace applies LoRa settings"
+    },
+    {
+      "name": "Meshtastic, iPhone app guides: Getting Started; Settings; Firmware Updates (docs version 2.8, undated)",
+      "used": "Set Up Radio on the Connect screen or top of Radio Configuration; Settings, Radio Configuration, LoRa, Device, Position, Bluetooth, User; Settings, App Settings, Data Management, NodeDB Reset, Preserve Favorites; Settings, Firmware Updates, Update Firmware; App Settings, Firmware Channel; within 1 to 2 meters, app in the foreground, don’t close the app"
+    },
+    {
+      "name": "Meshtastic, Choosing The Right Device Role (blog, November 10, 2024, updated September 24, 2025)",
+      "used": "Client is a safe bet; Router only for stationary devices in extremely strategic locations; Client Mute for a second device"
+    },
+    {
+      "name": "Meshtastic, Device Configuration (docs version 2.8, undated)",
+      "used": "Client default; Client Mute does not forward packets from other devices"
+    },
+    {
+      "name": "Meshtastic, Position Configuration (docs version 2.8, undated)",
+      "used": "Smart broadcast on by default, minimum distance 100 meters; broadcast interval 15 minutes with smart broadcast off; GPS update interval 2 minutes"
+    },
+    {
+      "name": "Meshtastic, Channel Configuration (docs version 2.8, undated)",
+      "used": "Uplink and downlink off by default"
+    },
+    {
+      "name": "Meshtastic, Configuration Tips (docs version 2.8, undated)",
+      "used": "Public MQTT server may publish the locations of all nodes in your mesh to the internet"
+    },
+    {
+      "name": "Meshtastic, Let’s talk about 2.8 (blog, October 8, 2026)",
+      "used": "2.8.1 is an alpha, not ready for wide deployment; do not leave any node on 2.8.0; node number changes; position and telemetry broadcasts off after upgrading"
+    },
+    {
+      "name": "Field Kit’s own radio link (this app, from version 7.11)",
+      "used": "The Radio link (testing) switch in Settings, off unless turned on; Android Chrome only, iPhone users use the Meshtastic app; nothing sent or shown unless the primary channel (channel 0) has a private key; the factory default key in any form, an empty or one-byte key and a public primary with a private second channel are refused; “Channel: private” on the Radio sheet; “Couldn’t connect. If the Meshtastic app is open, close it and try again.”; markers shared as Meshtastic waypoints and not stored by radios; radios heard only through the internet are never teammates; stale node list"
+    },
+    {
+      "name": "Meshtastic release notes: firmware releases list (github.com/meshtastic/firmware and api.meshtastic.org), Android app releases (github.com/meshtastic/Meshtastic-Android), iPhone app App Store listing; checked 2026-12-15",
+      "used": "Versions checked against: firmware 2.7.26 (newest stable, labelled Beta) and 2.8.3 (newest alpha); Android app 2.8.5 (Latest, November 27); iPhone app 2.7.30 (needs iOS 17.5 or later; recommends Long Turbo for US radios)"
+    }
+  ],
+  "reviewed": "2026-12-15",
+  "asOf": "2026-12-15",
+  "draft": true
+}

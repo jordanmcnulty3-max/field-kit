@@ -1,0 +1,185 @@
+{
+  "id": "surv-comms-private-channel",
+  "title": "Set up the private channel and share it by QR",
+  "category": "comms",
+  "keywords": [
+    "private channel",
+    "channel key",
+    "meshtastic channel",
+    "share channel",
+    "channel qr code",
+    "qr code",
+    "psk",
+    "encryption key",
+    "default channel",
+    "longfast"
+  ],
+  "summary": "Set up the group’s private channel on one radio, then copy it to every other radio by QR code, face to face. The primary channel (channel 0) itself needs a new random key: the factory key is published, anyone can read what it carries, and Field Kit refuses a radio whose primary channel is public, even with a private second channel. Never post or send the QR code or its link. Check every radio afterwards, then reset each radio’s node list.",
+  "doFirst": [
+    "Make the primary channel (channel 0) private with a new random key. Never leave it on the factory key, and never rely on a private second channel instead.",
+    "Set it up on one radio, then share it by QR code with the other radios in the same room. Never post or send the code or its link: anyone who opens it gets the channel.",
+    "Check every radio afterwards: a green closed lock on Android, “Securely Encrypted” on iPhone.",
+    "Then reset each radio’s node list (Radio set-up and housekeeping)."
+  ],
+  "sections": [
+    {
+      "h": "Before you start",
+      "blocks": [
+        {
+          "p": "These steps come from Meshtastic's own guides and have not yet been tried on the group's radios."
+        },
+        {
+          "p": "Checked on 2026-12-15 against Meshtastic’s guides for the Android app 2.8.5 and the iPhone app 2.7.30, and firmware 2.7.26 (the current stable release) and 2.8 (still a test release). Menus move between versions: if a step does not match your screen, look for the same words on the screen it names."
+        },
+        {
+          "list": [
+            "Pick one person and one radio to set the channel up on.",
+            "Every radio must already have its region set to US (Radio set-up and housekeeping).",
+            "Bring every radio and its phone together. Each phone needs the Meshtastic app connected to its own radio; on Android the Channels screen stays greyed out until the app connects (Meshtastic, Android app).",
+            "Field Kit and the Meshtastic app can’t hold the same radio at once: disconnect Field Kit’s radio link first (Field Kit)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-radio-setup",
+          "label": "Radio set-up and housekeeping"
+        }
+      ]
+    },
+    {
+      "h": "Why the primary channel",
+      "blocks": [
+        {
+          "list": [
+            "Channel 0 is the primary channel. Periodic broadcasts like position go over it by default (Meshtastic, Channel configuration), and broadcast packets are sent there (Meshtastic, iPhone app).",
+            "Out of the box the primary channel is named LongFast and uses a published key (Meshtastic, Configuration tips). Anything sent with it can be read by anyone (Meshtastic, Encryption).",
+            "The keys Meshtastic calls “default” and “simple” are public too: they ship with Meshtastic’s source code, so anyone can read them. An empty key means no encryption at all (Channel configuration)."
+          ]
+        },
+        {
+          "warn": "Field Kit shows and sends nothing unless channel 0 has a private key. Don’t keep the public channel as primary and add a private second channel: Field Kit refuses that radio, and Meshtastic sends positions over the primary channel by default."
+        }
+      ]
+    },
+    {
+      "h": "Set it up on Android",
+      "blocks": [
+        {
+          "steps": [
+            "In the Meshtastic app, connect to the radio. Go to Settings, then tap Channels under Configuration.",
+            "Tap the channel at the top of the list, channel 0, the primary. The channel editor opens.",
+            "Give it a new name of your own, shorter than 12 bytes (11 plain letters or fewer). Radios must have matching channel names to talk on the same channel (Channel configuration). Never write the name anywhere public.",
+            "Tap the refresh icon beside PSK to make a new random key.",
+            "Leave MQTT uplink and downlink off. They are off by default; on, they send the channel’s messages to or from the public internet (Channel configuration).",
+            "Position: turn Precise location on if the group wants exact positions on the map, or set the precision the group agrees. Don’t set it to 0: then no positions go out on the channel (Channel configuration).",
+            "Tap Save, then tap Send at the bottom of the channel list. Nothing reaches the radio until you tap Send; Cancel, or leaving the screen, throws the change away.",
+            "Check the list: the primary channel shows a green closed lock, which means a 128-bit or 256-bit key. A yellow or red open lock means it is not private."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Set it up on iPhone",
+      "blocks": [
+        {
+          "p": "Meshtastic’s iPhone guide names the place but gives fewer steps. Go to Settings, Radio Configuration, Channels. The channel form holds the channel’s name, encryption key, role, position sharing and MQTT settings. Edit channel 0: give it a new name and a new key, leave MQTT uplink and downlink off, and save. Its security label must read “Securely Encrypted”, never “Not Securely Encrypted”, “Insecure with Location” or “Insecure with MQTT” (Meshtastic, iPhone app)."
+        },
+        {
+          "p": "Because the iPhone guide does not give every tap, set the channel up on an Android phone if the group has one (this app’s advice)."
+        }
+      ]
+    },
+    {
+      "h": "Share it by QR code, face to face",
+      "blocks": [
+        {
+          "steps": [
+            "On the phone that set it up: on Android, on the Channels screen, tap Share Channels. On iPhone, use Share QR Code in Settings and pick the channels to share.",
+            "On Android choose Replace. Replace overwrites every channel on the other radio with yours and applies your LoRa settings, so the other radio gets the same region and preset too.",
+            "On each other phone, connected to its own radio: on Android, on the Channels screen, use the import button and choose Scan Shared Channels QR Code. On iPhone, point the camera at the code and open it in the Meshtastic app.",
+            "Read the list of incoming channels, then tap Replace channels (Android) or Replace Channels (iPhone). Nothing changes until you do."
+          ]
+        },
+        {
+          "p": "Don’t choose Add. Add keeps the radio’s own channels, public primary included, and puts yours after them (Meshtastic, Android and iPhone apps)."
+        },
+        {
+          "warn": "Never post the QR code or its link, and never send them by text, email or chat. Anyone who scans the code or opens the link gets your channels (Meshtastic: the code replaces or adds the sender’s channels), and any radio holding a channel’s key can read it (Overview)."
+        }
+      ]
+    },
+    {
+      "h": "Check every radio",
+      "blocks": [
+        {
+          "list": [
+            "On each phone, the primary channel shows the group’s channel name with a green closed lock (Android) or “Securely Encrypted” (iPhone).",
+            "Send a short message on the channel from each radio and see it arrive on the others (this app’s advice).",
+            "On Android with Field Kit’s “Radio link (testing)” switch on: close the Meshtastic app, connect in Field Kit, and the Radio sheet says “Channel: private”. If it says the main channel is public, the radio is still on a public primary (Field Kit).",
+            "Reset each radio’s node list, so radios heard on the old public channel don’t show as teammates."
+          ]
+        },
+        {
+          "link": "s:surv-comms-radio-setup",
+          "label": "Radio set-up and housekeeping"
+        }
+      ]
+    },
+    {
+      "h": "Changing the key later",
+      "blocks": [
+        {
+          "list": [
+            "Meshtastic advises changing channel keys from time to time (Encryption). Do it the same way: a new key on one radio, then Replace by QR code on every other radio, face to face.",
+            "If a radio holding the key is lost or taken, change the key on every other radio: anything sent with the old key can be read by whoever holds it (Encryption).",
+            "Never type the channel key or the channel name into the Comms card, a note or a message (this app’s rule)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-meshtastic",
+          "label": "What a Meshtastic radio can and can’t do"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Meshtastic, Channel Configuration (docs version 2.8, undated)",
+      "used": "Channel index 0 to 7; primary is the first channel, periodic broadcasts like position go over it by default; PSK must be 0, 16 or 32 bytes; default and simple keys are public, shipped with the source code; random is a secure 256-bit key for private communication; name under 12 bytes, matching names required; uplink and downlink send to and from the public internet, false by default; position precision 0 never sent; Android Settings, Channels"
+    },
+    {
+      "name": "Meshtastic, Android app guide: Messages & Channels (docs version 2.8, undated)",
+      "used": "Settings, Channels under Configuration; greyed out until connected; tap a channel to edit name, PSK, MQTT, position precision; refresh icon beside PSK; Save, then Send writes to the node, Cancel or leaving discards; lock icons (green closed 128 or 256-bit key; yellow and red open); Precise location off and precision capped at 15 bits on a channel not securely encrypted; Share Channels with Replace (overwrites every channel, applies LoRa settings) or Add (keeps theirs, appends yours); Scan Shared Channels QR Code; Replace channels or Add channels; “Always configure a unique PSK for private communications”"
+    },
+    {
+      "name": "Meshtastic, iPhone app guides: Messages & Channels; Settings (docs version 2.8, undated)",
+      "used": "Settings, Radio Configuration, Channels; channel form fields; Share QR Code; Replace Channels or Add Channels, Add appends; channel 0 is primary, broadcast packets are sent there; security labels Securely Encrypted, Not Securely Encrypted, Insecure with Location, Insecure with MQTT"
+    },
+    {
+      "name": "Meshtastic, Channel Settings page for shared links (meshtastic.org/e, undated)",
+      "used": "Android scans the code in the Meshtastic app; on Apple devices the camera opens the link in the Meshtastic app"
+    },
+    {
+      "name": "Meshtastic, Configuration Tips (docs version 2.8, undated)",
+      "used": "Default primary channel name LongFast with a published one-byte key"
+    },
+    {
+      "name": "Meshtastic, Encryption (docs version 2.8, undated)",
+      "used": "Default key published, readable by anyone; change channel keys from time to time; anything sent can be read later by whoever gets the key"
+    },
+    {
+      "name": "Meshtastic, Overview (docs version 2.8, undated)",
+      "used": "Any node holding the channel key can read its broadcasts"
+    },
+    {
+      "name": "Field Kit’s own radio link (this app, from version 7.11)",
+      "used": "The Radio link (testing) switch in Settings, off unless turned on; Android Chrome only, iPhone users use the Meshtastic app; nothing sent or shown unless the primary channel (channel 0) has a private key; the factory default key in any form, an empty or one-byte key and a public primary with a private second channel are refused; “Channel: private” on the Radio sheet; “Couldn’t connect. If the Meshtastic app is open, close it and try again.”; markers shared as Meshtastic waypoints and not stored by radios; radios heard only through the internet are never teammates; stale node list"
+    },
+    {
+      "name": "Meshtastic release notes: firmware releases list (github.com/meshtastic/firmware and api.meshtastic.org), Android app releases (github.com/meshtastic/Meshtastic-Android), iPhone app App Store listing; checked 2026-12-15",
+      "used": "Versions checked against: firmware 2.7.26 (newest stable, labelled Beta) and 2.8.3 (newest alpha); Android app 2.8.5 (Latest, November 27); iPhone app 2.7.30 (needs iOS 17.5 or later; recommends Long Turbo for US radios)"
+    }
+  ],
+  "reviewed": "2026-12-15",
+  "asOf": "2026-12-15",
+  "draft": true
+}

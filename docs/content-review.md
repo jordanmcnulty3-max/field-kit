@@ -8423,3 +8423,286 @@ below was opened on 2026-11-23; the rulings are in `docs/ballistics-rulings.md` 
   https://snipershide.com/shooting/goto/post?id=9796258: no length for the 77 gr SMK. Not searched or not found: the 55 gr M193,
   the 62 gr SS109 and the 124 gr 7.62x39 bullet. Each built-in therefore asks for its bullet length (and diameter).
 - Not opened: https://www.wikipedia.org/wiki/Bullet_drop (refused by the tool's permission check; not retried).
+
+# Comms pack (v7.13): Batch A
+
+Meshtastic core: What a Meshtastic radio can and can’t do (`surv-comms-meshtastic`), Set up the private channel and share it by QR
+(`surv-comms-private-channel`), Radio set-up and housekeeping (`surv-comms-radio-setup`), Range and repeaters (`surv-comms-range`),
+Keeping radios powered (`surv-comms-power`). Writer's record, 2026-12-15. All five are drafts until review. Every page below was
+found with the built-in search and opened with fetch on the URL exactly as the search returned it; title and publisher were checked on
+each. Several fetches came back from the fetch tool's stored copy (retrieved 2026-12-02 to 2026-12-15; the firmware releases page
+copy is from 2026-10-27 and the App Store copy from 2026-11-27). Meshtastic doc pages show "docs version 2.8" and no date (only "Last
+updated by" a contributor). Nothing below was written from memory. `asOf` is 2026-12-15 on all five.
+
+## Versions checked against
+
+- Firmware: api.meshtastic.org firmware list (https://api.meshtastic.org/github/firmware/list): newest stable `v2.7.26.54e0d8d`
+  ("Meshtastic Firmware 2.7.26.54e0d8d Beta"); newest alpha `v2.8.3.65961e2`. GitHub releases
+  (https://www.github.com/meshtastic/firmware/releases, stored copy of 2026-10-27): 2.7.26.54e0d8d Beta marked Latest (24 Jun); 2.8.0
+  builds revoked; 2.8.1 alpha.
+- Android app: https://github.com/meshtastic/Meshtastic-Android/releases: v2.8.5 (29323272), 27 Nov, marked Latest; its notes: "Share
+  channels as Replace or Add", "guided setup for a radio with no region".
+- iPhone app: App Store, https://apps.apple.com/app/id1586432531: Meshtastic by Meshtastic LLC, version 2.7.30 (previous 2.7.29, Nov
+  18); requires iOS 17.5 or later; 2.7.30 notes: radio setup recommends "Long Turbo" for US radios.
+- Meshtastic blog, Let's talk about 2.8 (Crichton, October 8, 2026), https://meshtastic.org/blog/lets-talk-about-2-8/: 2.8.1 "is an
+  alpha and isn't ready for wide deployment"; "Do not leave any node on 2.8.0"; node number changes after upgrading (derived from the
+  public key); "Position and telemetry broadcasts are also off after upgrading"; "Precise position isn't sent on public channels";
+  new US nodes start on Long Turbo; nodes on 2.7 keep talking to 2.8.1 nodes; hop limits drop when the channel is congested.
+- Visible version line (private-channel, radio-setup, range): "Android app 2.8.5 and the iPhone app 2.7.30, and firmware 2.7.26 (the
+  current stable release) and 2.8 (still a test release)". The docs are the 2.8 version; the stable firmware is 2.7.26. Where the 2.8
+  docs describe something 2.8-only it is said so (long name 24 bytes "on firmware 2.8, 39 on older").
+
+## Sources opened (name, URL)
+
+- Meshtastic, LoRa Configuration: https://meshtastic.org/docs/configuration/radio/lora
+- Meshtastic, Channel Configuration: https://meshtastic.org/docs/configuration/radio/channels/
+- Meshtastic, Device Configuration: https://meshtastic.org/docs/configuration/radio/device/
+- Meshtastic, Position Configuration: https://meshtastic.org/docs/configuration/radio/position/
+- Meshtastic, Power Configuration: https://meshtastic.org/docs/configuration/radio/power/
+- Meshtastic, Configuration Tips: https://meshtastic.org/docs/configuration/tips/
+- Meshtastic, Overview: https://meshtastic.org/docs/overview/
+- Meshtastic, Encryption: https://meshtastic.org/docs/overview/encryption
+- Meshtastic, Known Limitations of Meshtastic's Encryption: https://meshtastic.org/docs/about/overview/encryption/limitations/
+- Meshtastic, Encryption technical: https://meshtastic.org/docs/development/reference/encryption-technical/
+- Meshtastic, Range Tests: https://meshtastic.org/docs/overview/range-tests/
+- Meshtastic, LoRa Antennas: https://meshtastic.org/docs/hardware/antennas/ (nothing used: no advice on the page)
+- Meshtastic, LoRa Antenna Selection: https://meshtastic.org/docs/hardware/antennas/lora-antenna/
+- Meshtastic, Site Planner: https://meshtastic.org/docs/software/site-planner/
+- Meshtastic blog, Meshtastic Site Planner introduction (Matthew Patrick, January 17, 2025):
+  https://meshtastic.org/blog/meshtastic-site-planner-introduction/
+- Meshtastic blog, Choosing The Right Device Role (TheBentern, November 10, 2024, updated September 24, 2025):
+  https://meshtastic.org/blog/choosing-the-right-device-role/
+- Meshtastic, ThinkNode Series (M1 tab): https://meshtastic.org/docs/hardware/devices/elecrow/thinknode/?thinknode-series=m1
+- Elecrow, ThinkNode M1 User Manual (undated; illustrates firmware 2.7.26.54e0d8d Beta):
+  https://elecrow.com/download/product/CIL12901M/ThinkNode-M1_User_Manual.pdf
+- Meshtastic Android app guides (docs 2.8): Messages & Channels
+  https://meshtastic.org/docs/software/android/user/messages-and-channels/ ; Settings — Radio & User
+  https://meshtastic.org/docs/software/android/user/settings-radio-user/ ; Settings — Modules & Admin
+  https://meshtastic.org/docs/software/android/user/settings-module-admin/ ; Connections
+  https://meshtastic.org/docs/software/android/user/connections/ ; Firmware Updates
+  https://meshtastic.org/docs/software/android/user/firmware/ ; older Android Application Usage
+  https://meshtastic.org/docs/software/android/usage (no version; used only for the conflict noted below)
+- Meshtastic iPhone app guides (docs 2.8): Messages & Channels https://meshtastic.org/docs/software/apple/user/messages/ ; Settings
+  https://meshtastic.org/docs/software/apple/user/settings/ ; Getting Started
+  https://meshtastic.org/docs/software/apple/user/getting-started/ ; Bluetooth Device Connection
+  https://meshtastic.org/docs/software/apple/user/bluetooth/ ; Firmware Updates https://meshtastic.org/docs/software/apple/user/firmware/
+  ; What's New https://meshtastic.org/docs/software/apple/user/whats-new/
+- Meshtastic, Channel Settings (shared-link page): https://meshtastic.org/e
+- Meshtastic, FAQs: https://meshtastic.org/docs/faq/ (questions only, no answers came through; nothing used)
+- US Department of Energy, Keeping Mobile Devices Charged (September 16, 2019): https://www.energy.gov/node/4294623
+- Field Kit's own radio link: `src/mesh.js`, `docs/comms-rulings.md`, status doc "What's in v7.11" (not web pages).
+
+Failed: FCC, FCC-FEMA emergency tips (https://www.fcc.gov/fcc-fema-emergency-tips): client error, nothing retrieved, nothing used.
+
+## Item by item: every number, "never", step order and menu path
+
+### What a Meshtastic radio can and can’t do (`surv-comms-meshtastic`, new)
+
+- "carries text messages and position reports across a wireless mesh of nodes ... and no internet or cellular service"; phones
+  connect "over Bluetooth, Wi-Fi, Ethernet, or serial"; "A message reaches a distant node by being repeated from node to node along the
+  way"; "a node that receives a message with a hop limit of 0 doesn't repeat it"; "A node can hold up to eight channels"; "Broadcasts
+  are encrypted with the channel key, so any node holding that key can read them"; "Only the application message is encrypted";
+  "communication over distances of several kilometers" (Overview). "Most often by Bluetooth": Android Connections, "Bluetooth Low
+  Energy is the default and most common connection method on Android".
+- Hop limit 3 and most 7: LoRa Configuration, Max Hops: "This can't be greater than 7. Default is 3 which should be fine for most
+  applications."
+- ThinkNode M1: "nRF52840", "1200 mAh rechargeable battery", "built-in GPS" (L76K), "1.54" e-ink display" (ThinkNode Series, M1).
+- Direct messages: iPhone Getting Started, direct messages are encrypted so only the sender and recipient can read them.
+- "Voice: ... not speech": inferred from Overview ("carries text messages and position reports"); no page opened says "no voice".
+- Terrain: "Terrain is the number one limitation for Meshtastic signals" (Site Planner introduction).
+- Markers not stored by radios: Field Kit accepted limit (`docs/comms-rulings.md`, "Radios do not store markers").
+- "The packet header is never encrypted" (Encryption); message length "is not hidden" (Known limitations 7: Meshtastic does not pad).
+- Default key: "The default primary channel uses the key `AQ==`, which is published." "Anything sent on a channel with the default
+  key can be read by anyone." (Encryption). Location: "If this is left unchanged, your location will be shared with all nodes in range
+  that are also using the default channel." (Configuration Tips). The key string is not printed on the page.
+- "A 16-byte key gives AES-128 and a 32-byte key gives AES-256" (Encryption).
+- Sender: "Treat the sender of an unsigned channel message as a claim, not a proof" (Encryption); "anyone with the PSK can send as any
+  other user on that channel" (Known limitations 1).
+- Forward secrecy: "Meshtastic doesn't provide it"; anything sent can be decrypted later by anyone who gets the key; "Do not configure
+  private channels on unattended nodes."; "Change channel keys from time to time." (Encryption).
+- Position precision: "A value of 0 means that location data is never sent"; 32 full precision; public key channel "the firmware
+  limits precision to 15 bits"; table row "15 | 729 m | 2392 feet" (Channel Configuration). Page shows 2,392 feet (729 m).
+- iPhone/Safari, one app per radio, the warn block, "Radio link (testing)": Field Kit (status doc "What's in v7.11"; `src/mesh.js`
+  keyVerdict and verdict; `docs/comms-rulings.md` phone check 22 for the exact "Couldn’t connect..." words). Not a Meshtastic claim:
+  no Meshtastic page opened says one Bluetooth connection at a time (Android Connections says "A node serves one WebSocket connection
+  at a time", about Wi-Fi, not used).
+
+### Set up the private channel and share it by QR (`surv-comms-private-channel`, new)
+
+- First paragraph: the exact "not yet tried" line. Second: the versions line (above).
+- Android menu path and step order, all from Android Messages & Channels: "Go to **Settings**, then tap **Channels** under
+  **Configuration**"; Channels row greyed until connected; tap an existing channel to open the same editor (name, PSK, MQTT
+  uplink/downlink, position precision); "The refresh icon beside PSK generates another key"; Save keeps the change on the phone, then
+  "**Send** at the bottom of the channel list to write the changes to the node"; Cancel or leaving without Send discards. Lock icons:
+  green closed = 128-bit or 256-bit AES key; yellow open = no key or well-known one-byte key; red open = not securely encrypted with
+  precise location. "On a channel that isn't securely encrypted, Precise location is disabled and the precision slider stops at 15 bits."
+  Step 2 "the channel at the top of the list, channel 0" is the writer's reading: the page orders channels by dragging and Channel
+  Configuration says "The channel index begins at 0"; the page does not name the primary.
+- Name "< 12 bytes" and "Matching channel names are required in order to communicate on the same channel" (Channel Configuration).
+  "11 plain letters or fewer" is the app's conversion (one byte per plain letter).
+- Uplink/downlink: "messages from the mesh will be sent to the **public** internet"; "Set to `false` by default for all channels."
+  (Channel Configuration).
+- Precision 0 = never sent (Channel Configuration). "Turn Precise location on": Android Messages & Channels names the Precise location
+  control on a securely encrypted channel. The group's choice is D222.
+- iPhone: Settings → Radio Configuration → Channels (iPhone Settings guide; Channel Configuration also gives this path). Channel form
+  fields "channel name, encryption key, role, position sharing, and MQTT uplink/downlink" (iPhone Messages & Channels). Labels
+  "Securely Encrypted", "Not Securely Encrypted", "Insecure with Location", "Insecure with MQTT" (same page). No page opened gives the
+  iPhone taps for making a new key: looked for on Messages & Channels, Settings, Getting Started, What's New; not found. The iPhone
+  section therefore names the place and fields only, and the app's advice is to set up on Android.
+- Primary: "PRIMARY: This is the first channel that is created for you on initial setup." "By default, periodic broadcasts like
+  position and telemetry are sent over this channel." (Channel Configuration). "Channel 0 is the primary channel. Broadcast packets are
+  sent there." (iPhone Messages & Channels). Default name: "By default the PRIMARY channel's name is LongFast with the encryption key
+  "AQ==" (Base64 equivalent of Hex 0x01)." (Configuration Tips). Default and simple keys: "They're shipped with Meshtastic source code
+  and thus, anyone can listen to messages encrypted by them."; "0 bytes (no crypto)"; `none` "Disable Encryption" (Channel
+  Configuration).
+- Share: Android "On the **Channels** screen, tap **Share Channels**"; **Replace** "overwrites every channel on their node with yours
+  and applies your LoRa settings"; **Add** "keeps their channels and LoRa settings and appends yours"; import button **Scan Shared
+  Channels QR Code**; nothing changes until **Replace channels** or **Add channels** (Android Messages & Channels). iPhone: "Share QR
+  Code" from Settings to choose channels; "Replace Channels" or "Add Channels"; Replace overwrites the channel set; Add "appends
+  incoming channels" (iPhone Messages & Channels). iPhone scanning: on Apple devices use the camera to open the QR code URL in the
+  Meshtastic app (meshtastic.org/e). Step order: share, choose Replace, scan, read list, Replace.
+- Never post or send the code: the code replaces or adds the sender's channels (both app guides) and any node holding a key can read
+  its broadcasts (Overview). No opened page says in words that the code contains the key or warns against posting it: looked for on
+  Channel Configuration ("Sharing by QR or URL is not covered"), meshtastic.org/e, Encryption technical; not found. The warning is the
+  app's rule (spec section 4, row 4) resting on those two facts. "Face to face" and "never ... by text, email or chat" are the app's
+  advice; the older Android Usage page says the Share button can send the link by chat, SMS or email (not followed). Logged D224.
+- "Radio sheet says Channel: private" and "the main channel is public": Field Kit (status doc, v7.11; phone check 7 and 9).
+- Changing the key: Encryption ("Change channel keys from time to time"; later decryption by whoever gets the key). Schedule: D223.
+
+### Radio set-up and housekeeping (`surv-comms-radio-setup`, new)
+
+- Region: "Default is `unset`. As long as this is not set, the node screen will display a message and not transmit any packets."; US
+  row "| `US` | United States | 902.0 - 928.0 | 100 | 30 |" (LoRa Configuration). Only the band is shown; the duty cycle (100) and power
+  limit (30 dBm) are not shown (federal rules are owned elsewhere).
+- Guided set-up: Android Connections, four steps: region, modem preset, names, "optionally joining nearby meshes"; iPhone Getting
+  Started, "Set Up Radio" on the Connect screen or at the top of Settings → Radio Configuration. "Skip nearby meshes" is the app's
+  advice (D225).
+- Menu paths: Android region "Settings → LoRa, where Region is on the **Options** card" (Settings — Radio & User); iPhone "Settings →
+  Radio Configuration → LoRa" (iPhone Settings).
+- Preset: "In order to communicate fully, devices within a mesh must have identical settings for Region and Modem Preset"; "Nodes only
+  hear each other when they share a preset"; "When it's left at 0, most regions pick the slot from a hash of the primary channel's
+  name."; "Nodes must use the same frequency slot to hear each other."; default `LONG_FAST`; "A US node whose region is first set from
+  its own screen starts on `LONG_TURBO` instead"; LONG_TURBO and LONG_FAST nodes can't hear each other (LoRa Configuration). iPhone
+  2.7.30 recommends Long Turbo for US radios (App Store). Which preset: D221.
+- Firmware: Stable "Recommended for most users; tested releases", Alpha "Preview releases; may contain bugs" (Android Firmware Updates);
+  iPhone Alpha "Use on secondary/test devices only" (iPhone Firmware Updates). Blog quotes above.
+- Update steps, Android (Android Firmware Updates): Settings → Advanced → Firmware Update; "Battery above 50%"; select version; **Update
+  via BLE** then **I know what I'm doing.**; "Do not disconnect during the update."; "Interrupting a firmware update can leave the node
+  unable to boot."; "Note your current settings (they may reset on major version changes)"; "Erase device during update" factory-resets,
+  off by default. iPhone (iPhone Firmware Updates): Settings → Firmware Updates → **Update Firmware**; Settings → App Settings →
+  Firmware Channel; "Do not close the app or move out of Bluetooth range"; "within 1–2 meters"; app in the foreground. 1 to 2 m shown as
+  "about 3 to 6 feet". The 50 percent figure is the Android page's; the iPhone page gives none, and the step applies it to both (more
+  cautious). "Check the region, the channel and Position afterwards" is the app's advice.
+- Role: CLIENT default (Device Configuration CLI table); "When in doubt about what role you should go with, simply sticking with Client
+  is a safe bet."; ROUTER "ONLY suitable for stationary devices placed in extremely strategic locations"; one device CLIENT or
+  CLIENT_BASE and the rest CLIENT_MUTE when running several (Choosing the right device role). CLIENT_MUTE "does not forward packets
+  from other devices" (Device Configuration). Android path Settings → Device configuration → Device, confirmation before Router or
+  Router Late (Settings — Radio & User); iPhone Settings → Radio Configuration → Device (iPhone Settings).
+- Hops: "Really, 3 is fine." (LoRa Configuration). Field Kit sends with the radio's hop limit (`src/mesh.js` hops()).
+- Names: "Up to 24 bytes on firmware 2.8 or newer, and 39 on older firmware"; Short Name "up to four characters"; Settings → User
+  (Settings — Radio & User); iPhone Settings → Radio Configuration → User (iPhone Settings; Getting Started says "Settings → User" for
+  call signs: conflict, the Settings page's path used). "Radio" and four characters: `src/mesh.js` radioName.
+- Position: Smart Broadcast "True by default"; Minimum Distance "Default of `0` is 100 meters" (shown as about 330 feet (100 m));
+  Broadcast Interval "Default of `0` is 15 minutes" when smart broadcast is off; GPS Update Interval "zero for the default of once every
+  2 minutes" (Position Configuration). Conflict: Smart Broadcast Minimum Interval "Default of `0` is 30 seconds" in the text, 15 minutes
+  in the CLI table on the same page; not used. Paths: Android Settings → Device configuration → Position; iPhone Settings → Radio
+  Configuration → Position ("Broadcast Position", "GPS Mode").
+- Bluetooth: PIN shown on a screen; screenless default PIN (Android Connections; the PIN is not printed on the page); Fixed Pin "Must
+  be six digits from 100000 to 999999" at Settings → Device configuration → Bluetooth (Settings — Radio & User); iPhone Settings → Radio
+  Configuration → Bluetooth "Covers PIN mode" (iPhone Settings). "Set a fixed PIN of your own" and "Anyone who pairs ... can reach its
+  settings" are the app's caution (D226).
+- Node list reset (owner): Android Settings → Administration, Device Actions, "NodeDB reset", "Clears the node database", "Preserve
+  Favorites?" switch, confirmation dialog (Settings — Modules & Admin). iPhone Settings → App Settings → Data Management → "NodeDB
+  Reset" "resets the node database on your connected radio", "Preserve Favorites" (iPhone Settings). Why: Field Kit accepted limit
+  "Stale node list ... Reset the radio's node list after setting the channel." (`docs/comms-rulings.md`). Factory reset: "Factory reset
+  erases all settings, channels, and keys, and cannot be undone." (Settings — Modules & Admin).
+- MQTT: "Connecting a node to the public MQTT server may publish the locations of all nodes in your mesh to the internet."
+  (Configuration Tips); uplink/downlink off by default (Channel Configuration); Field Kit drops nodes seen via MQTT (`src/mesh.js`
+  notMate on viaMqtt).
+- Conflict: the older Android Application Usage page (no version) describes a "Channel" tab with a lock symbol and a "Region" dropdown
+  in the top-right corner. The 2.8 Android guides describe Settings → Channels and Settings → LoRa. The 2.8 guides were used.
+
+### Range and repeaters (`surv-comms-range`, new; owner of range figures)
+
+- Terrain: "Terrain is the number one limitation for Meshtastic signals"; "the terrain is ultimately the upper limit on range. The best
+  way to increase it is to move your antenna higher" (Site Planner introduction).
+- Site Planner: "does not account for obstructions such as buildings or trees"; "It is a good idea to always verify predictions from
+  this tool using real-world testing" (Site Planner). "Runs online": the page describes a web utility.
+- Antennas (LoRa Antenna Selection): "It is often more effective to place a node outside than to have it indoors with the antenna
+  outside"; "signal transmitted towards the wall will be largely lost or attenuated"; "Most cables will significantly degrade the signal
+  strength over any significant distance"; "care should be taken *not* to operate any radio transmission device without an antenna";
+  "Radio signals transmitted without an antenna can reflect back and damage the device"; "Matching an antenna to the transceiver
+  frequency is important"; "A large directional antenna will transmit over significantly greater distance than an omni-directional
+  antenna"; "it must be pointed at its target - so it is not optimal for mobile use".
+- ThinkNode M1 manual: approval covers only an external antenna of 50 ohm and 1 dBi maximum gain, other types "strictly prohibited"
+  (IC section); FCC section: unapproved changes or modifications could void the user's authority to operate. Shown as the manual's
+  words; no federal rule is stated.
+- Default preset "will provide a strong mixture of speed and range, for most users" (LoRa Configuration).
+- Expected distance: "communication over distances of several kilometers" (Overview; LoRa Antenna Selection glossary says the same),
+  shown as "a few miles (several kilometers)". No Meshtastic page opened gives a figure for handhelds at ground level: looked for on
+  Overview, FAQ, Range Tests, LoRa Antennas, LoRa Antenna Selection, Site Planner, Site Planner introduction, Configuration Tips, Choosing
+  the right device role; not found.
+- Range table (Range Tests, ground to ground): 354 km (220 miles), "tropospheric duct after sunset", path partly over the sea, Node B on
+  a 90 m tower with a homemade J-pole (Node A stock antenna), Medium_Fast 915 MHz, firmware 2.7.26; 331 km (205 miles), Very Long Slow,
+  868 MHz, 55 cm collinear antenna; 254 km (158 miles), Long_Fast 915 MHz, 5.8 dBi outdoor antenna (other end 2 dBi); 166 km (103 miles),
+  868 MHz, 5 dBi and 6 dBi vertical. Conversions on the page: 90 m = 295 ft; 55 cm = 22 in (the app's). "European band" = 868 MHz (not
+  stated as such on the page: the US band is 902 to 928 MHz per LoRa Configuration, so 868 MHz is not the US band; "European" is the
+  writer's label, logged as a ruling). Miles are the page's own figures.
+- 20 to 50 miles = 32 to 80 km (the app's conversion: 1 mile = 1.609 km). "Longer contacts ... only with high sites, outdoor antennas and
+  towers" summarises the four records above. Tower on a peak: "consider a tower on mountain peak rather than a tall building"
+  (Choosing the right device role). Hops: LoRa Configuration (3, 7); "If you need to increase the hop count, apply changes only to
+  nodes at the network's edges, not those near the middle." (Configuration Tips). The warn "Don't count on 20 to 50 miles" is the app's
+  caution (D220).
+- Router: "Infrastructure node for extending network coverage by always rebroadcasting packets once. Visible in Nodes list."; ROUTER_LATE
+  "always rebroadcasts packets once but only after all other modes" (Device Configuration). "ONLY suitable ..."; "prematurely hop
+  gobble"; too many neighbouring routers, collisions (Choosing the right device role). "a small number of well-placed ROUTERS is usually
+  the most efficient and stable configuration"; "TEST your settings and hardware before you install in hard-to-reach locations"
+  (Configuration Tips). Repeater: "The Repeater role is deprecated. Switch to Router or Router Late." (iPhone Settings). Device
+  Configuration has no REPEATER role (consistent).
+- Relay warn: "Do not configure private channels on unattended nodes." (Encryption); Rebroadcast ALL "will rebroadcast ALL messages from
+  its primary mesh as well as other meshes", LOCAL_ONLY "Ignores observed messages from foreign meshes that are open or that it cannot
+  decrypt" (Device Configuration); same preset and slot, slot from the primary channel name (LoRa Configuration). That a relay holding
+  no key would pass the group's messages is not stated by any page opened and has not been tried: the page says not to put one up yet
+  (D220).
+- Power for a relay: Power Saving "disables Bluetooth, Serial, Wi-Fi, and the device's screen"; "particularly beneficial for devices
+  relying on low-current power sources, like solar panels" (Power Configuration); Router turns power saving on for ESP32 only and it
+  cannot be turned off (Device Configuration footnote 3). Solar panel and battery sizes: looked for on Power Configuration, Range Tests,
+  Choosing the right device role, ThinkNode Series; none given.
+- Not found: earth curvature, Fresnel zone, antenna height figures, a typical range table. Not written.
+
+### Keeping radios powered (`surv-comms-power`, new)
+
+- US Department of Energy: "Keep spare batteries and a car charger for your phone."; "be sure your car is in a well-ventilated
+  place"; "Removing your car from the garage before charging, once danger has passed, is the safest option."; "Reduce the brightness of
+  your screen, place your phone in airplane mode, and close apps you are not using". The Bluetooth-after-airplane-mode line is the app's
+  caution. Carbon monoxide is linked, not restated.
+- ThinkNode M1 manual: 1200 mAh; spec table battery life 100 hours maximum and 6 hours minimum, no conditions; current 85 mA maximum,
+  5.6 µA minimum (not shown); 5 V/1 A through Type-C; status light flashes red while powering on or charging; do not use an unsuitable
+  power supply; operating -10 to 50 °C (shown 14°F to 122°F); storage -20 to 60 °C (shown -4°F to 140°F); avoid damp or high-temperature
+  areas; do not use after submersion; stop if damaged or severely swollen; rotary switch counter-clockwise powers off; hold any button 5
+  seconds to sleep, any button wakes. 1200 mAh also on Meshtastic ThinkNode Series.
+- "Keep a power bank and the radio's own cable" and "time your own": the app's advice. "Carry the radio inside your coat below 14°F
+  (-10°C)" is the app's caution resting on the manual's rating (D227).
+- Power Configuration: Power Saving text above; "modifications to settings can be made by waking the device through pressing the user
+  button"; Light Sleep "ESP32 only", no effect on nRF52 or RP2040; "Battery life numbers: None". The ThinkNode M1 is nRF52840 (ThinkNode
+  Series). The warn "With Power Saving on, ... no phone and no Field Kit can reach it" follows from "disables Bluetooth"; "use it on a
+  fixed relay, not on a radio you carry" is the app's caution.
+- Paths: Android Settings → Device configuration → Power (Settings — Radio & User); iPhone Settings → Radio Configuration → Power
+  (iPhone Settings).
+- "The radio continues operating on the mesh — it just stops syncing with the app." (iPhone Bluetooth Device Connection).
+- Solar: no panel or battery size, and nothing on winter solar output, on any page opened; the page says so.
+- Links: Generators, Carbon monoxide and burning fuel indoors, Store fuel safely (existing topics, titles checked).
+
+## Conflicts and which was used
+
+- Position Configuration: smart broadcast minimum interval 30 s (text) against 15 min (CLI table): neither shown.
+- ADC multiplier "2 and 6" against CLI "2-4" (Power Configuration): not used.
+- iPhone User path: Settings → Radio Configuration → User (Settings page) against "Settings → User" (Getting Started, call signs): the
+  Settings page used.
+- Older Android Usage page against the 2.8 Android guides (see Radio set-up): the 2.8 guides used.
+- Default preset: LONG_FAST in the LoRa page against Long Turbo for a US node set from its own screen and the iPhone app's Long Turbo
+  recommendation: both stated; the group's choice is D221.
+- Known limitations say most devices hold 120 nodes; Let's talk about 2.8 says the node database sizes itself to the board: no figure
+  shown.
+- Encryption page names AEAD channels and signing from 2.8 and 2.8.1; stable firmware 2.7.26 has neither: the pages say only what holds
+  for both (header never encrypted, no forward secrecy, unsigned sender is a claim).

@@ -1224,7 +1224,7 @@ def test_every_link_the_land_pack_added_or_relabelled_on_older_pages_resolves_an
     topics, known = _shipped('survival'), _known_keys()
     edited = []
     for tid, t in sorted(topics.items()):
-        if t.get('category') == 'land':
+        if t.get('category') in ('land', 'comms'):   # comms pages are new in v7.13: there is no older copy to compare
             continue
         was = _base_topic(tid)
         if was == t:

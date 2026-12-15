@@ -1518,3 +1518,44 @@ Food from the land pack (v7.7), whole-branch review fixes: number 215.
    has set one has shown you how. Have a cage trap's owner show you how it sets." Cost if wrong: someone with no one to show them cannot
    use a body-gripping or cage trap from this page alone. Say if you want the body-gripping steps researched further (for example a
    manufacturer's instructions) for a later release.
+
+Comms pack (v7.13), Meshtastic topics: numbers 220 to 227. All five pages are drafts and carry "As of 2026-12-15"; three say the
+steps have not yet been tried on the group's radios.
+
+220. **Reaching 20 to 50 miles, and a relay radio (surv-comms-range).** You asked what it takes to reach 20 to 50 miles. No Meshtastic
+   page promises it: Meshtastic describes a few miles (several kilometers), and the long contacts it lists (103 to 220 miles) used
+   towers, outdoor antennas, high sites or a weather effect over the sea. The page answers with what it would take (height at both ends
+   or a relay on high ground, a clear path checked with Meshtastic's Site Planner, relays in a chain within the hop limit, a test from
+   the real places) and says, as this app's caution, "Don't count on 20 to 50 miles" until tested. A relay raises a problem the sources
+   do not settle: Meshtastic says not to put private channels on radios left unattended, but a relay must share the group's region,
+   preset and frequency slot, and the slot comes from the primary channel's name. Today the page says not to put a relay up yet. Say
+   whether you want a fixed relay researched and tried once radios arrive (where, who owns the site, and whether it holds the key).
+221. **Which preset and which firmware (surv-comms-radio-setup).** Radios hear each other only on the same preset. Meshtastic's default
+   is Long Fast, but a US radio first set up from its own screen starts on Long Turbo, the iPhone app 2.7.30 recommends Long Turbo, and
+   the two can't hear each other. Stable firmware is 2.7.26; 2.8 is still a test release. Today the page says: agree one preset and set
+   it on the radio that shares the channel (Replace by QR code copies it), and use Stable firmware on every radio. Say which preset the
+   group uses, so the comms plan and these pages can name it.
+222. **Exact or approximate positions on the private channel (surv-comms-private-channel).** The channel decides whether positions go out
+   exact, approximate or not at all. Field Kit shows teammates either way and labels a reduced one "Approximate position". Today the
+   page says to turn Precise location on if the group wants exact positions, or set the precision the group agrees, and never 0. Say
+   which the group wants (exact helps find someone; approximate gives less away if a radio is lost with the key on it).
+223. **How often to change the channel key (surv-comms-private-channel).** Meshtastic says to change channel keys "from time to time"
+   and gives no interval. Today the page says that, says how (new key on one radio, Replace by QR code on every other, face to face),
+   and says to change it at once if a radio holding it is lost or taken. Say whether the group wants a set schedule (for example at each
+   get-together).
+224. **Sharing the QR code only face to face (surv-comms-private-channel).** No Meshtastic page opened says the code holds the key or
+   warns against posting it; it follows from what the code does (it gives the other radio your channels) and that any radio holding a
+   key can read the channel. Meshtastic's older Android page shows the Share button sending the link by chat, SMS or email. Today the
+   page says never post the code or its link and never send them by text, email or chat (this app's rule). Say if a member who can't
+   come in person may be sent the link some other way, and how.
+225. **Skipping "nearby meshes" in the Android guided set-up (surv-comms-radio-setup).** The Android app's first-time set-up offers to
+   join nearby meshes. No page says what joining does to the channel list. Today the page says to skip it (this app's advice), because
+   the group's channel comes by QR code with Replace next. Say if you would rather it were left unsaid until a radio is tried.
+226. **A fixed Bluetooth PIN on radios with no screen (surv-comms-radio-setup).** A radio with no screen pairs with a published default
+   PIN. Today the page says, as this app's caution, to set a fixed PIN of your own (six digits, 100000 to 999999), because anyone who
+   pairs with the radio can reach its settings, and never to write it in Field Kit. The ThinkNode M1 has a screen, so this matters only
+   if the group buys screenless radios. Say if you agree.
+227. **Radios in the cold (surv-comms-power).** The ThinkNode M1's manual rates it for use from 14°F to 122°F (-10 to 50°C) and gives
+   battery life of 6 to 100 hours with no conditions. No source opened says how a radio's battery behaves below that. Today the page
+   says, as this app's caution, to carry the radio inside your coat when it is colder than 14°F, and to time your own radio's battery.
+   Say whether the group wants this tested when radios arrive (a night outside in January, timed).

@@ -117,6 +117,7 @@ def test_draft_topics_keep_placeholder_source_and_all_topics_validate():
     keys |= {'c:' + os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(ROOT, 'src', 'checklists', '*.json'))}
     keys |= {'u:' + n for n in TOOL_NAMES}   # survival tool keys, as build.py allows them
     keys |= {'s:' + t['id'] for t in topics}
+    keys |= {'a:' + n for n in ('map', 'position', 'ballistics', 'areas', 'waypoints', 'settings')}   # app screens, as build.py allows them
     errors, _warnings = validate_topics(topics, set(figs.F), keys)
     assert errors == []
 

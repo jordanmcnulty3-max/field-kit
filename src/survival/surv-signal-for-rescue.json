@@ -39,6 +39,10 @@
         },
         {
           "p": "In a hostile situation, remember that any signal can also show your position to people you don’t want to find you."
+        },
+        {
+          "link": "s:surv-comms-signals",
+          "label": "Signals within the group"
         }
       ]
     }

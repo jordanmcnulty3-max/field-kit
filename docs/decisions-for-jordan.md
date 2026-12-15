@@ -1584,3 +1584,54 @@ steps have not yet been tried on the group's radios.
 242. **The nearest FEMA warning station (surv-comms-news).** FEMA lists 72 National Public Warning System radio stations with
    frequencies. The page does not name the nearest (that would point to the group's area); it says to find it on FEMA's list and write
    it on the Comms card. Say if you would rather the app named it.
+
+
+Comms pack (v7.13), plan, signals and hardening: numbers 250 to 261. All six pages are drafts.
+
+250. **The group's four ways to reach each other (surv-comms-start).** The hub explains PACE (primary, alternate, contingency,
+   emergency) from CISA, and gives an example labelled as this app's suggestion: phones (text first), then Meshtastic radios on the
+   private channel, then handheld radios, then meeting points, notes, whistles and lights. It also says, as this app's caution, that a
+   Meshtastic radio is used through a phone, so keep phones charged whatever level you are on. Say which ways the group wants at each
+   level, so the hub and the Comms card help can name them.
+251. **Check-in times and listening times (surv-comms-group-plan).** No source gives check-in times for a household group. Today the page
+   says to pick times everyone can keep, every day, to keep a check-in to "who you are, and whether all is well", and to agree how long
+   after a missed one the group acts. For battery, it suggests set listening times instead of listening all day, citing the ham
+   "Wilderness Protocol" pattern (five minutes from the top of the hour, every three hours, 7 a.m. to 7 p.m., ARRL) as an example, and
+   suggests one radio left on at home. Say what times the group wants, and whether a home radio stays on. (The hub's gear table also
+   says handheld radios are for "talking by voice" as this app's summary, until the handheld pages land.)
+252. **When someone goes silent (surv-comms-group-plan).** Today the page says: keep trying at each check-in, go down the four ways,
+   look at the teammate pins on the map, then after the agreed time go looking, starting from the last known place, and, as this app's
+   caution, never alone: at least one other person, telling someone where and when back. During a fallout warning nobody goes out
+   (Fallout warning). Say how long the group waits before going to look, and who goes (adults only?).
+253. **The Comms card's "Meshtastic channel name" field.** Set up the private channel says "Never type the channel key or the channel
+   name into the Comms card", but the card has a "Meshtastic channel name" field. The group plan page avoids the question and only
+   warns about keys and passwords. Say whether the channel name may go on the card (it is not the key, but it helps a stranger find the
+   channel) or the field should change.
+254. **Hand and arm signals from a 1987 manual (surv-comms-signals).** The newer Army visual signals manual (TC 3-21.60, 2017) could not
+   be opened, so the five signals (halt, freeze, come here or follow me, assemble or rally, disregard) are worded from FM 21-60 (1987),
+   named with its year, with no drawings. Say if the group wants other signals, or fewer, and whether the children should learn them.
+255. **Whistle codes (surv-comms-signals).** Three blasts for help is the app's rule everywhere. Paddling courses use one blast for
+   attention and five for danger "in some locations", and five for an emergency on the coast; the page shows these only as options to
+   agree. It also suggests, as this app's suggestion, giving each child a whistle and teaching three blasts for help. Say which codes
+   the group adopts.
+256. **Notes at a meeting point (surv-comms-group-plan, surv-comms-signals).** CDC says to leave a note at home saying where you are
+   going. The pages suggest a note at the meeting point too, with the time and where you went, and warn that anyone can read a note.
+   No source opened gives trail marks, so none are given. Say if the group wants a fixed note format or a mark.
+257. **What never goes on an open channel (surv-comms-discipline).** As this app's rule, the page says never to say where anyone is,
+   where the group lives or keeps supplies, or what it plans, on an open channel (a public Meshtastic channel, and any handheld channel,
+   which anyone tuned to it can hear), and that positions travel only on the private Meshtastic channel and meeting points are agreed
+   face to face or on paper. Say if the group wants it looser (for example, naming a meeting point by an agreed code word).
+258. **Radio names (surv-comms-discipline).** The radio broadcasts its long name. As this app's caution, the page says not to use a full
+   real name or anything that says where you live. This sits beside Radio set-up's "use names the group will recognise". Say what
+   naming the group wants.
+259. **Which spares to shield from EMP (surv-comms-emp).** CISA's first level for spares is: unplug power, data and antenna lines, turn
+   off what can't be unplugged, and wrap spare electronics in aluminum foil or put them in Faraday containers. No source opened says
+   how to make or test one or how well foil works, and none promises any device survives. Today the page suggests a spare radio, a
+   battery or hand-crank radio, batteries and cables, and says to put a Meshtastic radio's antenna back on before switching it on. Say
+   which spares the group wants kept this way, and whether to buy a container.
+260. **EMP: planning for failure (surv-comms-emp).** The page says, as this app's caution, "Plan as if phones and radios may fail: keep
+   the plan on paper and agree meeting points", and that nobody can say for sure whether a particular phone, radio or car would keep
+   working. Say if you agree with that framing.
+261. **Which checked page gets the comms link (surv-fallout-get-ready).** One link block may be added to Get ready for fallout. It now
+   points from "A plan for being apart" to The group's comms plan. The other candidates were the news page (not yet in this branch) and
+   EMP and protecting electronics. Say if you would rather it pointed elsewhere.

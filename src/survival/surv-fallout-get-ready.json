@@ -161,6 +161,10 @@
         {
           "link": "s:surv-fallout-warning",
           "label": "Fallout warning: what to do first"
+        },
+        {
+          "link": "s:surv-comms-group-plan",
+          "label": "The group’s comms plan"
         }
       ]
     },

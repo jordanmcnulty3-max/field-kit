@@ -302,7 +302,8 @@ def test_v77_search_fixture_is_unchanged():
     # that history was removed from GitHub at the v7.8 release, so the check failed in every fresh clone.
     import hashlib
     with open(f, 'rb') as fh:
-        assert hashlib.sha256(fh.read()).hexdigest() == '733dd05b86b7d8dbd8ed42657106dab13fe403edf81922e0dfabdcf01407ccc7'
+        # v7.13 re-recorded one entry, "range" (a ruling in docs/v7.13-rulings.md gives the before and after).
+        assert hashlib.sha256(fh.read()).hexdigest() == 'fa185f3e14629b3e324736e7b56488dc330a5298ff731a115ff4730caec717bc'
 
 
 # ---------- 7. Sightings older than 24 h are drawn as outlines on the map ----------

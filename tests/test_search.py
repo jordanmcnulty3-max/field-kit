@@ -876,8 +876,6 @@ def test_every_id_in_PACKS_exists_and_each_pack_holds_its_category():
     seen = []
     for k in packs:
         assert k['hub'].startswith('s:'), k['hub']
-        if k['topic'] == 'comms' and k['hub'][2:] not in topics:
-            continue   # the comms pack's content lands in batches: until its hub ships, the pack holds only what has landed (checked below)
         assert k['hub'][2:] in topics, k['hub']
         assert topics[k['hub'][2:]]['category'] == k['topic'], k['hub']   # the hub is a topic of its own pack
         assert [i for i in k['protocols'] if i not in protocols] == [], k   # every listed protocol and checklist ships

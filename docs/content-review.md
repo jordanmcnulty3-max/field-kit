@@ -8937,3 +8937,310 @@ ARRL Quick Reference Operating Aids (the session's fetch budget ran out on that 
   30 MHz)": neither band edge is shown; only ARRL's handheld-use line.
 - NWR transmitters: "more than 1000" (weather.gov/nwr) against "more than 985" (NWS Marquette, created 2017): the national page used.
 - § 97.403: current eCFR text not opened; 2002 GPO edition quoted (question for Jordan).
+
+# Comms pack (v7.13): Batch C
+
+Plan, signals and hardening: Comms: where to start (`surv-comms-start`, hub), The group’s comms plan (`surv-comms-group-plan`), Signals
+within the group (`surv-comms-signals`), Radio discipline (`surv-comms-discipline`), EMP and protecting electronics (`surv-comms-emp`),
+Phones when networks are partly up (`surv-comms-phones`); one link block each added to Signal for rescue (to Signals within the group)
+and Get ready for fallout (to The group’s comms plan, in "A plan for being apart"). Writer's record, 2026-12-15. All six are drafts until
+review; `reviewed` 2026-12-15; `asOf` 2026-12-15 on Radio discipline only (it states Meshtastic facts, taken from the Batch A pages and
+their versions: firmware 2.7.26 and 2.8, Android app 2.8.5, iPhone app 2.7.30). Every page below was found with the built-in search and
+opened with fetch on the URL exactly as the search returned it, except one archive.org redirect the fetch tool itself returned (noted).
+Title and publisher were checked on each. Most fetches came from the fetch tool's stored copy. Nothing below was written from memory.
+The fetch budget for the session ran out during research; what was not opened is listed under "Failed or not opened".
+
+## Sources opened (name, URL)
+
+- CISA-EMP: CISA, Electromagnetic Pulse (topic page, undated): https://www.cisa.gov/topics/risk-management/electromagnetic-pulse
+- CISA-EMPGMD: CISA, Electromagnetic Pulse and Geomagnetic Disturbance (undated; latest dated item May 12, 2021): https://www.cisa.gov/emp-gmd
+- CISA-EMPG: CISA / National Coordinating Center for Communications (NCCIC), Electromagnetic Pulse (EMP) Protection and Resilience
+  Guidelines for Critical Infrastructure and Equipment, version 2.2, February 5, 2019:
+  https://www.cisa.gov/sites/default/files/publications/19_0307_CISA_EMP-Protection-Resilience-Guidelines.pdf (first 100,000 of 120,000
+  characters read)
+- FEMA-PG3: FEMA, Planning Guidance for Response to a Nuclear Detonation, third edition (2022; record of change June 12, 2023):
+  https://www.fema.gov/sites/default/files/documents/fema_nuc-detonation-planning-guide.pdf (Section 1.8, pp. 40-41; p. 15; p. 43)
+- CDC-FAQ: CDC, Frequently Asked Questions about Radiation Emergencies (last reviewed April 19, 2022; updated April 12, 2024):
+  https://cdc.gov/radiation-emergencies/faq/index.html
+- EMPC-2004: Report of the Commission to Assess the Threat to the United States from Electromagnetic Pulse (EMP) Attack, Volume 1:
+  Executive Report (2004): https://apps.dtic.mil/sti/tr/pdf/ADA484497.pdf
+- EMPC-2008: Report of the Commission ... Critical National Infrastructures (April 2008): https://apps.dtic.mil/sti/pdfs/ADA484672.pdf
+  (both parts of the stored text read: Preface, chapters 1 and 2; chapters 3 and 6 not in the text)
+- DHS-SHIELD: DHS S&T, Electromagnetic Pulse Shielding Mitigations Best Practice (September 6, 2022):
+  https://www.dhs.gov/science-and-technology/publication/electromagnetic-pulse-shielding-mitigations-best-practice (landing page only:
+  no PDF link in the text, nothing used)
+- CISA-PACE: CISA (NCSWIC), Leveraging the PACE Plan into the Emergency Communications Ecosystem (undated):
+  https://cybersecurity.gov/sites/default/files/2023-05/23_0426_ncswic_PACE-Plan_508.pdf; landing page
+  https://cisa.gov/resources-tools/resources/leveraging-pace-plan-emergency-communications-ecosystem; flyers (undated):
+  https://www.cisa.gov/sites/default/files/2025-02/Updated_PACE_Flyer_022025.pdf,
+  https://cisa.gov/sites/default/files/2024-10/2024_NCSWICPTE_Set_Your_Pace_Flyer.pdf
+- FEMA-FCP: FEMA, Family Emergency Communication Plan (FEMA P-1094; date cut off at "July 201"), copy hosted by the National Weather
+  Service: https://www.weather.gov/media/ilx/Hydro/FSAW/family-emergency-communication-plan.pdf
+- FCC-CDE: FCC Consumer Connections, Communicating During an Emergency (file label 6.6.18):
+  https://www.fcc.gov/sites/default/files/communicating_during_an_emergency_english.pdf
+- FCC-TIPS: FCC, FCC/FEMA Tips for Communicating During an Emergency (web page, last updated September 3, 2019):
+  https://www.fcc.gov/emergency
+- FCC-WEA: FCC CGB, Wireless Emergency Alerts (consumer guide PDF, undated, mentions the October 4, 2023 test):
+  https://www.fcc.gov/sites/default/files/Wireless_Emergency_Alerts_wea.pdf; FCC WEA guide web page (last updated July 31, 2019):
+  https://www.fcc.gov/consumers/guides/wireless-emergency-alerts-wea
+- NPS-TRIP: National Park Service, Trip Plan (last updated July 10, 2023): https://www.nps.gov/articles/gtgtripplan.htm
+- NPS-OEP: National Park Service, Outdoor Emergency Plan (last updated June 21, 2023): https://home.nps.gov/articles/gtgemergencyplan.htm;
+  PDF https://www.nps.gov/subjects/healthandsafety/upload/NPS-Outdoor-Emergency-Plan-508c.pdf (nothing used from the PDF)
+- CDC-EVAC: CDC, What to Do to Evacuate in a Chemical Emergency (June 10, 2026): https://www.cdc.gov/chemicalemergencies/evacuate-how.html
+- ARRL-2019: ARRL, A Quick Trainer and Field Resource Guide for the Emergency Communicator (August 2019):
+  https://arrl.org/files/file/Public Service/ARES/ARESFieldResourcesManual_rev10-2019.pdf
+- UTAH: Be Ready Utah, Emergency Signaling: https://beready.utah.gov/?p=4067
+- BOATED: Boat Ed (Kalkomey, "official state-delegated provider"), paddlesports study guide, Whistle Signals:
+  https://www.boat-ed.com/paddlesports/studyGuide/Whistle-Signals/11109901_700137193
+- FM21-60: US Army FM 21-60, Visual Signals (September 30, 1987), text copy:
+  https://dn720307.ca.archive.org/0/items/fm21_60/fm21_60_text.pdf (title and date confirmed also on
+  https://elon.edu/assets/docs/rotc/FM 21-60 Visual Signals.pdf, which carries no figure text)
+- FAS-TC: FAS Secrecy blog, Army hand (March 2017): https://fas.org/blogs/secrecy/2017/03/army-hand (dates TC 3-21.60 to March 2017;
+  says nothing of FM 21-60)
+- FM6-02.53: US Army FM 6-02.53, Tactical Radio Operations (August 5, 2009): searched URL
+  https://archive.org/download/MManuals/Fm6-02-53TacticalRadioOperations.pdf, which the fetch tool returned as a redirect to
+  https://ia601500.us.archive.org/28/items/MManuals/Fm6-02-53TacticalRadioOperations.pdf, fetched (text to chapter 4 only)
+- Field Kit's own code and text (not web pages): `src/survival-tools.js` (Comms card standing line, SOS light warning), `src/tac-team.js`
+  (teammate age, 30 minutes dashed and hollow), `src/tac-tools.js` and `src/shell.html` ("Save map for offline", "Saved maps"),
+  `src/search.js` (screen titles "Markers", "Saved maps").
+- Batch A topics and older checked topics, quoted or cited by name: Meshtastic radios: strengths and limits, Set up the private channel,
+  Radio set-up and housekeeping, How far radios reach, Radio batteries and charging, Signal for rescue, Get ready for fallout, Fallout
+  warning, How long to stay in, Food from the land: where to start.
+
+## Failed or not opened
+
+- FCC-FEMA tips PDF https://Fcc.gov/sites/default/files/fcc-fema_tips_for_communicating_during_an_emergency.pdf: client error, nothing
+  retrieved (the web page FCC-TIPS was used instead).
+- Ready.gov https://www.ready.gov/plan and https://ready.gov/evacuation: client error, nothing retrieved. No Ready.gov page was opened
+  this batch; Ready.gov points are quoted from Get ready for fallout, where they were checked.
+- Ready.gov nuclear explosion (UNT web archive copy) https://webarchive.library.unt.edu/web/20201218020342/https://www.ready.gov/nuclear-explosion:
+  empty page. No Ready.gov EMP text was found.
+- US Army TC 3-21.60, Visual Signals (March 2017) https://irp.fas.org/doddir/army/tc3-21-60.pdf: empty, twice. The 1987 FM 21-60 text is
+  used instead and named with its year (D254).
+- army.mil, Adapting to Multi-Domain Battlefield: Developing Emissions Control SOP: not fetched, session fetch budget exhausted.
+- FEMA-PG3 Appendix 1.1 (EMP detail, pp. 168-170): not in the retrieved text.
+- EMPC-2008 telecommunications and transportation chapters (cell phones, handheld radios, vehicle tests): not in the retrieved text.
+- FM 6-02.53 chapter 11 (transmission security tables): not in the retrieved text.
+- No CISA page on phones was opened; the phones page rests on FCC, FEMA and the app's own pages.
+
+## Item by item: every number, rule, "never" and step order
+
+### Comms: where to start (`surv-comms-start`, new, hub)
+
+- PACE definitions (CISA-PACE flyers): Primary "The best and intended method of communications."; Alternate "Another common, but less
+  optimal method."; Contingency "may not be as fast, convenient, or reliable, but it can accomplish the task."; Emergency "method of last
+  resort", "may cause delays and affect operations". PACE "produces strategies and redundancies that maintain communications despite
+  disrupted communications networks." PACE plan PDF p. 2: Primary "a typical day-to-day method of communication"; Contingency used "if
+  both Primary & Alternate have failed"; Emergency "if all other levels are not working".
+- "Never use the same path twice": "The same communications path or method should never be used more than once" (p. 2); "Redundant
+  communications cannot rely on an impacted method" (p. 1); email, Facebook and texting no value if all depend on cellular data (p. 2).
+- Move on failure, trigger set beforehand: "A PACE plan moves from level to level based on failures of the current communication mode"
+  (p. 2); move "once failures of the current mode are confirmed", trigger points set in advance (p. 4).
+- Practise: "Public safety organizations should practice the PACE plan during training and exercises" (p. 2); training and exercises
+  "identify issues and leads to improvements" (p. 4); flyers: "Developing and practicing" PACE plans improves resiliency.
+- The group example table (phones, Meshtastic, handhelds, meeting points) is the app's suggestion, labelled on the page (D250).
+- "A Meshtastic radio is most often used through a phone connected to it": Meshtastic radios: strengths and limits ("connects a phone to
+  it, most often by Bluetooth"). "A flat phone can take the radio level down with it. Keep phones charged" is the app's caution (D250).
+- Gear table: phone text line FEMA-FCP ("If you are using a mobile phone, a text message may get through when a phone call will not.");
+  Meshtastic row from Meshtastic radios: strengths and limits; handheld row "Talking by voice, radio to radio" is labelled "this app's
+  summary" (no Batch B page in this worktree to cite; D251); battery or hand-crank radio row quoted from Get ready for fallout (Ready.gov:
+  "keeps working when other ways of getting news fail"; CDC NOAA weather radio; extra batteries); whistle row UTAH ("The sound of a whistle
+  can carry much further than the sound of a human voice").
+- Before anything happens, step order is the app's: plan, copies (FEMA-FCP: "Make copies of your Family Emergency Communication Plan for
+  each member of the household to carry" in a wallet, backpack or purse; post a copy in a central location such as the refrigerator),
+  private channel (Batch A), group plan, charge (FCC-CDE "Fully charge mobile phones, devices, batteries and portable rechargers."),
+  review yearly (FEMA-FCP "Review, update and practice your Family Emergency Communication Plan at least once a year").
+- "Keep it to yourselves": Signal for rescue sentence quoted word for word.
+- doFirst: items 1 and 5 CISA-PACE and FEMA-FCP as above; 2 FEMA-FCP; 3 and 4 point to pages.
+- Links: every comms topic in this worktree by exact title, and u:commscard "Comms card". Left out because the pages are not in this
+  worktree (the validator rejects unknown links): s:surv-comms-handhelds, s:surv-comms-channel-plan, s:surv-comms-news,
+  s:surv-comms-procedure (Batch B). The gear table names "the handheld radio pages in this category" without a link.
+
+### The group’s comms plan (`surv-comms-group-plan`, new; owner of check-in practice)
+
+- Meeting places (FEMA-FCP): neighborhood ("a place in your neighborhood where your household members will meet"); "a place where your
+  family will meet if a disaster happens when you are not at home"; out of town ("could be the home of a relative or family friend").
+- Copies to carry, a copy posted at home, yearly review: FEMA-FCP as above. "A phone with a flat battery can't show the card; paper can"
+  is the app's caution.
+- Warn quotes the Comms card's standing line exactly: "Never type a channel key or password here." (`src/survival-tools.js`).
+- Check-in times: no source gives check-in times for a household group (looked for: FEMA-FCP, CISA-PACE, ARRL-2019, NPS pages). Picking
+  times, keeping a check-in to "who you are, and whether all is well" are the app's suggestions (D251). "Don't say where you are on a
+  channel outsiders can hear" points to Radio discipline.
+- Acting after a missed check-in: NPS-TRIP: the plan holds "expected return date and time"; the trusted contact first tries the number in
+  the plan, then contacts authorities if the visitor does not return "by the expected date and time noted in their Trip Plan". Written as
+  "tries to reach you, then acts"; the authorities step is not carried over (no 911 / no outside help assumed).
+- Listening times: ARRL-2019 Appendix 6 (Wilderness Protocol, p. 87): monitor "five minutes beginning at the top of the hour, every three
+  hours" from 7 AM to 7 PM. The page does not give battery as the reason; the battery reason is the app's suggestion, labelled (D251).
+  Its frequencies are not given (Batch B owns frequencies). FCC-CDE: "Switch phones and devices to power-saving modes and turn off when
+  not in use." ARRL-2019 p. 32: minimum power "conserves batteries". "A Meshtastic radio that is switched off can't pass messages on" is
+  the app's caution (follows from Overview's repeat-by-each-radio, not stated); "keep one radio on and charged at home" the app's
+  suggestion. Power Saving turns Bluetooth off: Radio batteries and charging (Power configuration).
+- Goes silent, step order is the app's: keep trying; go down PACE (CISA-PACE p. 2, 4); the map (Field Kit: `src/tac-team.js`, teammate
+  pin shows "how long ago it was heard", dashed and hollow after 30 minutes, only with the "Radio link (testing)" switch on and a private
+  primary); act at the agreed time, at least one other person (the app's caution, D252), tell someone where and when back (quoted
+  meaning from Food from the land: where to start, "tell someone where you are going and when you will be back (American Heart
+  Association, NYS DEC)"); NPS-OEP heading "Go to the last known place"; meeting points and notes.
+- "Terrain is the biggest limit": How far radios reach ("Terrain is the number one limit"). Batteries run down: Radio batteries and
+  charging.
+- Fallout warn: "Don't go out to get family: stay where you are (CDC)." quoted word for word from Fallout warning; How long to stay in
+  rules going out (as Food from the land: where to start says).
+- Meeting points list: FEMA-FCP (three places); "times to be at the meeting point" the app's suggestion; CDC-EVAC "Leave a note in your
+  home saying where you are going."; a note at the meeting point with the time is the app's suggestion; "anyone can read a note" the
+  app's caution (D256). Markers and Saved maps: Field Kit screens ("Markers", "Saved maps").
+- Keywords: "check-in" and "check in times" were tried and removed: they put this page second for the pinned search "check" and pushed
+  Hypothermia out of its first five (`NARROWED['check']`). See the rulings.
+
+### Signals within the group (`surv-comms-signals`, new)
+
+- BOATED: "Also make sure that everyone in your group knows and will be using the same signals."; "In some locations, paddlers also might
+  blow a whistle once to get another person's attention or five times to signal danger."; "In an emergency, paddlers usually blow a
+  whistle three times on a river" / "five times in coastal areas or harbors with larger vessels" (five-blast emergency not used: three is
+  the app's distress signal everywhere, as Signal for rescue says).
+- UTAH: whistle "can carry much further than the sound of a human voice and takes a lot less effort than shouting"; as long as you can
+  breathe you can blow a whistle; three blasts universal distress; lost at night, flash a light at passing aircraft in a repeated series
+  of three (written "At night, flash a light in a repeated series of three"); SOS is three dots, three dashes, three dots, a series of
+  threes; "Do This": practise signalling, then teach others how and when to use it.
+- Signal for rescue quoted word for word twice (summary "Three of anything ..."; the hostile-situation sentence).
+- SOS light: Field Kit `src/survival-tools.js` WARNING "A flashing screen can be seen from far away and gives away your position."
+  quoted; flashing SOS and a steady light (Start and steady buttons; design spec 5.4).
+- "Give each child a whistle and teach them three blasts for help" and "write the group's signals in Notes on the Comms card": the app's
+  suggestions, labelled (D255).
+- Hand and arm signals, FM21-60 (1987): HALT fig. 2-7 "Raise the hand upward to the full extent of the arm, palm to the front." held until
+  understood; FREEZE fig. 2-63 "Raise the fist to head level."; JOIN ME, FOLLOW ME, or COME FORWARD fig. 2-31 point toward the person,
+  "beckon by holding the arm horizontally to the front, palm up" and motion toward the body; ASSEMBLE or RALLY fig. 2-30 "Raise the arm
+  vertically overhead, palm to the front, and wave in large, horizontal circles."; DISREGARD PREVIOUS COMMAND (AS YOU WERE) fig. 2-4
+  "Raise both arms and cross wrists above the head, palms to the front." TAKE COVER (fig. 2-36) and ARE YOU READY (fig. 2-2) had no text
+  and are left out. No drawings (spec 8). The newer TC 3-21.60 (2017) could not be opened (D254).
+- Notes: CDC-EVAC as above; time and where you went, the app's suggestion; "No source opened gives marks or trail signs to leave" (looked
+  for on UTAH, NPS-OEP, CDC-EVAC; Army trail marks not found in FM21-60's retrieved text).
+
+### Radio discipline (`surv-comms-discipline`, new)
+
+- FM6-02.53 (2009): p. 3-7 para 3-36 "the radio is the most detectable means of electronic communications"; p. 4-1 para 4-4 frequency
+  hopping "hinders threat intercept and jamming units from locating or disrupting friendly communications" (written "Armies keep units
+  whose job is to intercept radio traffic and find where it comes from"; used only as the reason to keep transmissions short); p. 4-2 para
+  4-7 "operate on the minimum power necessary to maintain reliable communications". "Assume anything you send can be heard, and that the
+  signal can show roughly where you are" is the app's caution.
+- ARRL-2019 p. 32 "Listen much, transmit little."; p. 33 "Keep transmissions to a minimum."; p. 32 minimum power conserves batteries.
+- Open channel: Meshtastic default or public key readable by anyone (Encryption, via Batch A). "Any handheld radio channel, which anyone
+  tuned to it can hear" is the app's caution pointing to Batch B's pages (D257). The two "never say" items and "positions travel only on
+  the private Meshtastic channel; meeting points face to face or on paper" are the app's rule (D257).
+- Meshtastic defaults, each as Batch A states it (Batch A record, same pages): published default key readable by anyone (Encryption);
+  unchanged default channel shares location with all nodes in range (Configuration Tips); smart broadcast on by default, "more often only
+  when it has moved far enough to matter" (Position Configuration); header never encrypted, length visible (Encryption, Known
+  limitations); long name broadcast (Android app, Settings — Radio & User); public MQTT may publish locations of all nodes (Configuration
+  Tips); MQTT uplink and downlink off by default (Channel Configuration); position precision on the channel (Set up the private channel).
+  "Don't use a full real name or anything that says where you live" is the app's caution (D258).
+- Warn agrees with Batch A's private-channel rule word for word in substance: nothing sent or shown unless channel 0 has a private key;
+  never rely on a private second channel (Field Kit, v7.11).
+- SOS light warning quoted; "Use signals only when the need is worth it" is the app's caution.
+
+### EMP and protecting electronics (`surv-comms-emp`, new; owner of EMP)
+
+Every EMP claim on the page, with its source:
+- "An EMP (electromagnetic pulse) is a side effect of a nuclear detonation that produces a surge of energy, and the surge can damage
+  electronic devices": CDC-FAQ ("An EMP is a side effect of a nuclear detonation that produces a surge of energy."; "This surge can damage
+  electronic devices."). These are the CDC lines left for this pack (content-review, Get ready for fallout record).
+- "EMP attacks are linked with nuclear weapons exploded high above the earth": CISA-EMP / CISA-EMPGMD ("intentional attacks using
+  high-altitude nuclear detonations"; the pages also list specialized conventional munitions and non-nuclear directed energy devices, not
+  used). "About 25 to 250 miles (40 to 400 km) up": EMPC-2004 p. 4 "detonation of a nuclear warhead at altitudes of about 40 to 400
+  kilometers" (miles are the app's conversion: 40 km = 24.9 mi, 400 km = 248.5 mi, written "about 25 to 250").
+- "Effects can range from local to regional to continental": CISA-EMP ("Effects can range from highly local to regional to continental,
+  depending upon the nature of the incident").
+- Ground burst: FEMA-PG3 p. 15 "EMPs can disrupt or damage some electronic equipment within a few miles."; p. 40 "EMP from a low-altitude
+  detonation is generally limited to a Source Region EMP (SREMP)."; "Large voltage/current surges in long power lines and other
+  conductors that pass near the detonation."; p. 41 surges "can damage unprotected equipment plugged into wall sockets up to 9 miles away"
+  (14 km is the app's conversion of 9 miles = 14.5 km, written "14"); "Temporary (hours to days) power outages may extend tens of miles
+  beyond the blast damage area".
+- "No report ... of EMP harming people directly at the levels it studied": EMPC-2004 p. 4 "EMP is not reported in the scientific
+  literature to have direct effects on people in the parameter range of present interest."
+- Solar storms: CISA-EMPGMD ("extreme GMD events associated with solar coronal mass ejections"; "widespread and long-lasting damage to
+  electric power systems, satellites").
+- "Any electronics not protected against it, the electric grid, communications equipment, water systems and transport": CISA-EMP ("may
+  damage or disable large sections of the national electric grid"; "communications equipment, water and wastewater systems, and
+  transportation modes"; any electronics system not protected against extreme EMP events).
+- "Cables act as antennas": CISA-EMPG p. 13 "The primary issue is that cables act as antennas to conduct EMP energy to unprotected
+  equipment." Plugged in or connected to long wires and antennas most at risk: CISA-EMPG p. 13 with FEMA-PG3 p. 40-41 (surges in long
+  lines; equipment plugged into wall sockets).
+- "Small electronics without cables, such as cell phones and handheld two-way radios, are relatively resilient, but the networks and power
+  they depend on are not": CISA-EMPG p. 13 "small electronics without cables, such as cell phones and land mobile radios, are relatively
+  resilient to EMP" / "their supporting infrastructures are not" ("land mobile radios" written "handheld two-way radios"; "networks and
+  power" stands for "supporting infrastructures").
+- "Small devices can still be disrupted, especially if they are switched on or charging": CISA-EMPG p. 13 "small devices can be
+  disrupted, particularly if they are turned on and/or charging when the EMP occurs."
+- Radios: EMPC-2004 p. 28: radio systems connected to antennas, power lines, telephone lines or other extended conductors "subject to
+  substantial EMP damage"; devices not so connected "are likely to be operable in the post-attack interval". The page adds "Likely is
+  not certain." (the app's words, Review Focus 4).
+- Cars: EMPC-2004 p. 37 "temporary and in some cases unrecoverable engine shutdown".
+- Warn "No source opened promises that any device will survive an EMP, shielded or not": none of CISA-EMP, CISA-EMPGMD, CISA-EMPG,
+  FEMA-PG3, CDC-FAQ, EMPC-2004, EMPC-2008, DHS-SHIELD gives such a promise. "Plan as if phones and radios may fail" is the app's caution.
+- Spares (CISA-EMPG Table 1, Level 1, p. iii): "Unplug power, data, and antenna lines from spare equipment where feasible."; "Turn off
+  equipment that cannot be unplugged and is not actively being used."; "Wrap spare electronics with aluminum foil or put in Faraday
+  containers." Levels 3 and 4 (30 dB and 80 dB through 10 GHz) are for facilities and are not used. No source opened says how to make or
+  test a Faraday container or how well foil works (looked for: CISA-EMPG first 100,000 characters, DHS-SHIELD landing page, CISA-EMP,
+  FEMA-PG3): the page says so.
+- Which spares to keep is the app's suggestion (D259). "Put its antenna back on before you switch it on": How far radios reach ("Never
+  switch a radio on without its antenna", LoRa Antenna Selection, via Batch A); this reconciles CISA's "unplug antenna lines" with
+  Meshtastic's antenna warning.
+- Afterwards (CDC-FAQ): "If your electronic devices with batteries are not working, you can try taking the batteries out of the device",
+  then putting them back and restarting; "Other devices may only require resetting switches and circuit breakers to work again."; "Do not
+  go outside to reset breakers." FEMA-PG3 p. 43 "AM/FM radio is best, but television, cellphone, or internet options are viable, if
+  available."
+- Unknowns: EMPC-2008 Preface, only limited EMP vulnerability testing had been done for modern electronic systems and components, "the
+  Commission sponsored illustrative testing of current systems and infrastructure components"; chapter 1 "the simulator did not
+  completely replicate all characteristics of a threat-level EMP environment"; EMPC-2004 p. 16 "Very little research and development
+  addressing EMP-related system response protection and recovery issues has been done"; FEMA-PG3 p. 43 "there is uncertainty about what
+  would occur if a nuclear device exploded in a modern U.S. city"; CISA-EMPGMD "the historical rarity of extreme GMD events limits
+  availability of data useful for predictive analysis." "Nobody can say for sure whether a particular phone, radio or car would keep
+  working" is the app's caution resting on these.
+- Agreement: no other topic says "electromagnetic" (grep of src/survival at the start of the batch); Get ready for fallout's radio to keep
+  (battery or hand-crank, NOAA weather radio preferred, extra batteries) is linked, not restated; "Don't go outside to reset breakers"
+  agrees with Fallout warning's stay-inside rule.
+
+### Phones when networks are partly up (`surv-comms-phones`, new)
+
+- FCC-CDE: "Fully charge mobile phones, devices, batteries and portable rechargers."; "Try texting if calls don't go through."; "Call 911
+  only when necessary and limit non-emergency calls." (only the limit on non-emergency calls is used: no 911 in the app's text);
+  "Avoid repetitive redialing."; "Switch phones and devices to power-saving modes and turn off when not in use."
+- FCC-TIPS headings: "Charge Your Wireless Phone, Laptop, or Tablet if a Storm Is Coming"; "Make Sure Family and Other Contacts Know How
+  to Send Mobile Texts"; "Try Texting in Non-Emergency Situations"; "Limit Non-Emergency Phone Calls". The page is FCC's and names FEMA in
+  its title ("FCC and FEMA" on the topic page).
+- FEMA-FCP: "If you are using a mobile phone, a text message may get through when a phone call will not."; "Store at least one emergency
+  contact under the name 'In Case of Emergency' or 'ICE'"; a household landline and analog phone, battery backup if cordless, for when
+  "mobile phone service is unavailable".
+- Get ready for fallout quoted word for word: "Have several ways to get emergency alerts, including your area’s community alerts and the
+  FEMA app (Ready.gov)."
+- Battery: US Department of Energy and the Bluetooth line, both via Radio batteries and charging (Batch A record); car charging and
+  carbon monoxide by link.
+- WEA (FCC-WEA PDF): "Alerts are free. Customers do not pay to receive WEA."; "Consumers do not need to sign up for this service."; "A WEA
+  alert appears on the screen of the recipient's handset as a text-like message."; "accompanied by a unique attention signal and
+  vibration"; "Are WEAs text messages? No."; received "in the vicinity of and receiving service from a cell tower of a wireless carrier
+  that participates in WEA"; not "if your device is roaming on a provider network that does not support the WEA service"; "Participating
+  carriers may allow consumers to block all but National Alerts."; "Consumers cannot block National Alerts", issued "by the President of
+  the United States or the Administrator of FEMA". FCC WEA web page: "WEA enables government officials to target emergency alerts to
+  specific geographic areas". "With no working tower nearby, no alert can reach the phone" follows from the tower sentence.
+- Field Kit: "Save map for offline" (Tools sheet, `src/tac-tools.js`), "Saved maps" (`src/shell.html`), "Saved ... It works offline now."
+  (`src/map.js`); the app is an offline reference (shell meta description).
+- Not found: Wi-Fi calling, social media, how long a phone battery lasts, whether GPS works without cell service: none on the pages
+  opened; not written.
+
+### Link blocks on checked topics
+
+- Signal for rescue: one block `s:surv-comms-signals` "Signals within the group", after the hostile-situation paragraph; nothing else.
+- Get ready for fallout: one block `s:surv-comms-group-plan` "The group’s comms plan" at the end of "A plan for being apart"; nothing
+  else. `tests/test_survival_home.py` (v7.4 comparison) now filters this block as it filters the land pack's.
+
+## Conflicts and which was used
+
+- Whistle: five blasts mean "danger" (BOATED, some locations) and "emergency" in coastal areas (BOATED); three is distress (UTAH, Signal
+  for rescue). Three is used for help; one and five are shown as "in some places", for the group to agree (D255).
+- Hand and arm signals: FM 21-60 (1987) against the newer TC 3-21.60 (2017), which could not be opened. The 1987 text is used, named with
+  its year (D254).
+- EMP and radios: CISA-EMPG "relatively resilient" and EMPC-2004 "likely to be operable" against no source promising survival: the page
+  gives both and says "Likely is not certain" (more cautious reading).
+- Unplugging antenna lines from spares (CISA-EMPG) against "never switch a radio on without its antenna" (Meshtastic, via How far radios
+  reach): both kept, in order (store unplugged and off; antenna back on before switching on).
+- The Comms card has a "Meshtastic channel name" field; Set up the private channel (Batch A) says "Never type the channel key or the
+  channel name into the Comms card". This batch does not mention the channel name; logged for Jordan (D253).
+- Meshtastic radios: strengths and limits still says "is in Range and repeaters" in its "What it can’t do" list after the retitle to "How
+  far radios reach" (Batch A text, not edited here; for Task 7).

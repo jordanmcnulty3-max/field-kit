@@ -814,6 +814,8 @@ def _v74_text(name):
 # the land pack (v7.7) adds a second link block to one of them (spec 7, Fallout): filtered out here after checking it is there exactly once
 CHECKED_LAND_LINKS = {'surv-fallout-water-and-food': 's:surv-land-after-fallout',
                       'surv-priorities': 's:surv-land-start'}   # and Priorities one block to the land hub (land plan, Task 7)
+# the comms pack (v7.13) adds one link block to Get ready for fallout (comms plan, Global Constraints): filtered out the same way
+CHECKED_COMMS_LINKS = {'surv-fallout-get-ready': 's:surv-comms-group-plan'}
 
 
 @pytest.mark.parametrize('tid,target', sorted(CHECKED_FOOD_LINKS.items()))
@@ -822,11 +824,13 @@ def test_the_checked_topics_differ_from_v74_release_by_one_added_link_block(tid,
     extra = []
     now_sections = json.loads(json.dumps(now['sections']))
     assert len(now_sections) == len(was['sections']), tid
-    if tid in CHECKED_LAND_LINKS:
-        land = [b for sn in now_sections for b in sn['blocks'] if b.get('link') == CHECKED_LAND_LINKS[tid]]
-        assert land == [{'link': CHECKED_LAND_LINKS[tid], 'label': _title_of(CHECKED_LAND_LINKS[tid])}], land
+    for later in (CHECKED_LAND_LINKS, CHECKED_COMMS_LINKS):
+        if tid not in later:
+            continue
+        added_later = [b for sn in now_sections for b in sn['blocks'] if b.get('link') == later[tid]]
+        assert added_later == [{'link': later[tid], 'label': _title_of(later[tid])}], added_later
         for sn in now_sections:
-            sn['blocks'] = [b for b in sn['blocks'] if b.get('link') != CHECKED_LAND_LINKS[tid]]
+            sn['blocks'] = [b for b in sn['blocks'] if b.get('link') != later[tid]]
     for sn, sw in zip(now_sections, was['sections']):
         assert sn['h'] == sw['h'], tid
         bn, bw = sn['blocks'], sw['blocks']

@@ -118,6 +118,7 @@ def test_draft_topics_keep_placeholder_source_and_all_topics_validate():
     keys |= {'u:' + n for n in TOOL_NAMES}   # survival tool keys, as build.py allows them
     keys |= {'s:' + t['id'] for t in topics}
     keys |= {'a:' + n for n in ('map', 'position', 'ballistics', 'areas', 'waypoints', 'settings')}   # app screens, as build.py allows them
+    keys |= {'t:tq', 't:cpr', 't:rate', 't:burn', 'r:9line', 'r:mist'}   # Emergency tools and reports, as build.py allows them
     errors, _warnings = validate_topics(topics, set(figs.F), keys)
     assert errors == []
 

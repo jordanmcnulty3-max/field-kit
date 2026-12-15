@@ -1,0 +1,137 @@
+{
+  "id": "surv-comms-discipline",
+  "title": "Radio discipline",
+  "category": "comms",
+  "keywords": [
+    "radio discipline",
+    "radio security",
+    "opsec",
+    "transmission security",
+    "radio silence",
+    "what radios give away"
+  ],
+  "summary": "Radio is the easiest kind of communication to detect, and a signal can be traced to where it was sent from. Transmit only when you need to, keep it short, use the lowest power that works, and never say where anyone is or what the group plans on a channel outsiders can hear. On the factory settings a Meshtastic radio shares its position with anyone in range.",
+  "sections": [
+    {
+      "h": "Why it matters",
+      "blocks": [
+        {
+          "list": [
+            "The radio is the most detectable means of electronic communication (US Army FM 6-02.53, 2009).",
+            "Armies keep units whose job is to intercept radio traffic and find where it comes from (FM 6-02.53). Assume anything you send can be heard, and that the signal can show roughly where you are (this app’s caution).",
+            "From Signal for rescue: “In a hostile situation, remember that any signal can also show your position to people you don’t want to find you.”"
+          ]
+        },
+        {
+          "link": "s:surv-signal-for-rescue",
+          "label": "Signal for rescue"
+        }
+      ]
+    },
+    {
+      "h": "Keep it short",
+      "blocks": [
+        {
+          "list": [
+            "“Listen much, transmit little.” Keep transmissions to a minimum (ARRL, 2019).",
+            "Use the minimum power that keeps communication reliable (FM 6-02.53). Lower power also saves batteries (ARRL, 2019).",
+            "Talk at the agreed check-in and listening times, not all day (The group’s comms plan)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-group-plan",
+          "label": "The group’s comms plan"
+        }
+      ]
+    },
+    {
+      "h": "Never on an open channel",
+      "blocks": [
+        {
+          "p": "An open channel is one outsiders can hear or read: a Meshtastic channel with the default or any public key (Meshtastic, Encryption), and any handheld radio channel, which anyone tuned to it can hear (this app’s caution; the handheld radio pages in this category say more). On an open channel, never say (this app’s rule):"
+        },
+        {
+          "list": [
+            "where anyone is, where the group lives, or where it keeps supplies;",
+            "what the group plans: where and when it will move or meet."
+          ]
+        },
+        {
+          "p": "Positions travel only on the group’s private Meshtastic channel; meeting points are agreed face to face or on paper (this app’s rule)."
+        }
+      ]
+    },
+    {
+      "h": "What a Meshtastic radio shares by default",
+      "blocks": [
+        {
+          "list": [
+            "On the factory settings the primary channel uses a published key: anything sent with it can be read by anyone (Meshtastic, Encryption).",
+            "Left unchanged, your location is shared with every radio in range on the default channel (Meshtastic, Configuration tips).",
+            "Smart broadcast is on by default: the radio sends its position more often only when it has moved far enough to matter (Meshtastic, Position configuration).",
+            "Even on a private channel, the packet header is never encrypted, and anyone can see how long each message is (Meshtastic, Encryption; Known limitations of encryption).",
+            "The long name is the name your radio broadcasts (Meshtastic, Android app). Don’t use a full real name or anything that says where you live (this app’s caution).",
+            "Connecting a radio to the public MQTT server may publish the locations of all radios in your mesh to the internet (Meshtastic, Configuration tips). Leave MQTT uplink and downlink off; they are off by default (Meshtastic, Channel configuration).",
+            "How exact the positions are is set on the channel (Set up the private channel and share it by QR)."
+          ]
+        },
+        {
+          "warn": "Field Kit sends nothing and shows nothing from the radio unless the radio’s primary channel (channel 0) has a private key. Make the primary channel itself private; never rely on a private second channel (Field Kit)."
+        },
+        {
+          "link": "s:surv-comms-private-channel",
+          "label": "Set up the private channel and share it by QR"
+        },
+        {
+          "link": "s:surv-comms-radio-setup",
+          "label": "Radio set-up and housekeeping"
+        },
+        {
+          "link": "s:surv-comms-meshtastic",
+          "label": "Meshtastic radios: strengths and limits"
+        }
+      ]
+    },
+    {
+      "h": "Lights and signals",
+      "blocks": [
+        {
+          "p": "Lights show where you are too. Field Kit’s SOS light warns: “A flashing screen can be seen from far away and gives away your position.” Use signals only when the need is worth it (this app’s caution)."
+        },
+        {
+          "link": "s:surv-comms-signals",
+          "label": "Signals within the group"
+        },
+        {
+          "link": "u:sos",
+          "label": "SOS light"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "US Army FM 6-02.53, Tactical Radio Operations (August 5, 2009), paragraphs 3-36, 4-4 and 4-7",
+      "used": "The radio is the most detectable means of electronic communications; threat intercept units locating communications (as the reason to keep transmissions few and short); operate on the minimum power necessary for reliable communications"
+    },
+    {
+      "name": "ARRL, A Quick Trainer and Field Resource Guide for the Emergency Communicator (August 2019), pages 32 and 33",
+      "used": "“Listen much, transmit little.”; keep transmissions to a minimum; minimum power conserves batteries"
+    },
+    {
+      "name": "Meshtastic (docs version 2.8): Encryption; Known Limitations of Meshtastic’s Encryption; Configuration Tips; Position Configuration; Channel Configuration; Android app, Settings — Radio & User as opened for the Meshtastic topics in this app, checked against firmware 2.7.26 (stable) and 2.8, the Android app 2.8.5 and the iPhone app 2.7.30",
+      "used": "Default primary key published and readable by anyone; unchanged default channel shares location with all nodes in range; smart broadcast on by default; header never encrypted; message length not hidden; the long name is broadcast; public MQTT may publish the locations of all nodes; MQTT uplink and downlink off by default; position precision set per channel"
+    },
+    {
+      "name": "Field Kit (this app): the radio link (from version 7.11) and the SOS light",
+      "used": "Nothing sent or shown unless the primary channel (channel 0) has a private key; a public primary with a private second channel refused; the SOS light’s warning, quoted word for word"
+    },
+    {
+      "name": "Signal for rescue (a topic in this app)",
+      "used": "The hostile-situation sentence, quoted word for word"
+    }
+  ],
+  "reviewed": "2026-12-15",
+  "asOf": "2026-12-15",
+  "draft": true
+}

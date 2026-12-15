@@ -1,0 +1,195 @@
+{
+  "id": "surv-comms-group-plan",
+  "title": "The group’s comms plan",
+  "category": "comms",
+  "keywords": [
+    "comms plan",
+    "listening times",
+    "gone silent",
+    "someone missing",
+    "meeting point",
+    "rally point",
+    "paper copy"
+  ],
+  "summary": "Write down when the group checks in, when radios are listened to, what to do when someone goes silent, and where to meet if every radio fails. Keep it on the Comms card on each phone and on paper with each person. Anyone who goes looking takes someone with them, and during a fallout warning nobody goes out at all.",
+  "doFirst": [
+    "Someone silent? Keep trying at each check-in time, and go down the group’s list of ways to reach them: alternate, then contingency, then emergency (CISA).",
+    "Anyone who goes looking takes at least one other person, and tells the others where they are going and when they will be back (this app’s caution).",
+    "During a fallout warning nobody goes out to look. Fallout warning says: “Don’t go out to get family: stay where you are (CDC).”",
+    "If every radio has failed, go to the meeting point at the agreed time."
+  ],
+  "sections": [
+    {
+      "h": "Write it down",
+      "blocks": [
+        {
+          "list": [
+            "The four ways to reach each other, in order (Comms: where to start).",
+            "Check-in times and listening times (below).",
+            "What to do when someone goes silent (below).",
+            "Meeting points: one in your neighborhood, one for when something happens while you are away from home, and one out of town, such as the home of a relative or friend (FEMA)."
+          ]
+        },
+        {
+          "p": "Keep it on the Comms card on each phone. Make copies for each person to carry in a wallet, backpack or purse, and post a copy at home in a central place, such as the refrigerator (FEMA). A phone with a flat battery can’t show the card; paper can (this app’s caution)."
+        },
+        {
+          "warn": "Never write a channel key or password on the card or on paper. The Comms card says the same: “Never type a channel key or password here.”"
+        },
+        {
+          "p": "Review, update and practise the plan at least once a year (FEMA). Practice finds the problems before they matter (CISA)."
+        },
+        {
+          "link": "u:commscard",
+          "label": "Comms card"
+        },
+        {
+          "link": "s:surv-comms-start",
+          "label": "Comms: where to start"
+        }
+      ]
+    },
+    {
+      "h": "Check-in times",
+      "blocks": [
+        {
+          "p": "A check-in is a set time when everyone reports in, so that a missed one is noticed. No source opened gives check-in times for a group like yours: pick your own and write them on the Comms card (this app’s suggestion)."
+        },
+        {
+          "list": [
+            "Pick times everyone can keep, every day (this app’s suggestion).",
+            "Keep each check-in short: who you are, and whether all is well. Don’t say where you are on a channel outsiders can hear (Radio discipline).",
+            "Agree how long after a missed check-in the group acts. A trip plan works the same way: the person at home tries to reach you, then acts, once you are past the return time written in the plan (National Park Service)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Listening times, to save battery",
+      "blocks": [
+        {
+          "p": "Batteries run down, and how long a radio lasts is something to time yourself (Radio batteries and charging). Instead of listening all day, the group can agree set times to switch on and listen (this app’s suggestion). Hams in the back country use a set pattern like this: they listen for five minutes from the top of the hour, every three hours from 7 a.m. to 7 p.m. (ARRL, 2019)."
+        },
+        {
+          "list": [
+            "Agree the listening times and write them on the Comms card next to the check-in times.",
+            "Between times, switch phones and devices to power-saving modes and turn them off when not in use (FCC).",
+            "Use the lowest power that works: it saves batteries (ARRL, 2019).",
+            "A Meshtastic radio that is switched off can’t pass messages on for anyone else (this app’s caution). If the group can, keep one radio on and charged at home (this app’s suggestion).",
+            "Meshtastic’s Power Saving setting turns the radio’s Bluetooth off, so no phone can reach it: it is for a fixed relay, not a radio you carry (Radio batteries and charging)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-power",
+          "label": "Radio batteries and charging"
+        }
+      ]
+    },
+    {
+      "h": "When someone goes silent",
+      "blocks": [
+        {
+          "p": "A radio can be out of reach or out of battery: terrain is the biggest limit on how far radios reach (How far radios reach), and batteries run down (Radio batteries and charging). One missed check-in is a reason to keep trying (this app’s caution)."
+        },
+        {
+          "steps": [
+            "Keep trying at each check-in and listening time.",
+            "Go down the list: if the primary way has failed, try the alternate, then the contingency, then the emergency way (CISA: move on when the way you are using has failed).",
+            "Look at the map. With the Radio link (testing) switch on, Field Kit shows each teammate’s radio with how long ago it was heard; a pin not heard for 30 minutes turns dashed and hollow (Field Kit).",
+            "When the time the group agreed has passed, act as the plan says. Anyone who goes looking takes at least one other person (this app’s caution), and tells someone where they are going and when they will be back (American Heart Association, NYS DEC, as quoted in Food from the land: where to start).",
+            "Start at the last place they were known to be (National Park Service: “Go to the last known place”).",
+            "Check the meeting points, and look for a note there."
+          ]
+        },
+        {
+          "warn": "During a fallout warning, or while sheltering from fallout, nobody goes out to look. Fallout warning says: “Don’t go out to get family: stay where you are (CDC).” How long to stay in says when going out is safe."
+        },
+        {
+          "link": "s:surv-fallout-warning",
+          "label": "Fallout warning: what to do first"
+        },
+        {
+          "link": "s:surv-fallout-how-long",
+          "label": "How long to stay in"
+        },
+        {
+          "link": "s:surv-comms-range",
+          "label": "How far radios reach"
+        },
+        {
+          "p": "Found hurt? Use the protocols."
+        },
+        {
+          "link": "p:march",
+          "label": "Trauma check (MARCH)"
+        },
+        {
+          "link": "p:hypothermia",
+          "label": "Hypothermia"
+        }
+      ]
+    },
+    {
+      "h": "If every radio fails: meeting points",
+      "blocks": [
+        {
+          "list": [
+            "Agree meeting points ahead: one in your neighborhood, one for when you can’t get home, and one out of town (FEMA).",
+            "Agree times to be at the meeting point, such as the check-in times (this app’s suggestion).",
+            "When you leave, leave a note saying where you are going (CDC says to leave one in your home). Leave one at the meeting point too, with the time (this app’s suggestion).",
+            "Write only what the group needs: anyone can read a note (this app’s caution).",
+            "Mark each meeting point on the Map as a Marker, so it is on your phone without signal (Field Kit). Save the map around it for offline use (Saved maps)."
+          ]
+        },
+        {
+          "link": "s:surv-comms-signals",
+          "label": "Signals within the group"
+        },
+        {
+          "link": "a:waypoints",
+          "label": "Markers"
+        },
+        {
+          "link": "a:areas",
+          "label": "Saved maps"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "FEMA, Family Emergency Communication Plan (FEMA P-1094; copy hosted by the National Weather Service)",
+      "used": "Meeting places in the neighborhood, for when you are not at home, and out of town (the home of a relative or family friend); copies for each member to carry in a wallet, backpack or purse; a copy posted in a central location such as the refrigerator; review, update and practise at least once a year"
+    },
+    {
+      "name": "CISA (SAFECOM and NCSWIC), Leveraging the PACE Plan into the Emergency Communications Ecosystem (undated)",
+      "used": "Move from level to level when the current way has failed; practise the plan, training and exercises find issues"
+    },
+    {
+      "name": "National Park Service, Trip Plan (last updated July 10, 2023); Outdoor Emergency Plan (last updated June 21, 2023)",
+      "used": "Expected return date and time in a trip plan; the trusted contact tries to reach you, then acts; “Go to the last known place” for a lost group member"
+    },
+    {
+      "name": "ARRL, A Quick Trainer and Field Resource Guide for the Emergency Communicator (August 2019), page 32 and Appendix 6 (Wilderness Protocol)",
+      "used": "Listen for five minutes beginning at the top of the hour, every three hours from 7 AM to 7 PM; minimum power conserves batteries"
+    },
+    {
+      "name": "FCC, Communicating During an Emergency (Consumer Connections, June 2018)",
+      "used": "Switch phones and devices to power-saving modes and turn them off when not in use"
+    },
+    {
+      "name": "CDC, What to Do to Evacuate in a Chemical Emergency (June 10, 2026)",
+      "used": "Leave a note in your home saying where you are going"
+    },
+    {
+      "name": "Field Kit (this app): the Comms card, the Radio link (testing) switch, teammates on the map, Markers and Saved maps",
+      "used": "“Never type a channel key or password here.”; a teammate pin shows how long ago the radio was heard and is dashed and hollow after 30 minutes unheard; markers and saved maps on the phone"
+    },
+    {
+      "name": "Fallout warning, How long to stay in, Food from the land: where to start, How far radios reach, Radio batteries and charging, Radio discipline (other topics in this app)",
+      "used": "“Don’t go out to get family: stay where you are (CDC).” quoted word for word; going out during a fallout shelter period; tell someone where you are going and when you will be back (American Heart Association, NYS DEC); terrain the biggest limit; time your own battery; Power Saving turns Bluetooth off; nothing said about where you are on an open channel"
+    }
+  ],
+  "reviewed": "2026-12-15",
+  "draft": true
+}

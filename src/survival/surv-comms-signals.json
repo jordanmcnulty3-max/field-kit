@@ -1,0 +1,149 @@
+{
+  "id": "surv-comms-signals",
+  "title": "Signals within the group",
+  "category": "comms",
+  "keywords": [
+    "whistle signals",
+    "whistle code",
+    "hand signals",
+    "arm signals",
+    "hand and arm signals",
+    "flashlight signals",
+    "note at meeting point"
+  ],
+  "summary": "Agree a few signals everyone in the group knows, for when radios fail or you need to be quiet: whistle blasts, light flashes, five hand and arm signals, and a note at the meeting point. Three of anything means help. Any signal can also show where you are.",
+  "sections": [
+    {
+      "h": "Agree them first",
+      "blocks": [
+        {
+          "list": [
+            "Make sure everyone in the group knows and uses the same signals (Boat Ed).",
+            "Practise them, then teach others, children too, how and when to use them (Be Ready Utah).",
+            "Write the group’s signals in Notes on the Comms card (this app’s suggestion).",
+            "From Signal for rescue: “Three of anything is a distress signal: three fires, three whistle blasts, three flashes.”"
+          ]
+        },
+        {
+          "warn": "From Signal for rescue: “In a hostile situation, remember that any signal can also show your position to people you don’t want to find you.”"
+        },
+        {
+          "link": "s:surv-signal-for-rescue",
+          "label": "Signal for rescue"
+        },
+        {
+          "link": "u:commscard",
+          "label": "Comms card"
+        }
+      ]
+    },
+    {
+      "h": "Whistle",
+      "blocks": [
+        {
+          "list": [
+            "The sound of a whistle carries much farther than a voice and takes far less effort than shouting; as long as you can breathe, you can blow one (Be Ready Utah).",
+            "Three blasts: help (Signal for rescue).",
+            "In some places paddlers blow once to get someone’s attention, and five times for danger (Boat Ed). If the group uses these, agree them and write them down (this app’s suggestion).",
+            "Give each child a whistle and teach them three blasts for help (this app’s suggestion)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Light",
+      "blocks": [
+        {
+          "list": [
+            "At night, flash a light in a repeated series of three (Be Ready Utah).",
+            "SOS is three short, three long, three short: a series of threes (Be Ready Utah).",
+            "Field Kit’s SOS light flashes the phone’s screen in SOS, or keeps it on as a steady light. It warns: “A flashing screen can be seen from far away and gives away your position.” (Field Kit)"
+          ]
+        },
+        {
+          "link": "u:sos",
+          "label": "SOS light"
+        }
+      ]
+    },
+    {
+      "h": "Hand and arm signals",
+      "blocks": [
+        {
+          "p": "For when you can see each other but can’t hear, or shouldn’t shout. From the US Army manual FM 21-60, Visual Signals (1987). The manual shows them as drawings; this app gives the words only. Practise them before you need them."
+        },
+        {
+          "table": {
+            "head": [
+              "Signal",
+              "How to give it"
+            ],
+            "rows": [
+              [
+                "Halt (stop)",
+                "Raise the hand upward to the full extent of the arm, palm to the front. Hold it until it is understood."
+              ],
+              [
+                "Freeze",
+                "Raise the fist to head level."
+              ],
+              [
+                "Come here, follow me",
+                "Point toward the person, then beckon: hold the arm horizontally to the front, palm up, and move the hand toward your body."
+              ],
+              [
+                "Assemble or rally (gather here)",
+                "Raise the arm vertically overhead, palm to the front, and wave it in large horizontal circles."
+              ],
+              [
+                "Disregard (as you were)",
+                "Raise both arms and cross the wrists above the head, palms to the front."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h": "Notes at the meeting point",
+      "blocks": [
+        {
+          "list": [
+            "When you leave, leave a note saying where you are going (CDC, for leaving home).",
+            "At a meeting point, write the time and where you have gone (this app’s suggestion).",
+            "Write only what the group needs: anyone can read a note (this app’s caution).",
+            "No source opened gives marks or trail signs to leave, so this app gives none."
+          ]
+        },
+        {
+          "link": "s:surv-comms-group-plan",
+          "label": "The group’s comms plan"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Be Ready Utah (State of Utah), Emergency Signaling",
+      "used": "A whistle carries much further than a human voice and takes much less effort than shouting; as long as you can breathe you can blow a whistle; at night, flash a light in a repeated series of three; SOS is three dots, three dashes, three dots, a series of threes; practise signalling, then teach others how and when to use it"
+    },
+    {
+      "name": "Boat Ed (Kalkomey, state-delegated boating education), paddlesports course, Whistle Signals",
+      "used": "Make sure everyone in your group knows and will be using the same signals; in some locations one blast for attention and five for danger"
+    },
+    {
+      "name": "US Army FM 21-60, Visual Signals (September 30, 1987), chapter 2, figures 2-4, 2-7, 2-30, 2-31 and 2-63 (text only)",
+      "used": "Halt, freeze, join me or follow me, assemble, and disregard previous command (as you were), each in the manual’s words"
+    },
+    {
+      "name": "CDC, What to Do to Evacuate in a Chemical Emergency (June 10, 2026)",
+      "used": "Leave a note in your home saying where you are going"
+    },
+    {
+      "name": "Signal for rescue (a topic in this app) and Field Kit’s SOS light",
+      "used": "Three of anything is a distress signal and the hostile-situation sentence, quoted word for word; three whistle blasts; the SOS light’s flashing and steady modes and its warning, quoted word for word"
+    }
+  ],
+  "reviewed": "2026-12-15",
+  "draft": true
+}

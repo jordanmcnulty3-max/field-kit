@@ -170,6 +170,25 @@ def test_storage_full_is_said_next_to_the_field_being_typed_in_with_the_keyboard
         page.wait_for_function(IN_VIEW, arg='#survPage .cc-save')
         page.wait_for_function(TOP_IN_VIEW, arg='#cc-' + k)           # and the field being typed in is not pushed out of sight
     assert stored(page) is None
+    # Scrolled into view once, when it appears: typing on does not pull the page back to it
+    page.evaluate('scrollBy(0, 70)')
+    y = page.evaluate('scrollY')
+    page.keyboard.type('yz')
+    assert page.evaluate('scrollY') >= y
+
+
+def test_a_new_warning_and_the_storage_full_line_on_one_keystroke_are_both_seen(page, app_url):
+    page.set_viewport_size({'width': 360, 'height': 420})
+    boot(page, app_url, init=FULL)
+    page.evaluate('window.__full = true')
+    for label in ('Primary', 'Notes'):
+        f = field(page, label)
+        f.click()
+        f.fill(K32)                                   # one change: the key warning and the storage-full line both appear
+        expect(page.locator('#survPage .cc-save')).to_contain_text('phone storage for Field Kit is full')
+        page.wait_for_function(IN_VIEW, arg='#' + f.get_attribute('id') + 'Warn')
+        page.wait_for_function(IN_VIEW, arg='#survPage .cc-save')
+        f.fill('')
 
 
 def test_typing_that_could_not_be_saved_is_saved_with_the_next_save_that_works(page, app_url):
@@ -196,18 +215,43 @@ def other_tab(page, app_url):
 def test_typing_in_one_field_never_undoes_another_tabs_edit_to_a_different_field(page, app_url):
     """Each keystroke used to save every field as this tab showed it. A field that was in focus here while the other tab changed
     it was not refreshed, so the next keystroke anywhere on this card put the old text back over the other tab's edit."""
-    boot(page, app_url, raw={KEY: json.dumps({'notes': 'old notes'})})
+    boot(page, app_url, raw={KEY: json.dumps({'notes': 'old notes'})}, init="window.__ev = 0; addEventListener('storage', () => { window.__ev++; });")
     other = other_tab(page, app_url)
     field(page, 'Notes').click()                      # in focus here, nothing typed
     field(other, 'Notes').fill('B notes')
-    other.wait_for_function("JSON.parse(localStorage.getItem('fk.commsCard')).notes === 'B notes'")
-    page.wait_for_timeout(150)                        # the storage event has reached this tab
+    page.wait_for_function('window.__ev > 0')         # the other tab's save has reached this tab
     assert field(page, 'Notes').input_value() == 'old notes'   # never changed under the cursor
     field(page, 'Primary').click()                    # leaving Notes brings it up to date
     expect(field(page, 'Notes')).to_have_value('B notes')
     page.keyboard.type('P')
     got = stored(page)
     assert (got['notes'], got['primary']) == ('B notes', 'P')
+    other.close()
+
+
+def test_a_save_writes_only_the_field_typed_in(page, app_url):
+    """Even when this tab never heard of the other tab's save (here its storage events are swallowed), typing in one field
+    leaves the others as storage has them."""
+    boot(page, app_url, raw={KEY: json.dumps({'notes': 'old notes'})},
+         init="addEventListener('storage', e => e.stopImmediatePropagation(), true);")
+    other = other_tab(page, app_url)
+    field(other, 'Notes').fill('B notes')
+    field(page, 'Primary').fill('P')
+    assert field(page, 'Notes').input_value() == 'old notes'   # this tab still shows the old text
+    got = stored(page)
+    assert (got['notes'], got['primary']) == ('B notes', 'P')
+    other.close()
+
+
+def test_a_field_left_in_focus_in_a_background_tab_is_brought_up_to_date(page, app_url):
+    """A tab that is not the one in front keeps its field "in focus": that field is refreshed like any other, or coming back and
+    typing in it would put the old text over the other tab's edit."""
+    boot(page, app_url, raw={KEY: json.dumps({'notes': 'old notes'})})
+    other = other_tab(page, app_url)
+    field(page, 'Notes').click()
+    page.evaluate('document.hasFocus = () => false')   # this tab is now in the background (the test browser says every page is in front)
+    field(other, 'Notes').fill('B notes')
+    expect(field(page, 'Notes')).to_have_value('B notes')
     other.close()
 
 
@@ -286,9 +330,10 @@ def test_the_card_listens_for_other_tabs_only_while_it_is_open(page, app_url):
     f'Key is {K32} for now', f'({K16})', f'{K16}.', K16_URL, f'Main\n{K32}\nend',
     'psk=' + K16, 'psk=' + K32, 'psk=' + K16.rstrip('='), 'key-' + KPLUS, 'key-' + K16_URL, 'key=' + K16_URL, f'channel psk={K32}, slot 0',
     HEX16, HEX32, '0x' + HEX16, '0X' + HEX32, f'--ch-set psk 0x{HEX32} --ch-index 1', f'psk={HEX16}',
+    'Key.Pr/liUj2Uf9yt7boVKJLoA==',   # a key that starts "Pr/" straight after a word and a full stop is not a web address "Key.Pr/…"
 ], ids=['16', '16-unpadded', '32', '32-unpadded', 'prefix-32', 'prefix-16', 'in-sentence', 'brackets', 'full-stop', 'url-safe', 'own-line',
         'psk-16', 'psk-32', 'psk-16-unpadded', 'key-dash-plus-slash', 'key-dash-url-safe', 'key-equals-url-safe', 'psk-in-sentence',
-        'hex-32', 'hex-64', 'hex-0x-32', 'hex-0X-64', 'hex-cli', 'hex-psk'])
+        'hex-32', 'hex-64', 'hex-0x-32', 'hex-0X-64', 'hex-cli', 'hex-psk', 'word-dot-slash-key'])
 def test_key_like_text_warns_under_that_field_and_still_saves(page, app_url, text):
     boot(page, app_url)
     for label in ('Alternate', 'Notes'):

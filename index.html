@@ -12079,12 +12079,18 @@ const TIO = (() => {
      base64 string in three hundred; only after a word of letters, about one in two thousand.) */
   /* Any other web address: scheme://… up to the next space, or name.tld/… standing alone. Its last part is often shaped like
      a key (about one group chat invite in sixteen is, and so are many page ids), and a warned field is left out of Copy, so a
-     web address is never read as a key: it is blanked before the key checks. The share link is checked first, on the whole text. */
-  const WEB_ADDRESS = /[a-z][a-z0-9+.-]*:\/\/\S*|(^|[^A-Za-z0-9+/_=-])(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\/\S*/gi;
+     web address is never read as a key: it is blanked before the key checks. The share link is checked first, on the whole text.
+     One thing that only looks like name.tld/…: a key that starts with letters and a "/", written straight after a word and a
+     full stop ("Key.Pr/li…"). So where tld/… is itself a whole key, it is kept for the key checks. */
+  const WEB_ADDRESS = /[a-z][a-z0-9+.-]*:\/\/\S*|(?:^|[^A-Za-z0-9+/_=-])(?:[A-Za-z0-9-]+\.)+([A-Za-z]{2,}\/\S*)/gi;
+  const noWebAddresses = text => text.replace(WEB_ADDRESS, (all, tail) => {
+    const m = tail && /^([A-Za-z0-9+/_-]+)(=*)/.exec(tail);
+    return m && b64Key(m[1], m[2]) ? ' ' + tail : ' ';
+  });
   function cardWarning(text) {
     text = String(text);
     if (SHARE_LINK.test(text)) return CC_LINK_WARN;
-    text = text.replace(WEB_ADDRESS, ' ');
+    text = noWebAddresses(text);
     if (HEX_KEY.test(text)) return CC_KEY_WARN;
     for (const run of text.match(/[A-Za-z0-9+/_=-]+/g) || []) {
       const m = /([A-Za-z0-9+/_-]+)(=*)$/.exec(run);
@@ -12158,19 +12164,24 @@ const TIO = (() => {
     el.addEventListener('input', e => {
       const i = e.target.closest('[data-cc]');
       if (!i) return;
-      if (warn(i.dataset.cc)) keepInView(el.querySelector('#cc-' + i.dataset.cc + 'Warn'), i);   // seen even with the keyboard up, the field with it
+      /* A message that newly shows above the field (the key warning, the storage-full line under it, or both) is scrolled
+         into view once, the field with it: seen even with the keyboard up. */
+      let shown = warn(i.dataset.cc) ? el.querySelector('#cc-' + i.dataset.cc + 'Warn') : null;
       hideCopy();
       unsaved.add(i.dataset.cc);
-      if (ccFrozen) return;   // if the restore then fails, this typing goes with the next save
-      const next = readCard();
-      for (const k of unsaved) next[k] = input(k).value;
-      if (FK.store.set('commsCard', next)) { unsaved.clear(); say(saveMsg, ''); return; }
-      /* Storage is full: said right above the field being typed in, and kept in view, not at the top of the card where it
-         is off the screen for the lower fields. It stays until a save works. */
-      const fresh = saveMsg.textContent !== FK.FULL_MSG || saveMsg.nextElementSibling !== i;
-      if (saveMsg.nextElementSibling !== i) i.before(saveMsg);
-      say(saveMsg, FK.FULL_MSG);
-      if (fresh) keepInView(saveMsg, i);
+      if (!ccFrozen) {   // frozen: if the restore then fails, this typing goes with the next save
+        const next = readCard();
+        for (const k of unsaved) next[k] = input(k).value;
+        if (FK.store.set('commsCard', next)) { unsaved.clear(); say(saveMsg, ''); }
+        else {
+          /* Storage is full: said right above the field being typed in, not at the top of the card where it is off the
+             screen for the lower fields. It stays until a save works. */
+          if (!shown && (saveMsg.textContent !== FK.FULL_MSG || saveMsg.nextElementSibling !== i)) shown = saveMsg;
+          if (saveMsg.nextElementSibling !== i) i.before(saveMsg);
+          say(saveMsg, FK.FULL_MSG);
+        }
+      }
+      if (shown) keepInView(shown, i);
     });
     /* Field k as storage has it, unless its typing here is still unsaved. Returns whether it changed. */
     const refresh = (k, fresh) => {
@@ -12180,12 +12191,13 @@ const TIO = (() => {
       return true;
     };
     /* Another tab saved the card: show its fields here, except the one in focus, which is never changed under the cursor. That
-       one is brought up to date when focus leaves it: if it was typed in since, its text is what storage holds by then. */
+       one is brought up to date when focus leaves it: if it was typed in since, its text is what storage holds by then. A tab
+       in the background has no cursor (its field only stays marked as in focus), so there every field is brought up to date. */
     const onStorage = e => {
       if (e.storageArea !== localStorage || (e.key !== null && e.key !== 'fk.commsCard')) return;
       const fresh = readCard();
       let changed = false;
-      for (const [k] of CC_FIELDS) if (input(k) !== document.activeElement && refresh(k, fresh)) changed = true;
+      for (const [k] of CC_FIELDS) if (!(document.hasFocus() && input(k) === document.activeElement) && refresh(k, fresh)) changed = true;
       if (changed) hideCopy();
     };
     addEventListener('storage', onStorage);

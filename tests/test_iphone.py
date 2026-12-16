@@ -488,3 +488,21 @@ def test_every_mk_sheet_sizes_from_content_on_safari(page, app_url):
         page.evaluate("id => document.getElementById(id).showModal()", i)
         assert page.evaluate(SHEET_BASIS, '#' + i) == [], i
         page.evaluate("id => document.getElementById(id).close()", i)
+
+
+# ---------- No regex lookbehind: Safari before 16.4 cannot parse one ----------
+
+def test_no_regex_lookbehind_in_the_app_or_the_built_files():
+    """A lookbehind is a syntax error on Safari before 16.4 (iPhones that stop at iOS 15, and iOS 16.0 to 16.3). Every script
+    is built into one <script>, so one lookbehind anywhere stops the whole app from loading there (v7.13 shipped two)."""
+    src = os.path.join(ROOT, 'src')
+    paths = [os.path.join(src, f) for f in sorted(os.listdir(src)) if f.endswith(('.js', '.html'))]
+    paths += [os.path.join(ROOT, f) for f in ('index.html', 'sw.js')]
+    assert len(paths) > 10
+    for path in paths:
+        with open(path, encoding='utf-8') as f:
+            text = f.read()
+        for bad in ('(?<!', '(?<='):
+            at = text.find(bad)
+            assert at < 0, '%s has a lookbehind %s at line %d' % (os.path.relpath(path, ROOT), bad, text.count('\n', 0, at) + 1)
+

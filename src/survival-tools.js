@@ -167,7 +167,9 @@
   /* ---------- Comms card ----------
      One card per phone: free text for how the group reaches each other, saved as fk.commsCard on every keystroke and so in a
      backup like any other fk. key. It holds no key by design: text that looks like a Meshtastic channel key, or a channel share link
-     (which holds the key), is warned about under its field (and still saved: warn, never block). No field for the channel name:
+     (which holds the key), is warned about between its label and its field (and still saved: warn, never block). The warning is
+     above the field because a phone keeps the field being typed in clear of its keyboard, and what is just above the field with
+     it; under the last field it could sit behind the keyboard with no way to scroll to it. No field for the channel name:
      it is never written down (the private-channel topic says so). Stored strings only ever reach the page as a field value or textContent. */
   const CC_FIELDS = [   // [stored name, label, multi-line]; the order the card shows and copies them
     ['primary', 'Primary', false], ['alternate', 'Alternate', false], ['contingency', 'Contingency', false], ['emergency', 'Emergency', false],
@@ -179,10 +181,13 @@
   const CC_LINK_WARN = 'This is a channel share link. It holds the key. Don’t keep it here.';
   const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
   /* A Meshtastic share link (meshtastic.org/e/, any scheme, www or not, ?add=true or not) carries the whole channel set, key
-     included, after the #: any such link with something after the # is warned, whatever it decodes to. */
-  const SHARE_LINK = /(?<![A-Za-z0-9-])(?:www\.)?meshtastic\.org\/e\/[^\s#]*#[^\s#]/i;
+     included, after the #: any such link with something after the # is warned, whatever it decodes to.
+     Both patterns start with "(?:^|[^...])" and not with a lookbehind: Safari before 16.4 cannot parse a lookbehind, and
+     because every script is built into one <script>, one such pattern stops the whole app from loading on those iPhones
+     (tests/test_iphone.py keeps lookbehinds out of src/ and out of the built files). */
+  const SHARE_LINK = /(?:^|[^A-Za-z0-9-])(?:www\.)?meshtastic\.org\/e\/[^\s#]*#[^\s#]/i;
   /* 16 or 32 bytes as hex: 32 or 64 hex digits standing alone, with or without 0x (as the Meshtastic CLI takes them). */
-  const HEX_KEY = /(?<![A-Za-z0-9])(?:0x)?(?:[0-9a-f]{64}|[0-9a-f]{32})(?![A-Za-z0-9])/i;
+  const HEX_KEY = /(?:^|[^A-Za-z0-9])(?:0x)?(?:[0-9a-f]{64}|[0-9a-f]{32})(?![A-Za-z0-9])/i;
   /* A 16- or 32-byte key as base64: 22 or 43 characters of one alphabet (+/ or the URL-safe -_), with the padding that length
      takes (== or =) or none, whose last character leaves no bits over, as an encoder writes it. */
   function b64Key(body, pad) {
@@ -197,9 +202,14 @@
      checked as KEY; "KEY==x" is glued to the x and is not). That stretch is checked whole, and, where it starts with a word of
      letters joined on by + / - or _ ("key-KEY"), without that word. (Cutting at any + / - or _ would warn on about one longer
      base64 string in three hundred; only after a word of letters, about one in two thousand.) */
+  /* Any other web address: scheme://… up to the next space, or name.tld/… standing alone. Its last part is often shaped like
+     a key (about one group chat invite in sixteen is, and so are many page ids), and a warned field is left out of Copy, so a
+     web address is never read as a key: it is blanked before the key checks. The share link is checked first, on the whole text. */
+  const WEB_ADDRESS = /[a-z][a-z0-9+.-]*:\/\/\S*|(^|[^A-Za-z0-9+/_=-])(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\/\S*/gi;
   function cardWarning(text) {
     text = String(text);
     if (SHARE_LINK.test(text)) return CC_LINK_WARN;
+    text = text.replace(WEB_ADDRESS, ' ');
     if (HEX_KEY.test(text)) return CC_KEY_WARN;
     for (const run of text.match(/[A-Za-z0-9+/_=-]+/g) || []) {
       const m = /([A-Za-z0-9+/_-]+)(=*)$/.exec(run);
@@ -219,14 +229,15 @@
   let ccFrozen = false;   // a restore is replacing storage: no save may land on top of it
   FK.on('restoring', () => { ccFrozen = true; });
   FK.on('restoreFailed', () => { ccFrozen = false; });
-  /* Scrolls node into what can be seen between the top bar and the tab bar (or the bottom of the visual viewport, which a phone
-     keyboard shrinks, as Ballistics does); a node taller than that keeps its top in view. */
-  function keepInView(node) {
+  /* Scrolls node (or everything from node down to the end of last, as a message and the field under it) into what can be seen
+     between the top bar and the tab bar (or the bottom of the visual viewport, which a phone keyboard shrinks, as Ballistics
+     does); when that is taller than the room, its top is kept in view. */
+  function keepInView(node, last) {
     const v = window.visualViewport, vis = v && Number.isFinite(v.height) ? { top: v.offsetTop || 0, height: v.height } : { top: 0, height: innerHeight };
     const bar = document.querySelector('.tabbar'), top = document.querySelector('.top'), GAP = 8;
     const barTop = bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : Infinity;
     const lo = Math.min(barTop, vis.top + vis.height) - GAP, hi = Math.max(top ? top.getBoundingClientRect().bottom : 0, vis.top) + GAP;
-    const r = node.getBoundingClientRect();
+    const r = { top: node.getBoundingClientRect().top, bottom: (last || node).getBoundingClientRect().bottom };
     let d = 0;
     if (r.bottom > lo) d = r.bottom - lo;
     if (r.top - d < hi) d = r.top - hi;
@@ -239,12 +250,12 @@
       const id = 'cc-' + k;
       const attrs = ' id="' + id + '" data-cc="' + k + '" maxlength="' + CC_MAX + '" autocomplete="off" aria-describedby="' + id + 'Warn"';
       return '<div class="cc-field"><label class="f" for="' + id + '">' + label + '</label>' +
-        (multi ? '<textarea' + attrs + ' rows="4"></textarea>' : '<input type="text"' + attrs + '>') +
-        '<p class="cc-warn" id="' + id + 'Warn" role="status"></p></div>';
+        '<p class="cc-warn" id="' + id + 'Warn" role="status"></p>' +
+        (multi ? '<textarea' + attrs + ' rows="4"></textarea>' : '<input type="text"' + attrs + '>') + '</div>';
     };
     el.innerHTML = '<p class="cc-help">Write down how the group reaches each other. Keep a paper copy too.</p>' +
       '<p class="sv-warn cc-never">Never type a channel key, channel name or password here.</p>' +
-      '<p class="dl-err cc-save" role="status"></p>' +
+      '<p class="dl-err cc-save" role="status"></p>' +   // moved to the field being typed in when a save fails
       '<fieldset class="sv-group cc-group"><legend>Ways to reach the group</legend>' + CC_FIELDS.slice(0, 4).map(one).join('') + '</fieldset>' +
       CC_FIELDS.slice(4).map(one).join('') +
       '<button type="button" class="btn full cc-copy">Copy</button>' +
@@ -252,7 +263,7 @@
     const input = k => el.querySelector('[data-cc="' + k + '"]');
     const saveMsg = el.querySelector('.cc-save'), copied = el.querySelector('.cc-copied'), out = el.querySelector('.cc-out');
     const say = (p, t) => { if (p.textContent !== t) p.textContent = t; };   // a live region is only touched when its text changes
-    /* The warning under field k, as "Warning: …" (the label in bold, as the SOS page has it). Returns whether it newly appeared. */
+    /* The warning above field k, as "Warning: …" (the label in bold, as the SOS page has it). Returns whether it newly appeared. */
     const warn = k => {
       const p = el.querySelector('#cc-' + k + 'Warn'), t = cardWarning(input(k).value), was = p.textContent;
       if (was === (t && 'Warning: ' + t)) return false;
@@ -265,29 +276,48 @@
     for (const [k] of CC_FIELDS) { input(k).value = card[k]; warn(k); }
     const hideCopy = () => { say(copied, ''); out.hidden = true; say(out, ''); };   // any copy shown is now out of date
 
+    /* A save writes the field just typed in over the card as stored, never every field as this tab shows it: another tab may
+       have changed the others since. unsaved holds the fields whose typing has not reached storage (it was full); they go with
+       the next save, and nothing from storage replaces them. */
+    const unsaved = new Set();
     el.addEventListener('input', e => {
       const i = e.target.closest('[data-cc]');
       if (!i) return;
-      if (warn(i.dataset.cc)) keepInView(el.querySelector('#cc-' + i.dataset.cc + 'Warn'));   // seen even with the keyboard up
+      if (warn(i.dataset.cc)) keepInView(el.querySelector('#cc-' + i.dataset.cc + 'Warn'), i);   // seen even with the keyboard up, the field with it
       hideCopy();
-      if (ccFrozen) return;
-      const next = {};
-      for (const [k] of CC_FIELDS) next[k] = input(k).value;
-      say(saveMsg, FK.store.set('commsCard', next) ? '' : FK.FULL_MSG);
+      unsaved.add(i.dataset.cc);
+      if (ccFrozen) return;   // if the restore then fails, this typing goes with the next save
+      const next = readCard();
+      for (const k of unsaved) next[k] = input(k).value;
+      if (FK.store.set('commsCard', next)) { unsaved.clear(); say(saveMsg, ''); return; }
+      /* Storage is full: said right above the field being typed in, and kept in view, not at the top of the card where it
+         is off the screen for the lower fields. It stays until a save works. */
+      const fresh = saveMsg.textContent !== FK.FULL_MSG || saveMsg.nextElementSibling !== i;
+      if (saveMsg.nextElementSibling !== i) i.before(saveMsg);
+      say(saveMsg, FK.FULL_MSG);
+      if (fresh) keepInView(saveMsg, i);
     });
-    /* Another tab saved the card: show its fields here, except the one being typed in (that typing wins on the next save). */
+    /* Field k as storage has it, unless its typing here is still unsaved. Returns whether it changed. */
+    const refresh = (k, fresh) => {
+      const i = input(k);
+      if (unsaved.has(k) || i.value === fresh[k]) return false;
+      i.value = fresh[k]; warn(k);
+      return true;
+    };
+    /* Another tab saved the card: show its fields here, except the one in focus, which is never changed under the cursor. That
+       one is brought up to date when focus leaves it: if it was typed in since, its text is what storage holds by then. */
     const onStorage = e => {
       if (e.storageArea !== localStorage || (e.key !== null && e.key !== 'fk.commsCard')) return;
       const fresh = readCard();
       let changed = false;
-      for (const [k] of CC_FIELDS) {
-        const i = input(k);
-        if (i === document.activeElement || i.value === fresh[k]) continue;
-        i.value = fresh[k]; warn(k); changed = true;
-      }
+      for (const [k] of CC_FIELDS) if (input(k) !== document.activeElement && refresh(k, fresh)) changed = true;
       if (changed) hideCopy();
     };
     addEventListener('storage', onStorage);
+    el.addEventListener('focusout', e => {
+      const i = e.target.closest('[data-cc]');
+      if (i && refresh(i.dataset.cc, readCard())) hideCopy();
+    });
     el.querySelector('.cc-copy').addEventListener('click', async () => {
       /* A field whose text is warned (a key or a share link) is left out: the copy is made to be sent on, and neither may be.
          A value's later lines are indented two spaces, so they don't read as fields of their own. */

@@ -142,6 +142,187 @@ def test_storage_full_says_so_and_keeps_the_typing(page, app_url):
     assert stored(page)['primary'] == 'Radio 2'
 
 
+FULL = """
+      const set = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) { if (k === 'fk.commsCard' && window.__full) throw new DOMException('full', 'QuotaExceededError'); return set.call(this, k, v); };"""
+IN_VIEW = """sel => { const w = document.querySelector(sel).getBoundingClientRect(), bar = document.querySelector('.tabbar').getBoundingClientRect(),
+    top = document.querySelector('.top').getBoundingClientRect(); return w.height > 0 && w.bottom <= bar.top && w.top >= top.bottom; }"""
+
+
+TOP_IN_VIEW = """sel => { const w = document.querySelector(sel).getBoundingClientRect(), bar = document.querySelector('.tabbar').getBoundingClientRect(),
+    top = document.querySelector('.top').getBoundingClientRect(); return w.top >= top.bottom && w.top + 40 <= bar.top; }"""
+
+
+def test_storage_full_is_said_next_to_the_field_being_typed_in_with_the_keyboard_up(page, app_url):
+    """The line used to sit at the top of the card: typing in a lower field, it was off the screen and the typing was lost unseen."""
+    page.set_viewport_size({'width': 360, 'height': 330})   # a phone with its keyboard open
+    boot(page, app_url, init=FULL)
+    page.evaluate('window.__full = true')
+    for k, label in (('notes', 'Notes'), ('primary', 'Primary'), ('meeting', 'Meeting points')):
+        f = field(page, label)
+        f.click()
+        page.keyboard.type('x')
+        save = page.locator('#survPage .cc-save')
+        expect(save).to_have_count(1)
+        expect(save).to_contain_text('phone storage for Field Kit is full')
+        assert save.evaluate("(e, k) => e.closest('.cc-field') === document.getElementById('cc-' + k).closest('.cc-field')"
+                             " && e.nextElementSibling === document.getElementById('cc-' + k)", k), label
+        page.wait_for_function(IN_VIEW, arg='#survPage .cc-save')
+        page.wait_for_function(TOP_IN_VIEW, arg='#cc-' + k)           # and the field being typed in is not pushed out of sight
+    assert stored(page) is None
+    # Scrolled into view once, when it appears: typing on does not pull the page back to it
+    page.evaluate('scrollBy(0, 70)')
+    y = page.evaluate('scrollY')
+    page.keyboard.type('yz')
+    assert page.evaluate('scrollY') >= y
+
+
+def test_a_new_warning_and_the_storage_full_line_on_one_keystroke_are_both_seen(page, app_url):
+    page.set_viewport_size({'width': 360, 'height': 420})
+    boot(page, app_url, init=FULL)
+    page.evaluate('window.__full = true')
+    for label in ('Primary', 'Notes'):
+        f = field(page, label)
+        f.click()
+        f.fill(K32)                                   # one change: the key warning and the storage-full line both appear
+        expect(page.locator('#survPage .cc-save')).to_contain_text('phone storage for Field Kit is full')
+        page.wait_for_function(IN_VIEW, arg='#' + f.get_attribute('id') + 'Warn')
+        page.wait_for_function(IN_VIEW, arg='#survPage .cc-save')
+        f.fill('')
+
+
+def test_typing_that_could_not_be_saved_is_saved_with_the_next_save_that_works(page, app_url):
+    boot(page, app_url, raw={KEY: json.dumps({'emergency': 'Go to the meeting point'})}, init=FULL)
+    page.evaluate('window.__full = true')
+    field(page, 'Notes').fill('n1')
+    field(page, 'Primary').fill('p1')
+    expect(page.locator('#survPage .cc-save')).to_contain_text('phone storage for Field Kit is full')
+    assert stored(page) == {'emergency': 'Go to the meeting point'}
+    page.evaluate('window.__full = false')
+    field(page, 'Alternate').fill('a1')
+    expect(page.locator('#survPage .cc-save')).to_have_text('')
+    got = stored(page)
+    assert (got['notes'], got['primary'], got['alternate'], got['emergency']) == ('n1', 'p1', 'a1', 'Go to the meeting point')
+
+
+def other_tab(page, app_url):
+    other = page.context.new_page()
+    other.goto(app_url + CC)
+    other.wait_for_function('window.FK && FK.survival && FK.survival.tools')
+    return other
+
+
+def test_typing_in_one_field_never_undoes_another_tabs_edit_to_a_different_field(page, app_url):
+    """Each keystroke used to save every field as this tab showed it. A field that was in focus here while the other tab changed
+    it was not refreshed, so the next keystroke anywhere on this card put the old text back over the other tab's edit."""
+    boot(page, app_url, raw={KEY: json.dumps({'notes': 'old notes'})}, init="window.__ev = 0; addEventListener('storage', () => { window.__ev++; });")
+    other = other_tab(page, app_url)
+    field(page, 'Notes').click()                      # in focus here, nothing typed
+    field(other, 'Notes').fill('B notes')
+    page.wait_for_function('window.__ev > 0')         # the other tab's save has reached this tab
+    assert field(page, 'Notes').input_value() == 'old notes'   # never changed under the cursor
+    field(page, 'Primary').click()                    # leaving Notes brings it up to date
+    expect(field(page, 'Notes')).to_have_value('B notes')
+    page.keyboard.type('P')
+    got = stored(page)
+    assert (got['notes'], got['primary']) == ('B notes', 'P')
+    other.close()
+
+
+def test_a_save_writes_only_the_field_typed_in(page, app_url):
+    """Even when this tab never heard of the other tab's save (here its storage events are swallowed), typing in one field
+    leaves the others as storage has them."""
+    boot(page, app_url, raw={KEY: json.dumps({'notes': 'old notes'})},
+         init="addEventListener('storage', e => e.stopImmediatePropagation(), true);")
+    other = other_tab(page, app_url)
+    field(other, 'Notes').fill('B notes')
+    field(page, 'Primary').fill('P')
+    assert field(page, 'Notes').input_value() == 'old notes'   # this tab still shows the old text
+    got = stored(page)
+    assert (got['notes'], got['primary']) == ('B notes', 'P')
+    other.close()
+
+
+def test_a_field_left_in_focus_in_a_background_tab_is_brought_up_to_date(page, app_url):
+    """A tab that is not the one in front keeps its field "in focus": that field is refreshed like any other, or coming back and
+    typing in it would put the old text over the other tab's edit."""
+    boot(page, app_url, raw={KEY: json.dumps({'notes': 'old notes'})})
+    other = other_tab(page, app_url)
+    field(page, 'Notes').click()
+    page.evaluate('document.hasFocus = () => false')   # this tab is now in the background (the test browser says every page is in front)
+    field(other, 'Notes').fill('B notes')
+    expect(field(page, 'Notes')).to_have_value('B notes')
+    other.close()
+
+
+def test_what_was_typed_here_after_the_other_tabs_edit_wins_for_that_field_only(page, app_url):
+    boot(page, app_url)
+    other = other_tab(page, app_url)
+    field(page, 'Notes').click()
+    field(other, 'Notes').fill('B notes')
+    field(other, 'Primary').fill('B primary')
+    expect(field(page, 'Primary')).to_have_value('B primary')
+    page.keyboard.type('mine')                        # typed after B's edit: this text is the newer one
+    field(page, 'Alternate').click()
+    assert field(page, 'Notes').input_value() == 'mine'
+    got = stored(page)
+    assert (got['notes'], got['primary']) == ('mine', 'B primary')
+    other.close()
+
+
+def test_typing_that_could_not_be_saved_is_not_replaced_by_another_tabs_edit(page, app_url):
+    boot(page, app_url, init=FULL)
+    other = other_tab(page, app_url)
+    page.evaluate('window.__full = true')
+    field(page, 'Notes').fill('mine, not saved')
+    field(page, 'Primary').click()                    # Notes loses focus with its text unsaved
+    field(other, 'Notes').fill('theirs')
+    field(other, 'Meeting points').fill('The barn')
+    expect(field(page, 'Meeting points')).to_have_value('The barn')
+    assert field(page, 'Notes').input_value() == 'mine, not saved'
+    other.close()
+
+
+def test_storage_cleared_in_another_tab_empties_the_card_here(page, app_url):
+    boot(page, app_url, raw={KEY: json.dumps({'primary': 'Radio', 'notes': K32})})
+    other = other_tab(page, app_url)
+    expect(page.locator('#cc-notesWarn')).to_contain_text(WARN)
+    other.evaluate('localStorage.clear()')
+    expect(field(page, 'Primary')).to_have_value('')
+    expect(field(page, 'Notes')).to_have_value('')
+    expect(page.locator('#cc-notesWarn')).to_have_text('')
+    other.close()
+
+
+def test_nothing_is_saved_while_a_restore_is_replacing_storage(page, app_url):
+    boot(page, app_url, raw={KEY: json.dumps({'primary': 'Radio'})})
+    page.evaluate("FK.emit('restoring')")
+    field(page, 'Primary').fill('typed during the restore')
+    field(page, 'Notes').click()                      # nor is a field put back from storage under the person
+    assert field(page, 'Primary').input_value() == 'typed during the restore'
+    assert stored(page) == {'primary': 'Radio'}
+    page.evaluate("FK.emit('restoreFailed')")
+    page.keyboard.type('n')                           # the restore failed: the next save takes what was typed during it too
+    assert stored(page) == {**{k: '' for k, _ in FIELDS}, 'primary': 'typed during the restore', 'notes': 'n'}
+
+
+def test_the_card_listens_for_other_tabs_only_while_it_is_open(page, app_url):
+    boot(page, app_url, '#/survival', init="""
+      window.__st = new Set();
+      const add = window.addEventListener, rem = window.removeEventListener;
+      window.addEventListener = function (t, f, o) { if (t === 'storage') window.__st.add(f); return add.call(this, t, f, o); };
+      window.removeEventListener = function (t, f, o) { if (t === 'storage') window.__st.delete(f); return rem.call(this, t, f, o); };""")
+    before = page.evaluate('window.__st.size')
+    for _ in range(3):
+        page.evaluate("FK.route.go('/survival/tool/commscard')")
+        wait_hash(page, CC)
+        expect(field(page, 'Primary')).to_be_visible()
+        assert page.evaluate('window.__st.size') == before + 1
+        page.evaluate("FK.route.go('/survival')")
+        wait_hash(page, '#/survival')
+        page.wait_for_function('n => window.__st.size === n', arg=before)
+
+
 # ---------- Key-like text: warned, still saved ----------
 
 @pytest.mark.parametrize('text', [
@@ -149,9 +330,10 @@ def test_storage_full_says_so_and_keeps_the_typing(page, app_url):
     f'Key is {K32} for now', f'({K16})', f'{K16}.', K16_URL, f'Main\n{K32}\nend',
     'psk=' + K16, 'psk=' + K32, 'psk=' + K16.rstrip('='), 'key-' + KPLUS, 'key-' + K16_URL, 'key=' + K16_URL, f'channel psk={K32}, slot 0',
     HEX16, HEX32, '0x' + HEX16, '0X' + HEX32, f'--ch-set psk 0x{HEX32} --ch-index 1', f'psk={HEX16}',
+    'Key.Pr/liUj2Uf9yt7boVKJLoA==',   # a key that starts "Pr/" straight after a word and a full stop is not a web address "Key.Pr/…"
 ], ids=['16', '16-unpadded', '32', '32-unpadded', 'prefix-32', 'prefix-16', 'in-sentence', 'brackets', 'full-stop', 'url-safe', 'own-line',
         'psk-16', 'psk-32', 'psk-16-unpadded', 'key-dash-plus-slash', 'key-dash-url-safe', 'key-equals-url-safe', 'psk-in-sentence',
-        'hex-32', 'hex-64', 'hex-0x-32', 'hex-0X-64', 'hex-cli', 'hex-psk'])
+        'hex-32', 'hex-64', 'hex-0x-32', 'hex-0X-64', 'hex-cli', 'hex-psk', 'word-dot-slash-key'])
 def test_key_like_text_warns_under_that_field_and_still_saves(page, app_url, text):
     boot(page, app_url)
     for label in ('Alternate', 'Notes'):
@@ -169,13 +351,38 @@ def test_key_like_text_warns_under_that_field_and_still_saves(page, app_url, tex
     'abcdefghijklmnopqrstuv',   # 22 letters whose last one leaves bits over: not what a 16-byte key encodes to
     K16.rstrip('=') + '=', 'psk=AQ==', 'psk=' + K24, 'key-' + K24, HEX16[:-1], HEX16 + 'a', bytes(range(20)).hex(), 'x' + HEX16,
     'https://meshtastic.org/docs/configuration/radio/channels/', 'https://meshtastic.org/e/', 'well-known-and-long-hyphenated-words here',
+    'notmeshtastic.org/e/#x', 'https://example.org/meshtastic.org/docs#x',
+    # Web addresses whose last part happens to be shaped like a key: a group chat invite, a meeting link, a page id
+    'https://chat.whatsapp.com/' + K16.rstrip('='), 'chat.whatsapp.com/' + K16.rstrip('='), 'Group chat: chat.whatsapp.com/' + K16_URL + ' (ask Sam)',
+    'https://zoom.us/j/5551112222?pwd=' + K16_URL, 'link=https://chat.whatsapp.com/' + K16.rstrip('='), 't.me/+' + K16_URL,
+    'https://example.org/page-' + HEX16, 'example.org/d/' + HEX32 + '/edit',
 ], ids=['default-key', '24-bytes', 'long-word', 'glued-before', 'glued-after', 'extra-padding', 'plain-plan', 'not-canonical', 'one-pad',
-        'psk-default', 'psk-24-bytes', 'key-24-bytes', 'hex-31', 'hex-33', 'hex-40', 'hex-glued', 'docs-link', 'link-no-fragment', 'hyphens'])
+        'psk-default', 'psk-24-bytes', 'key-24-bytes', 'hex-31', 'hex-33', 'hex-40', 'hex-glued', 'docs-link', 'link-no-fragment', 'hyphens',
+        'other-site', 'other-site-path', 'chat-invite', 'chat-invite-no-scheme', 'chat-invite-in-sentence', 'meeting-link', 'link-after-equals',
+        'short-domain', 'hex-page-id', 'hex-id-no-scheme'])
 def test_ordinary_text_gives_no_warning(page, app_url, text):
     boot(page, app_url)
     field(page, 'Notes').fill(text)
     assert stored(page)['notes'] == text
-    assert WARN not in page.inner_text('#survPage')
+    assert page.locator('#survPage .cc-warn:not(:empty)').count() == 0   # neither the key warning nor the share-link one
+    body = page.inner_text('#survPage')
+    assert WARN not in body and LINK_WARN not in body
+
+
+@pytest.mark.parametrize('text', [
+    'https://chat.whatsapp.com/abc ' + K32, 't.me/abc\n' + HEX16, 'See example.org/plan then psk=' + K16, K16 + ' https://example.org/a',
+    f'https://example.org/a ({K32})', K16.rstrip('=') + ' example.org/a x',
+], ids=['after-link', 'hex-on-next-line', 'psk-after-link', 'before-link', 'brackets-after-link', 'unpadded-before-link'])
+def test_a_key_next_to_a_web_address_still_warns(page, app_url, text):
+    boot(page, app_url)
+    field(page, 'Notes').fill(text)
+    assert WARN in warning_of(page, 'Notes')
+
+
+def test_a_share_link_next_to_another_web_address_still_warns(page, app_url):
+    boot(page, app_url)
+    field(page, 'Notes').fill('https://example.org/a https://meshtastic.org/e/#' + FRAG16)
+    assert LINK_WARN in warning_of(page, 'Notes')
 
 
 @pytest.mark.parametrize('text', [
@@ -242,7 +449,40 @@ def test_a_new_warning_is_scrolled_above_the_tab_bar_with_the_keyboard_up(page, 
         page.wait_for_function("""id => { const w = document.getElementById(id).getBoundingClientRect(), bar = document.querySelector('.tabbar').getBoundingClientRect(),
             top = document.querySelector('.top').getBoundingClientRect(); return w.height > 0 && w.bottom <= bar.top && w.top >= top.bottom; }""",
                                arg=f.get_attribute('id') + 'Warn')
+        page.wait_for_function(TOP_IN_VIEW, arg='#' + f.get_attribute('id'))   # the warning is above the field: the field stays in sight too
         f.fill('')
+
+
+def test_a_warning_sits_between_the_label_and_its_field(page, app_url):
+    """Above the field, not under it: a phone keeps the field being typed in above the keyboard, and what is just above it with it.
+    Under the last field a warning could sit behind the keyboard with no way to scroll to it."""
+    boot(page, app_url, raw={KEY: json.dumps({'primary': K16, 'notes': K32})})
+    for k in ('primary', 'notes'):
+        lab, warn, inp = (page.locator(sel).bounding_box() for sel in (f'#survPage label[for="cc-{k}"]', f'#cc-{k}Warn', f'#cc-{k}'))
+        assert warn['height'] > 0
+        assert lab['y'] + lab['height'] <= warn['y'] and warn['y'] + warn['height'] <= inp['y'], k
+        assert page.evaluate("k => { const f = document.getElementById('cc-' + k).closest('.cc-field');"
+                             " return [...f.children].map(e => e.tagName === 'P' ? e.id : e.tagName); }", k)[:2] == ['LABEL', f'cc-{k}Warn']
+
+
+def test_every_message_line_is_a_status_line(page, app_url):
+    boot(page, app_url)
+    assert page.locator('#survPage .cc-warn').count() == len(FIELDS)
+    for sel in ('.cc-warn', '.cc-save', '.cc-copied'):
+        for el in page.locator('#survPage ' + sel).all():
+            assert el.get_attribute('role') == 'status', sel
+    for k, _ in FIELDS:
+        assert page.locator(f'#cc-{k}').get_attribute('aria-describedby') == f'cc-{k}Warn'
+
+
+def test_a_field_holds_at_most_2000_characters(page, app_url):
+    boot(page, app_url, raw={KEY: json.dumps({'notes': 'a' * 1999 + 'bcdef', 'primary': 'p' * 2500})})
+    for _, label in FIELDS:
+        assert field(page, label).get_attribute('maxlength') == '2000', label
+    assert field(page, 'Notes').input_value() == 'a' * 1999 + 'b'       # a longer stored value is cut on the way in
+    assert len(field(page, 'Primary').input_value()) == 2000
+    field(page, 'Alternate').fill('x')
+    assert len(stored(page)['notes']) == 2000 and len(stored(page)['primary']) == 2000
 
 
 def test_the_page_leaves_room_below_the_last_line_for_the_tab_bar(page, app_url):
@@ -329,6 +569,18 @@ def test_copy_leaves_out_a_warned_field_and_says_so(page, app_url):
     expect(page.locator('#survPage .cc-copied')).to_have_text('Copied. ' + LEFT_OUT_1)
     assert page.evaluate('window.__copied') == 'Comms card\nPrimary: Phones: text first'
     assert stored(page)['notes'].startswith('Our channel:')   # still kept on the card: warn, never block
+
+
+def test_copy_keeps_a_field_that_holds_an_ordinary_web_address(page, app_url):
+    """A group chat invite or a meeting link used to be taken for a key about one time in sixteen, and then left out of the copy."""
+    boot(page, app_url, init=CLIP_OK)
+    invite = 'https://chat.whatsapp.com/' + K16.rstrip('=')
+    field(page, 'Alternate').fill(invite)
+    field(page, 'Notes').fill('Call-in: https://zoom.us/j/5551112222?pwd=' + K16_URL)
+    page.click('#survPage .cc-copy')
+    expect(page.locator('#survPage .cc-copied')).to_have_text('Copied')
+    text = page.evaluate('window.__copied')
+    assert 'Alternate: ' + invite in text and 'pwd=' + K16_URL in text
 
 
 def test_copy_leaves_out_every_warned_field_key_or_link(page, app_url):

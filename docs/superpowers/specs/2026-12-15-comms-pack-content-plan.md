@@ -71,6 +71,10 @@ not yet been tried on the group's radios (section 7).
 
 ## 5. Tool: the comms card (item 16)
 
+> **As built, this section is out of date in three places** (see `docs/v7.13-rulings.md`): there is no Meshtastic
+> channel name field; the standing line is "Never type a channel key, channel name or password here."; and the
+> warning shows between a field's label and the field (v7.14), also for a channel share link and a key in hex.
+
 `u:commscard`, label "Comms card", a Survival tool like the water planner. One card per phone: free-text fields
 for Primary, Alternate, Contingency and Emergency ways to reach the group, Meshtastic channel name, Handheld
 channels, Check-in times, If someone goes silent, Meeting points, and Notes. Saved on this phone; included in a

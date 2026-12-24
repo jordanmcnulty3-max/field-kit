@@ -3,7 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
-  const APP_VERSION = '7.14';
+  const APP_VERSION = '7.15';
   /* What a grid that GEO.parseAny cannot read gets: the Position Add row and the map's Go to grid both show it. */
   const GRID_HELP = 'Couldn’t read that location. Try a grid like 18T VN 12345 67890, or 43.0000, -76.0000, or 43°00′00″N 76°00′00″W.';
   const BLOCKED_MSG = 'Location is blocked. Allow location for this site in Chrome’s site settings, then reload.';
@@ -33,11 +33,40 @@
   const bus = {};
   const on = (ev, fn) => (bus[ev] = bus[ev] || []).push(fn);
   const emit = (ev, d) => (bus[ev] || []).forEach(fn => { try { fn(d); } catch (e) { console.error(e); } });
-  function download(name, text, type) {
+  /* ---------- What kind of phone ----------
+     homeScreen: opened from an iPhone or iPad Home Screen icon (only Apple has navigator.standalone).
+     wakeWorks: the screen wake lock exists and holds. In a Home Screen app before iOS 18.4 the request succeeds but the
+     screen still turns off (WebKit bug 254545), so there it counts as missing. */
+  const phone = {
+    ios: /iP(hone|ad|od)/.test(navigator.userAgent) || (typeof navigator.standalone === 'boolean' && navigator.maxTouchPoints > 1),
+    homeScreen: navigator.standalone === true,
+    wakeWorks: () => {
+      if (!navigator.wakeLock) return false;
+      const v = phone.homeScreen && / OS (\d+)_(\d+)/.exec(navigator.userAgent);
+      return !v || +v[1] > 18 || (+v[1] === 18 && +v[2] >= 4);
+    }
+  };
+
+  /* Gives the person a file, then calls done(how). 'saved': the browser put it in Downloads. In an iPhone Home Screen app a
+     download link opens a file screen with no way back but closing the app (WebKit bugs 236943 and 290847), so there the
+     share sheet is used instead: 'shared', 'cancelled' or 'failed'. Call it straight from the tap, or Safari refuses to share. */
+  function download(name, text, type, done) {
+    const end = how => { if (done) done(how); };
+    if (phone.homeScreen && typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
+      let files;
+      try { files = [new File([text], name, { type })]; if (!navigator.canShare({ files })) files = null; } catch { files = null; }
+      if (!files) { end('failed'); return; }
+      let p;
+      try { p = navigator.share({ files }); } catch (e) { p = Promise.reject(e); }
+      // InvalidStateError: a second tap while the share sheet is still opening.
+      Promise.resolve(p).then(() => 'shared', e => e && (e.name === 'AbortError' || e.name === 'InvalidStateError') ? 'cancelled' : 'failed').then(end);
+      return;
+    }
     const url = URL.createObjectURL(new Blob([text], { type }));
     const el = Object.assign(document.createElement('a'), { href: url, download: name });
     document.body.appendChild(el); el.click(); el.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
+    end('saved');
   }
 
   let toastT;
@@ -350,7 +379,8 @@
     else if (e.alpha != null && (e.absolute || e.type === 'deviceorientationabsolute')) h = 360 - e.alpha;
     if (h == null) return;
     calib = typeof e.webkitCompassAccuracy === 'number' && e.webkitCompassAccuracy < 0;
-    const scr = (screen.orientation && screen.orientation.angle) || 0;
+    // window.orientation: Safari before 16.4 has no screen.orientation.
+    const scr = (screen.orientation ? screen.orientation.angle : window.orientation) || 0;
     h = (h + scr + 360) % 360;
     if (!gotOri) { gotOri = true; clearTimeout(askTimer); if (askable()) renderAsk(); }
     if (heading == null) heading = h;
@@ -439,7 +469,8 @@
 
   /* ---------- Screen wake lock ---------- */
   let wakeWanted = false, wakeLock = null;
-  const NO_WAKE = 'Couldn’t keep the screen on. Raise the screen timeout in the phone’s Display settings instead.';
+  const NO_WAKE = phone.ios ? 'Can’t keep the screen on. Use Settings, Display & Brightness, Auto-Lock instead.'
+    : 'Couldn’t keep the screen on. Raise the screen timeout in the phone’s Display settings instead.';
   async function acquireWake() {
     try { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
     catch { wakeWanted = false; toast(NO_WAKE); }
@@ -448,7 +479,7 @@
   }
   async function setWake(on) {
     wakeWanted = on;
-    if (on) { if (!('wakeLock' in navigator)) { wakeWanted = false; toast(NO_WAKE); } else await acquireWake(); }
+    if (on) { if (!phone.wakeWorks()) { wakeWanted = false; toast(NO_WAKE); } else await acquireWake(); }
     else if (wakeLock) { await wakeLock.release(); wakeLock = null; }
     $('#wakeBtn').setAttribute('aria-pressed', String(wakeWanted));
     $('#wakeBtn').textContent = wakeWanted ? 'Screen stays on' : 'Keep screen on';
@@ -546,7 +577,7 @@
   /* ---------- Shared API for the map module ---------- */
   window.FK = {
     protocols, opener, refocus, updateAvailable,
-    $, $$, store, toast, esc, on, emit, download, sensors, fin, okId, list, okLatLon, FULL_MSG, GRID_HELP,
+    $, $$, store, toast, esc, on, emit, download, phone, sensors, fin, okId, list, okLatLon, FULL_MSG, GRID_HELP,
     getFix: () => fix,
     gpsBlocked: () => gpsBlocked, BLOCKED_MSG,
     fixLive: () => fixLive(), lastPosText: () => lastPosText(), fromWords, relText,
@@ -606,9 +637,12 @@
     const data = {};
     phoneKeys().forEach(k => { data[k] = localStorage.getItem(k); });
     const day = new Date().toISOString().slice(0, 10);
-    download(`fieldkit-backup-${day}.json`, JSON.stringify({ app: 'Field Kit', version: APP_VERSION, saved: new Date().toISOString(), data }, null, 1), 'application/json');
-    $('#bkMsg').textContent = `Saved ${Object.keys(data).length} items to Downloads. Saved map tiles aren’t included; download those saved maps again on a new phone.` +
-      (hasPatients(data) ? ' This file includes patient logs. Keep it private.' : '');
+    download(`fieldkit-backup-${day}.json`, JSON.stringify({ app: 'Field Kit', version: APP_VERSION, saved: new Date().toISOString(), data }, null, 1), 'application/json', how => {
+      if (how === 'cancelled') { $('#bkMsg').textContent = 'Not backed up.'; return; }
+      if (how === 'failed') { $('#bkMsg').textContent = 'Not backed up: the share sheet didn’t open. Try again.'; return; }
+      $('#bkMsg').textContent = `${how === 'shared' ? `Backed up ${Object.keys(data).length} items.` : `Saved ${Object.keys(data).length} items to Downloads.`} Saved map tiles aren’t included; download those saved maps again on a new phone.` +
+        (hasPatients(data) ? ' This file includes patient logs. Keep it private.' : '');
+    });
   });
 
   /* Restore: pick a file, read the two-step confirm timing at click time (emergency-tools.js loads after this file),
@@ -725,6 +759,15 @@
       hadController = true;
     });
   }
+  /* An iPhone Home Screen app is often kept asleep for days and woken without reloading, so it would never look for a new
+     version. Look when it comes back to the front, at most once an hour. The bar still waits for an emergency to end. */
+  const UPDATE_EVERY_MS = 3600000;
+  let updateAt = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !navigator.onLine || !navigator.serviceWorker || Math.abs(Date.now() - updateAt) < UPDATE_EVERY_MS) return;
+    updateAt = Date.now();
+    navigator.serviceWorker.getRegistration().then(reg => reg && reg.update()).catch(() => { /* no signal: next time */ });
+  });
   $('#updReload').addEventListener('click', () => location.reload());
   $('#updBtn').addEventListener('click', async () => {
     if (!navigator.onLine) { toast('Connect to the internet to check for updates.'); return; }

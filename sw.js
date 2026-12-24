@@ -1,5 +1,5 @@
 /* Field Kit offline cache. Bump VERSION whenever you upload changed files. */
-const VERSION = 'fieldkit-v7.14';
+const VERSION = 'fieldkit-v7.15';
 const TILES = 'fk-tiles';
 const TILE_HOSTS = ['basemap.nationalmap.gov'];
 const ASSETS = ['./', './index.html', './manifest.json', './leaflet.js', './leaflet.css',
@@ -17,7 +17,9 @@ function timeoutSignal(ms) {
 }
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's own copy. GitHub Pages lets that copy live 10 minutes, so without this a new version
+  // could store the old page under the new name and keep opening it offline.
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -46,7 +48,8 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(caches.open(VERSION).then(async cache => {
       try {
-        const res = await fetch(req, { signal: timeoutSignal(3000) });
+        // no-cache: always ask the server whether the page changed (a short "not changed" answer when it has not).
+        const res = await fetch(req, { cache: 'no-cache', signal: timeoutSignal(3000) });
         if (res.ok) { cache.put('./index.html', res.clone()); return res; }
         // GitHub Pages hiccup (404/5xx): keep the working app rather than showing an error page.
         return (await cache.match('./index.html')) || res;

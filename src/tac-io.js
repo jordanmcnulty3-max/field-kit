@@ -313,6 +313,7 @@ const TIO = (() => {
 (() => {
   const FK = window.FK;
   const { $, $$, store, toast } = FK;
+  const SHARED = 'Exported.', NOT_SHARED = 'Not exported: the share sheet didn’t open. Try again.';
   const ATAK = 'Saved to Downloads. ATAK imports it from Import → Local SD.';
   const NOT_XML = "That file isn't a GPX or KML file.";
   const MSG = {
@@ -372,9 +373,12 @@ const TIO = (() => {
     if (!data.markers.length && !data.shapes.length && !data.track.length) return;
     const kml = fmt === 'KML';
     FK.download(`fieldkit-${TIO.day()}.${kml ? 'kml' : 'gpx'}`, kml ? TIO.toKML(data) : TIO.toGPX(data),
-      kml ? 'application/vnd.google-earth.kml+xml' : 'application/gpx+xml');
-    FK.sheet.close(edlg);
-    toast(ATAK);
+      kml ? 'application/vnd.google-earth.kml+xml' : 'application/gpx+xml', how => {
+        if (how === 'cancelled') return;                       // the sheet stays open, as it was
+        if (how === 'failed') { toast(NOT_SHARED); return; }
+        if (edlg.open) FK.sheet.close(edlg);
+        toast(how === 'shared' ? SHARED : ATAK);
+      });
   });
 
   /* ---------- Import ---------- */
@@ -396,7 +400,8 @@ const TIO = (() => {
   /* The system file picker, made once. It is reset after each choice so the same file can be chosen again. */
   const input = Object.assign(document.createElement('input'), {
     type: 'file', id: 'ioFile', hidden: true,
-    accept: '.gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml,text/xml,application/xml'
+    // An iPhone can grey out file types it does not know, such as .gpx, when a list is given. The file is checked when read.
+    accept: FK.phone.ios ? '' : '.gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml,text/xml,application/xml'
   });
   input.setAttribute('aria-hidden', 'true');
   document.body.appendChild(input);

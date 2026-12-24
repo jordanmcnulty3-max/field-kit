@@ -129,13 +129,16 @@ const TNAV = (() => {
     text(el('nvLive'), t);
   }
 
+  /* One Turn on compass at a time: while the panel shows it, the one in the Compass section is hidden (shell.html). */
+  function askWrap(on) { show(el('nvAskWrap'), on); document.body.classList.toggle('nv-asking', on); }
+
   function render() {
     renderBack();
     const t = FK.tac.target(), w = FK.tac.targetPoint(), mark = el('tgtMark');
     placeWake(!!w);
     show(panel, !!w);
     show(strip, !!w);
-    if (!w) { show(mark, false); show(awayBox, false); rot = null; timeOn = false; return; }
+    if (!w) { show(mark, false); show(awayBox, false); askWrap(false); rot = null; timeOn = false; return; }
     const f = FK.getFix(), now = Date.now(), step = w.step;
     text(el('nvName'), w.name);
     text(el('nsName'), w.name);
@@ -151,8 +154,8 @@ const TNAV = (() => {
     show(el('nsWait'), !f);
     const live = step ? `Point ${step[0] + 1} of ${step[1]}. ` : '';
     if (!f) {
-      ['nvDist', 'nvBrg', 'nvArrived', 'nvAge', 'nvTurn', 'nvNoCompass', 'nvAskWrap', 'nvTime', 'nvEnd', 'nvArrow', 'nsDist', 'nsBrg', 'nvAway', 'nsAway'].forEach(id => show(el(id), false));
-      show(mark, false); rot = null; timeOn = false;
+      ['nvDist', 'nvBrg', 'nvArrived', 'nvAge', 'nvTurn', 'nvNoCompass', 'nvTime', 'nvEnd', 'nvArrow', 'nsDist', 'nsBrg', 'nvAway', 'nsAway'].forEach(id => show(el(id), false));
+      askWrap(false); show(mark, false); rot = null; timeOn = false;
       attr(strip, 'aria-label', `${w.name}: waiting for a position. Open Position.`);
       announce(live + 'Waiting for a position', now);
       return;
@@ -191,7 +194,7 @@ const TNAV = (() => {
     }
     line('nvTurn', turn);
     show(el('nvNoCompass'), h == null);
-    show(el('nvAskWrap'), h == null && FK.compassAsk());   // iPhone before motion permission: Turn on compass
+    askWrap(h == null && FK.compassAsk());   // iPhone before motion permission: Turn on compass
 
     let v = null;
     if (stale || arrived) timeOn = false;

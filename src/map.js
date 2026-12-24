@@ -40,12 +40,15 @@
   FK.leafletMap = () => map;
 
   /* ---------- Sizing ---------- */
+  /* A phone held sideways (the same test as the compact layout in shell.html) has less than 260 px to give: a taller map would
+     put Mark under the tab bar. */
+  const sideways = matchMedia('(orientation:landscape) and (max-height:480px) and (min-width:560px)');
+  const mapHeight = top => Math.max(sideways.matches ? 120 : 260, window.innerHeight - top - $('.tabbar').offsetHeight) + 'px';
   function sizeMap() {
     const wrap = $('#mapWrap');
     if (!wrap || $('#view-map').hidden) return;
     const top = wrap.getBoundingClientRect().top;
-    const tb = $('.tabbar').offsetHeight;
-    wrap.style.height = Math.max(260, window.innerHeight - top - tb) + 'px';
+    wrap.style.height = mapHeight(top);
     if (map) map.invalidateSize();
   }
   addEventListener('resize', sizeMap);
@@ -59,7 +62,7 @@
       // over it: each Map -> Position -> Map moved the map), resize, then restore the view exactly.
       const v = savedView(), f = FK.getFix();
       const wrap = $('#mapWrap'), top = wrap.getBoundingClientRect().top;
-      wrap.style.height = Math.max(260, window.innerHeight - top - $('.tabbar').offsetHeight) + 'px';
+      wrap.style.height = mapHeight(top);
       map.invalidateSize({ pan: false });
       if (follow && f) map.setView([f.lat, f.lon], map.getZoom(), { animate: false });
       else if (v) map.setView([v.lat, v.lon], v.z, { animate: false, reset: true });   // reset: a pan would round to whole pixels
@@ -69,7 +72,9 @@
     if (!window.L) { $('#mapWrap').innerHTML = '<p class="hint" style="padding:16px">The map library didn’t load. Reload the app while online.</p>'; return; }
     sizeMap();
     const v = savedView(), f = FK.getFix();
-    map = L.map('map', { zoomControl: false, maxZoom: 18, minZoom: 3, worldCopyJump: true })
+    // tapHold: iPhones send no contextmenu event, so Leaflet makes one from press and hold, but only when the browser calls itself
+    // Safari. A Home Screen app may not, so ask for it there.
+    map = L.map('map', { ...(FK.phone.homeScreen ? { tapHold: true } : {}), zoomControl: false, maxZoom: 18, minZoom: 3, worldCopyJump: true })
       .setView(v ? [v.lat, v.lon] : f ? [f.lat, f.lon] : [39.5, -98.35], v ? v.z : f ? 14 : 4);
     L.control.zoom({ position: 'topleft' }).addTo(map);
     map.attributionControl.setPrefix(false);

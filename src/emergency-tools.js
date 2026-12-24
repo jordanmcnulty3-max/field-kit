@@ -21,7 +21,7 @@
   const wakeWanted = () => !!openName || cpr.running;
   async function wakeOn() {
     if (lock || lockPending || !wakeWanted() || document.hidden) return;
-    if (!navigator.wakeLock) { wakeFailed = true; return; }
+    if (!FK.phone.wakeWorks()) { wakeFailed = true; return; }
     lockPending = true;
     try {
       const l = await navigator.wakeLock.request('screen');

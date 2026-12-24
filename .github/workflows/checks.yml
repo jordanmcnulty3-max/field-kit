@@ -72,7 +72,7 @@ jobs:
         run: >
           python -m pytest -q -n auto -p no:cacheprovider
           tests/test_tactical_layout.py tests/test_sheet.py tests/test_bal_editor.py
-          tests/test_home.py tests/test_survival_home.py
+          tests/test_home.py tests/test_survival_home.py tests/test_iphone_home_screen.py
 
   lighthouse:
     name: Lighthouse

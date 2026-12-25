@@ -61,10 +61,15 @@
     return id;
   };
 
+  /* A default name no marker holds: "WP 4" is the fourth marker, or the next free number after it once some have been deleted. */
+  function freeMarkerName(word, n) {
+    while (wps.some(w => w.name === `${word} ${n}`)) n++;
+    return `${word} ${n}`;
+  }
   /* Returns the marker, or null if it couldn't be saved (it stays on screen until the app closes). */
   function addMarker(o) {
     if (!o || !okLatLon(o.lat, o.lon)) return null;
-    const m = cleanMarker({ ...o, net: null, id: newId('m'), name: String(o.name || '').trim() || `WP ${wps.length + 1}`, t: Date.now() });
+    const m = cleanMarker({ ...o, net: null, id: newId('m'), name: String(o.name || '').trim() || freeMarkerName('WP', wps.length + 1), t: Date.now() });
     wps.push(m);
     const ok = saveWps();
     if (!ok) { toast(FULL_MSG); return null; }
@@ -80,7 +85,7 @@
     const added = [];
     (Array.isArray(arr) ? arr : []).forEach(o => {
       if (!o || !okLatLon(o.lat, o.lon)) return;
-      const m = cleanMarker({ ...o, net: null, id: newId('m'), name: String(o.name || '').trim() || `WP ${wps.length + 1}`, t: okTime(o.t) ? o.t : Date.now() });
+      const m = cleanMarker({ ...o, net: null, id: newId('m'), name: String(o.name || '').trim() || freeMarkerName('WP', wps.length + 1), t: okTime(o.t) ? o.t : Date.now() });
       wps.push(m); added.push(m);
     });
     if (!added.length) return { added, ok: true };
@@ -279,7 +284,7 @@
   FK.tac = {
     KINDS, MAX_PTS, MAX_SHAPES,
     MAX_NAME, MAX_NOTE,
-    markers: () => wps.slice(), addMarker, addMarkers, updateMarker, removeMarker, setNet, addShared, batch,
+    markers: () => wps.slice(), freeMarkerName, addMarker, addMarkers, updateMarker, removeMarker, setNet, addShared, batch,
     shapes: () => shapes.slice(), addShape, addShapes, updateShape, removeShape,
     target: () => target && { ...target }, setTarget, targetPoint,
     unit: () => unit, setUnit

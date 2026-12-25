@@ -15,9 +15,10 @@ def open_map(page, app_url):
     page.wait_for_function('window.FK && FK.sheet && document.querySelector("#map .leaflet-pane")')
 
 
-def set_fix(page, lat, lon, acc=5, alt=None, spd=None):
-    """Feed a GPS fix through the same path as a real one (stores it, renders, emits 'fix')."""
-    page.evaluate('f => FK._test.fix(f)', {'lat': lat, 'lon': lon, 'acc': acc, 'alt': alt, 'spd': spd})
+def set_fix(page, lat, lon, acc=5, alt=None, spd=None, t=None):
+    """Feed a GPS fix through the same path as a real one (stores it, renders, emits 'fix'). t is its time in ms, now if
+    not given: a track drops a lone fix the phone could not have reached in the time since the last one."""
+    page.evaluate('f => FK._test.fix(f)', {'lat': lat, 'lon': lon, 'acc': acc, 'alt': alt, 'spd': spd, 't': t})
 
 
 def heading(page, deg):

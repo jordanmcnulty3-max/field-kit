@@ -208,7 +208,7 @@
     if (leg < 1) { const p = pts[pts.length - 2]; leg = dist(p, last); b = brg(p, last); total = placed; }
     // An area's outline closes: its figure is the perimeter, with the side from the crosshair (or the last point) back to the first.
     if (mode === 'area') return `Leg ${fd(leg)} at ${deg(b)}° true. Perimeter ${fd(total + dist(total === placed ? last : c, pts[0]))}.` +
-      (pts.length >= 3 ? ` Area ${TGEOM.fmtArea(TGEOM.areaM2(pts), FK.tac.unit())}` : '');
+      (pts.length < 3 ? '' : TGEOM.crosses(pts) ? ' Area not shown: lines cross' : ` Area ${TGEOM.fmtArea(TGEOM.areaM2(pts), FK.tac.unit())}`);
     let t = `Leg ${fd(leg)} at ${deg(b)}° true. Total ${fd(total)}.`;
     return t;
   }
@@ -302,12 +302,24 @@
     $('#gtInput').value = ''; $('#gtMsg').textContent = '';
     FK.sheet.open(gdlg, { onOpen: () => $('#gtInput').focus() });
   }
+  /* Where a short grid is measured from: the crosshair once the map shows an area, else the phone's position. On a map of the
+     whole country with no position any answer would be a guess, so there is none. */
+  function shortRef() {
+    const m = map(), f = FK.getFix();
+    if (m && m.getZoom() >= 8) { const c = m.getCenter().wrap(); return { lat: c.lat, lon: c.lng }; }
+    return f ? { lat: f.lat, lon: f.lon } : null;
+  }
   $('#gtForm').addEventListener('submit', e => {
     e.preventDefault();
-    const p = GEO.parseAny($('#gtInput').value);
+    const typed = $('#gtInput').value, ref = shortRef(), near = GEO.parseShort(typed, ref ? ref.lat : 43, ref ? ref.lon : -76);
+    if (near && !ref) { $('#gtMsg').textContent = 'Zoom in to your area first, or type the full grid.'; return; }
+    const p = near || GEO.parseAny(typed);
     if (!p) { $('#gtMsg').textContent = FK.GRID_HELP; return; }
     FK.sheet.close(gdlg);
-    FK.sheet.afterStep(() => goTo(p.lat, p.lon));
+    FK.sheet.afterStep(() => {
+      goTo(p.lat, p.lon);
+      if (near) toast(`Nearest match: ${GEO.toMGRS(p.lat, p.lon).text}`);   // the whole grid, so a wrong guess shows
+    });
   });
   $('#gtInput').addEventListener('input', () => { $('#gtMsg').textContent = ''; });
   $('#gtCancel').addEventListener('click', () => FK.sheet.close(gdlg));

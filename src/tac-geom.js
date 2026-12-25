@@ -43,12 +43,40 @@ const TGEOM = (() => {
     return out;
   }
 
-  /* Flat projection around the shape's own centre: within 1% for anything under 100 km2. */
+  /* Could the phone really have gone from fix a to fix b ({ lat, lon, t, acc })? True when, past what the two accuracies
+     explain, it would have had to go faster than 12 m/s (27 mph). A wild fix does that, and so does a car: map.js waits for
+     the next fix to say which. */
+  const JUMP_V = 12;
+  function jumps(a, b) {
+    const d = GEO.distance(a.lat, a.lon, b.lat, b.lon) - (a.acc || 0) - (b.acc || 0);
+    return d > JUMP_V * Math.max(1, (b.t - a.t) / 1000 || 1);
+  }
+
+  /* Metres east and north of the shape's own centre, on a flat projection. Longitudes are measured from the first point the
+     short way round, so an outline over the date line keeps its shape. */
+  function flat(pts) {
+    const lons = pts.map(p => pts[0][1] + ((p[1] - pts[0][1] + 540) % 360) - 180);
+    const lat0 = pts.reduce((s, p) => s + p[0], 0) / pts.length, lon0 = lons.reduce((s, l) => s + l, 0) / pts.length;
+    const k = Math.cos(lat0 * D2R);
+    return pts.map((p, i) => [R * D2R * (lons[i] - lon0) * k, R * D2R * (p[0] - lat0)]);
+  }
+  /* Does a closed outline cross itself? Sides that only touch do not count. */
+  function crosses(pts) {
+    if (!pts || pts.length < 4) return false;
+    const xy = flat(pts), n = xy.length;
+    const side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    for (let i = 0; i < n - 2; i++) for (let j = i + 2; j < n; j++) {
+      if (i === 0 && j === n - 1) continue;      // the last side ends where the first begins
+      const a = xy[i], b = xy[i + 1], c = xy[j], d = xy[(j + 1) % n];
+      if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0) return true;
+    }
+    return false;
+  }
+
+  /* Within 1% for anything under 100 km2. Means nothing for an outline that crosses itself: ask crosses() first. */
   function areaM2(pts) {
     if (!pts || pts.length < 3) return 0;
-    const lat0 = pts.reduce((s, p) => s + p[0], 0) / pts.length, lon0 = pts.reduce((s, p) => s + p[1], 0) / pts.length;
-    const k = Math.cos(lat0 * D2R);
-    const xy = pts.map(p => [R * D2R * (p[1] - lon0) * k, R * D2R * (p[0] - lat0)]);
+    const xy = flat(pts);
     let a = 0;
     for (let i = 0; i < xy.length; i++) { const q = xy[(i + 1) % xy.length]; a += xy[i][0] * q[1] - q[0] * xy[i][1]; }
     return Math.abs(a) / 2;
@@ -88,5 +116,5 @@ const TGEOM = (() => {
     return { px: m / mPerPx, label };
   }
 
-  return { dest, ring, pathLength, trackStats, areaM2, fmtDist, fmtArea, scale };
+  return { dest, ring, pathLength, trackStats, jumps, crosses, areaM2, fmtDist, fmtArea, scale };
 })();

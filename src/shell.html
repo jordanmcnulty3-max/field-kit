@@ -806,7 +806,8 @@ dialog.sheet .row .btn{flex:1 1 140px}
 .opt input{width:22px;min-height:22px;height:22px;margin-top:2px;accent-color:var(--c)}
 progress{width:100%;height:10px;accent-color:var(--c);margin-top:8px}
 .arealist{list-style:none;margin:8px 0 0;padding:0}
-.arealist li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.arealist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.arealist li>span:first-child{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}   /* three buttons do not fit beside the name on a phone: they go under it */
 
 /* Survival: home and pages (topic pages are drawn from FK_DATA.topics) */
 .body ul{margin:0 0 8px;padding-left:20px}
@@ -1523,7 +1524,8 @@ progress{width:100%;height:10px;accent-color:var(--c);margin-top:8px}
 <dialog id="dlgGoto" class="sheet" aria-labelledby="gtTitle">
   <form id="gtForm" autocomplete="off" novalidate>
     <h2 id="gtTitle" tabindex="-1">Go to grid</h2>
-    <label class="f">Grid or coordinates<input id="gtInput" type="text" enterkeyhint="go" autocapitalize="characters" spellcheck="false" placeholder="18T VN 12345 67890"></label>
+    <label class="f">Grid or coordinates<input id="gtInput" type="text" enterkeyhint="go" autocapitalize="characters" spellcheck="false" placeholder="18T VN 12345 67890" aria-describedby="gtHint"></label>
+    <p class="hint" id="gtHint" style="margin-top:8px">Short grids work too: 123 678 goes to the nearest match to the crosshair.</p>
     <p class="rg-msg" id="gtMsg" role="alert"></p>
     <div class="row"><button type="button" class="btn ghost" id="gtCancel">Cancel</button><button type="submit" class="btn" id="gtGo">Go</button></div>
   </form>

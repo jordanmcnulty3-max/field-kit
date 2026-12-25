@@ -237,7 +237,7 @@ def test_edits_are_discarded_by_cancel_and_by_back_after_asking(page, app_url):
     expect(page.locator('#mkName')).to_have_value('Camp')
     page.fill('#mkNote', 'Changed')
     page.go_back()   # Back asks first (v7.8 final review)
-    expect(page.locator('#cfTitle')).to_have_text('Discard this marker?')
+    expect(page.locator('#cfTitle')).to_have_text('Discard your changes?')
     page.click('#cfOk')
     expect(sheet(page)).to_be_hidden()
     assert wps(page) == before

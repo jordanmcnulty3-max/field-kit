@@ -99,8 +99,8 @@
 
   function defaultName(kind) {
     const all = FK.tac.markers();
-    if (!isAffil(kind)) return `WP ${all.length + 1}`;
-    return `${KIND(kind).label} ${all.filter(w => w.kind === kind).length + 1}`;
+    if (!isAffil(kind)) return FK.tac.freeMarkerName('WP', all.length + 1);
+    return FK.tac.freeMarkerName(KIND(kind).label, all.filter(w => w.kind === kind).length + 1);
   }
   function setKind(kind) {
     cur.kind = kind;
@@ -196,6 +196,12 @@
     $('#mkAge').hidden = !show;
     $('#mkAge').textContent = show ? markedText(cur.t, cur.rx ? 'Received' : 'Marked') : '';
   }
+  /* What leaving with unsaved changes asks. Read when asked: a teammate's delete can turn an open marker into a new one (orphan). */
+  const guard = {
+    dirty: () => changed(),
+    get title() { return cur && cur.id ? 'Discard your changes?' : 'Discard this marker?'; },
+    get text() { return cur && cur.id ? 'The marker stays as it was.' : 'The name, note and kind are not kept.'; }
+  };
   function fill(o) {
     cur = o;
     $('#mkTitle').textContent = o.id ? 'Marker' : 'New marker';
@@ -216,7 +222,7 @@
     FK.sheet.open(dlg, { onClose: () => { cur = null; deleting = false; dlg.inert = false; opened = null; conflict = ''; refused = false;
                                             if (FK.mesh.enabled() && FK.share && FK.share.sweep) setTimeout(FK.share.sweep, 0); },   // what was spared while open (expiry, the cap) catches up
                          onOpen: () => { $('#mkTitle').focus(); snap(); renderShare(); },   // no keyboard popping up on a phone
-      guard: { dirty: changed, title: 'Discard this marker?', text: 'The name, note and kind are not kept.' } });
+      guard });
   }
   /* What the sheet showed when it opened, so Back, Escape or a backdrop tap can ask before losing what was typed. */
   let opened = null;
@@ -466,6 +472,8 @@
     $('#mkGo').textContent = 'Go to';
     shareEl.checked = false;
     if (opened) opened.share = false;
+    // "The marker stays as it was" is no longer true: a question already on screen says what Discard does now.
+    if ($('#dlgConfirm').open) { $('#cfTitle').textContent = guard.title; $('#cfText').textContent = guard.text; }
     conflict = `${name} deleted this marker for everyone. Save keeps what you typed as a private marker of your own.`;
     renderAge();
     renderShare();
@@ -488,10 +496,22 @@
     const f = FK.getFix();
     const all = FK.tac.markers().map(w => ({ kind: w.kind, t: w.t, at: [w.lat, w.lon], w }))
       .concat(FK.tac.shapes().map(s => ({ kind: s.type, t: s.t, at: s.pts[0], s })));
-    const d = r => GEO.distance(f.lat, f.lon, r.at[0], r.at[1]);
-    return f ? all.sort((a, b) => d(a) - d(b)) : all.sort((a, b) => b.t - a.t);
+    if (f) all.forEach(r => { r.d = GEO.distance(f.lat, f.lon, r.at[0], r.at[1]); });   // once a row, not once a comparison
+    return f ? all.sort((a, b) => a.d - b.d) : all.sort((a, b) => b.t - a.t);
   }
-  function renderList() {
+  /* While a finger is on the sheet the rows stay as they are: a row replaced between touch and lift loses its tap. A redraw
+     due meanwhile runs once the tap has been delivered. */
+  let held = false, due = false, liftTimer = 0;
+  ldlg.addEventListener('pointerdown', () => { clearTimeout(liftTimer); held = true; });
+  const lift = () => {
+    if (!held) return;
+    clearTimeout(liftTimer);
+    liftTimer = setTimeout(() => { held = false; if (due && ldlg.open) renderList(); due = false; }, 100);
+  };
+  ['pointerup', 'pointercancel'].forEach(ev => addEventListener(ev, lift, true));
+  function renderList(now) {
+    if (held && !now) { due = true; return; }
+    due = false;
     const body = ldlg.querySelector('.mk-body'), top = body.scrollTop, left = $('#lsChips').scrollLeft;
     fillList();
     body.scrollTop = top; $('#lsChips').scrollLeft = left;
@@ -523,7 +543,7 @@
         <span><span class="mk-name">${esc(w.name)}</span>${w.id === tid ? ' <span class="mk-tag">Going to</span>' : ''}<br><span class="hint">${meta}</span></span></button></li>`;
     }).join('');
   }
-  $('#lsChips').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (b) { filter = b.dataset.kind; renderList(); } });
+  $('#lsChips').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (b) { filter = b.dataset.kind; renderList(true); } });
   /* A row centres the map and opens its sheet; while a tool mode is on it only centres the map (a point can then be placed there). */
   $('#lsList').addEventListener('click', e => {
     const sb = e.target.closest('[data-shape]');

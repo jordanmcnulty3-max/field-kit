@@ -885,7 +885,7 @@ def test_recording_pill_says_location_is_blocked(page, app_url):
     boot(page, app_url, recording=True)
     chip = page.locator('#recChip')
     expect(chip).to_be_visible()
-    expect(chip).to_have_text(BLOCKED)
+    expect(chip).to_have_text('Recording paused: location is blocked')   # the full message shows once, on the map
     assert 'Recording' in chip.get_attribute('aria-label') and 'blocked' in chip.get_attribute('aria-label')
     set_fix(page, *HOME)
     expect(chip).to_have_text('Recording, 0 m')

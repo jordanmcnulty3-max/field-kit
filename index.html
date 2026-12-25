@@ -806,7 +806,8 @@ dialog.sheet .row .btn{flex:1 1 140px}
 .opt input{width:22px;min-height:22px;height:22px;margin-top:2px;accent-color:var(--c)}
 progress{width:100%;height:10px;accent-color:var(--c);margin-top:8px}
 .arealist{list-style:none;margin:8px 0 0;padding:0}
-.arealist li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.arealist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.arealist li>span:first-child{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}   /* three buttons do not fit beside the name on a phone: they go under it */
 
 /* Survival: home and pages (topic pages are drawn from FK_DATA.topics) */
 .body ul{margin:0 0 8px;padding-left:20px}
@@ -1595,7 +1596,8 @@ progress{width:100%;height:10px;accent-color:var(--c);margin-top:8px}
 <dialog id="dlgGoto" class="sheet" aria-labelledby="gtTitle">
   <form id="gtForm" autocomplete="off" novalidate>
     <h2 id="gtTitle" tabindex="-1">Go to grid</h2>
-    <label class="f">Grid or coordinates<input id="gtInput" type="text" enterkeyhint="go" autocapitalize="characters" spellcheck="false" placeholder="18T VN 12345 67890"></label>
+    <label class="f">Grid or coordinates<input id="gtInput" type="text" enterkeyhint="go" autocapitalize="characters" spellcheck="false" placeholder="18T VN 12345 67890" aria-describedby="gtHint"></label>
+    <p class="hint" id="gtHint" style="margin-top:8px">Short grids work too: 123 678 goes to the nearest match to the crosshair.</p>
     <p class="rg-msg" id="gtMsg" role="alert"></p>
     <div class="row"><button type="button" class="btn ghost" id="gtCancel">Cancel</button><button type="submit" class="btn" id="gtGo">Go</button></div>
   </form>
@@ -2040,6 +2042,37 @@ const GEO = (() => {
     return fromUTM(zone, hemi, E, N);
   }
 
+  /* A grid said the short way: the digits alone (3 to 5 a side), or the two square letters and the digits (1 to 5 a side),
+     read as the nearest place to (lat0, lon0) with that grid. The digits repeat every 100 km, so every square around the
+     reference is tried, in the neighbouring zones too, and kept only if it reads back as the same grid. Fewer than 3 digits a
+     side with no letters is left alone: "43 76" is a latitude and longitude. null when it is not a short grid. */
+  function parseShort(str, lat0, lon0) {
+    const s = String(str).toUpperCase().trim();
+    const m = s.match(/^([A-HJ-NP-Z][A-HJ-NP-V])?\s*(\d+)(?:\s+(\d+))?$/);
+    if (!m || !(lat0 >= -80 && lat0 < 84) || !Number.isFinite(lon0)) return null;
+    const sq = m[1] || '', half = m[3] === undefined ? m[2].length / 2 : m[2].length;
+    if (!Number.isInteger(half) || half > 5 || half < (sq ? 1 : 3) || (m[3] !== undefined && m[3].length !== half)) return null;
+    const e = m[2].slice(0, half), n = m[3] === undefined ? m[2].slice(half) : m[3];
+    const scale = Math.pow(10, 5 - half), mid = half < 5 ? scale / 2 : 0;
+    const z0 = zoneFor(lat0, lon0), reach = sq ? 10 : 1;
+    let best = null, bestD = Infinity;
+    for (const dz of [0, -1, 1, -2, 2]) {      // two away: zones 31 to 37 skip numbers in the far north
+      const zone = (z0 + dz + 59) % 60 + 1, u = toUTM(lat0, lon0, zone);
+      if (Math.abs(((lon0 - (zone * 6 - 183) + 540) % 360) - 180) > 12) continue;   // too far from that zone for the projection
+      const cE = Math.floor(u.easting / 1e5), cN = Math.floor(u.northing / 1e5);
+      for (let i = Math.max(1, cE - reach); i <= Math.min(8, cE + reach); i++) for (let j = cN - reach; j <= cN + reach; j++) {
+        const p = fromUTM(zone, u.hemi, i * 1e5 + e * scale + mid, j * 1e5 + n * scale + mid);
+        const g = toMGRS(p.lat, p.lon, half);
+        // The projection's rounding can move the last digit of a full grid by one near a zone's edge.
+        const off = half === 5 ? 1 : 0;
+        if (!g || Math.abs(g.e - e) > off || Math.abs(g.n - n) > off || parseInt(g.gzd, 10) !== zone || (sq && g.sq !== sq)) continue;
+        const d = distance(lat0, lon0, p.lat, p.lon);
+        if (d < bestD) { bestD = d; best = { lat: p.lat, lon: ((p.lon + 540) % 360) - 180 }; }
+      }
+    }
+    return best;
+  }
+
   /* Degrees with hemisphere letters, in any of the usual shapes:
      38°53′51.6″N 77°02′11.4″W · 38 53 51.6 N, 77 2 11.4 W · 38.8977N 77.0365W · N38.8977 W77.0365 · 38°53.86'N */
   function parseHemi(str) {
@@ -2102,7 +2135,7 @@ const GEO = (() => {
   const CARD = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
   const cardinal = deg => CARD[Math.round(((deg % 360) + 360) % 360 / 22.5) % 16];
 
-  return { toUTM, fromUTM, toMGRS, parseMGRS, parseAny, distance, bearing, dms, cardinal };
+  return { toUTM, fromUTM, toMGRS, parseMGRS, parseShort, parseAny, distance, bearing, dms, cardinal };
 })();
 
 /* ---------- Tactical geometry: sphere maths for markers, routes, areas, rings and the scale bar. No DOM. ---------- */
@@ -2150,12 +2183,40 @@ const TGEOM = (() => {
     return out;
   }
 
-  /* Flat projection around the shape's own centre: within 1% for anything under 100 km2. */
+  /* Could the phone really have gone from fix a to fix b ({ lat, lon, t, acc })? True when, past what the two accuracies
+     explain, it would have had to go faster than 12 m/s (27 mph). A wild fix does that, and so does a car: map.js waits for
+     the next fix to say which. */
+  const JUMP_V = 12;
+  function jumps(a, b) {
+    const d = GEO.distance(a.lat, a.lon, b.lat, b.lon) - (a.acc || 0) - (b.acc || 0);
+    return d > JUMP_V * Math.max(1, (b.t - a.t) / 1000 || 1);
+  }
+
+  /* Metres east and north of the shape's own centre, on a flat projection. Longitudes are measured from the first point the
+     short way round, so an outline over the date line keeps its shape. */
+  function flat(pts) {
+    const lons = pts.map(p => pts[0][1] + ((p[1] - pts[0][1] + 540) % 360) - 180);
+    const lat0 = pts.reduce((s, p) => s + p[0], 0) / pts.length, lon0 = lons.reduce((s, l) => s + l, 0) / pts.length;
+    const k = Math.cos(lat0 * D2R);
+    return pts.map((p, i) => [R * D2R * (lons[i] - lon0) * k, R * D2R * (p[0] - lat0)]);
+  }
+  /* Does a closed outline cross itself? Sides that only touch do not count. */
+  function crosses(pts) {
+    if (!pts || pts.length < 4) return false;
+    const xy = flat(pts), n = xy.length;
+    const side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    for (let i = 0; i < n - 2; i++) for (let j = i + 2; j < n; j++) {
+      if (i === 0 && j === n - 1) continue;      // the last side ends where the first begins
+      const a = xy[i], b = xy[i + 1], c = xy[j], d = xy[(j + 1) % n];
+      if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0) return true;
+    }
+    return false;
+  }
+
+  /* Within 1% for anything under 100 km2. Means nothing for an outline that crosses itself: ask crosses() first. */
   function areaM2(pts) {
     if (!pts || pts.length < 3) return 0;
-    const lat0 = pts.reduce((s, p) => s + p[0], 0) / pts.length, lon0 = pts.reduce((s, p) => s + p[1], 0) / pts.length;
-    const k = Math.cos(lat0 * D2R);
-    const xy = pts.map(p => [R * D2R * (p[1] - lon0) * k, R * D2R * (p[0] - lat0)]);
+    const xy = flat(pts);
     let a = 0;
     for (let i = 0; i < xy.length; i++) { const q = xy[(i + 1) % xy.length]; a += xy[i][0] * q[1] - q[0] * xy[i][1]; }
     return Math.abs(a) / 2;
@@ -2195,7 +2256,7 @@ const TGEOM = (() => {
     return { px: m / mPerPx, label };
   }
 
-  return { dest, ring, pathLength, trackStats, areaM2, fmtDist, fmtArea, scale };
+  return { dest, ring, pathLength, trackStats, jumps, crosses, areaM2, fmtDist, fmtArea, scale };
 })();
 
 /* ---------- World Magnetic Model: magnetic declination from a position and a date. No DOM. ----------
@@ -5547,10 +5608,15 @@ const BALS = (() => {
     return id;
   };
 
+  /* A default name no marker holds: "WP 4" is the fourth marker, or the next free number after it once some have been deleted. */
+  function freeMarkerName(word, n) {
+    while (wps.some(w => w.name === `${word} ${n}`)) n++;
+    return `${word} ${n}`;
+  }
   /* Returns the marker, or null if it couldn't be saved (it stays on screen until the app closes). */
   function addMarker(o) {
     if (!o || !okLatLon(o.lat, o.lon)) return null;
-    const m = cleanMarker({ ...o, net: null, id: newId('m'), name: String(o.name || '').trim() || `WP ${wps.length + 1}`, t: Date.now() });
+    const m = cleanMarker({ ...o, net: null, id: newId('m'), name: String(o.name || '').trim() || freeMarkerName('WP', wps.length + 1), t: Date.now() });
     wps.push(m);
     const ok = saveWps();
     if (!ok) { toast(FULL_MSG); return null; }
@@ -5566,7 +5632,7 @@ const BALS = (() => {
     const added = [];
     (Array.isArray(arr) ? arr : []).forEach(o => {
       if (!o || !okLatLon(o.lat, o.lon)) return;
-      const m = cleanMarker({ ...o, net: null, id: newId('m'), name: String(o.name || '').trim() || `WP ${wps.length + 1}`, t: okTime(o.t) ? o.t : Date.now() });
+      const m = cleanMarker({ ...o, net: null, id: newId('m'), name: String(o.name || '').trim() || freeMarkerName('WP', wps.length + 1), t: okTime(o.t) ? o.t : Date.now() });
       wps.push(m); added.push(m);
     });
     if (!added.length) return { added, ok: true };
@@ -5765,7 +5831,7 @@ const BALS = (() => {
   FK.tac = {
     KINDS, MAX_PTS, MAX_SHAPES,
     MAX_NAME, MAX_NOTE,
-    markers: () => wps.slice(), addMarker, addMarkers, updateMarker, removeMarker, setNet, addShared, batch,
+    markers: () => wps.slice(), freeMarkerName, addMarker, addMarkers, updateMarker, removeMarker, setNet, addShared, batch,
     shapes: () => shapes.slice(), addShape, addShapes, updateShape, removeShape,
     target: () => target && { ...target }, setTarget, targetPoint,
     unit: () => unit, setUnit
@@ -8930,8 +8996,8 @@ const BALS = (() => {
     const d = trackDist();
     $('#recChip').hidden = !recording;
     const blocked = recording && FK.gpsBlocked();   // it can record nothing: say why instead of a distance that never grows
-    $('#recChip').textContent = blocked ? FK.BLOCKED_MSG : `Recording, ${fmtDist(d)}`;
-    $('#recChip').setAttribute('aria-label', `Recording, ${blocked ? FK.BLOCKED_MSG : fmtDist(d) + '.'} Open Track recording.`);
+    $('#recChip').textContent = blocked ? 'Recording paused: location is blocked' : `Recording, ${fmtDist(d)}`;   // the map says how to allow it
+    $('#recChip').setAttribute('aria-label', blocked ? 'Recording paused: location is blocked. Open Track recording.' : `Recording, ${fmtDist(d)}. Open Track recording.`);
     if (track.length) {
       $('#trkInfo').textContent = trackText();
     } else $('#trkInfo').textContent = 'No track recorded yet.';
@@ -8946,8 +9012,21 @@ const BALS = (() => {
      (Once is not enough: 30 min of correlated scatter at 1 x read as 30 min moving.) The last point's accuracy is kept for
      this session only; after a reload the new fix's own stands in for it. */
   let lastAcc = null;
+  /* One wild fix must not add its distance twice (out and back). A fix the phone could not have reached at 12 m/s (TGEOM.jumps)
+     is held until the next one: if that is nearer the held fix than the place before it, the phone really is moving fast (a
+     car) and both are recorded; if not, the held one is dropped. Two wild fixes in a row still get through. */
+  let seen = null, held = null;   // the last fix believed; the one waiting
   function onFixTrack(f) {
     if (!recording || f.acc == null || f.acc > 50) return;
+    const d = (a, b) => GEO.distance(a.lat, a.lon, b.lat, b.lon);
+    const h = held;
+    held = null;
+    if (h && d(h, f) <= d(seen, f)) { seen = h; record(h); }
+    if (seen && TGEOM.jumps(seen, f)) { held = f; return; }
+    seen = f;
+    record(f);
+  }
+  function record(f) {
     const last = track[track.length - 1];
     if (last && GEO.distance(last[0], last[1], f.lat, f.lon) < Math.max(5, 2 * f.acc, 2 * (lastAcc ?? f.acc))) return;
     lastAcc = f.acc;
@@ -8968,7 +9047,7 @@ const BALS = (() => {
     const kept = s || FK.tac.shapes().find(x => x.name === name && x.pts.length === n);   // not saved, but on screen this session
     FK.sheet.close($('#dlgTrack'));
     if (s) toast(`Saved as route ${s.name}`);
-    if (kept && map) map.fitBounds(pts, { padding: [40, 40], maxZoom: 16 });
+    if (kept) fit(pts);   // follow off, or the next fix would pan away from it
   });
   /* Starting again after a break of over 30 min: the old track is kept only if the person says so (never cleared without it). */
   const OLD_MS = 30 * 60000;
@@ -8988,6 +9067,7 @@ const BALS = (() => {
   function startRec(fresh) {
     if (recording) return;
     if (fresh) { track = []; lastAcc = null; store.set('track', track); }
+    seen = held = null;
     recording = true; store.set('recording', true);
     FK.setWake(true); toast('Recording. The screen stays on so GPS keeps running.');
     FK.sensors(); renderTrack();
@@ -9067,7 +9147,7 @@ const BALS = (() => {
   async function renderAreaList() {
     $('#areaList').innerHTML = areas.length ? areas.map(a => `<li data-id="${a.id}">
       <span><b>${esc(a.name)}</b><br><span class="hint">${LAYERS[a.layer] ? LAYERS[a.layer].name : a.layer}, zoom ${a.zMax}, ${a.tiles.toLocaleString()} tiles, ${fmtMB(a.bytes)}${a.partial ? ', incomplete' : ''}</span></span>
-      <span class="wact"><button class="btn small ghost" data-area="show">Show</button><button class="btn small ghost" data-area="del">Delete</button></span></li>`).join('')
+      <span class="wact">${a.partial && LAYERS[a.layer].offline ? `<button class="btn small" data-area="finish"${busy ? ' disabled' : ''}>Finish</button>` : ''}<button class="btn small ghost" data-area="show">Show</button><button class="btn small ghost" data-area="del"${busy ? ' disabled' : ''}>Delete</button></span></li>`).join('')
       : '<li><span class="hint">No saved maps yet. Frame the map on what you need, then download it here.</span></li>';
     if (navigator.storage && navigator.storage.estimate) {
       const e = await navigator.storage.estimate();
@@ -9105,14 +9185,20 @@ const BALS = (() => {
     try { await fetch(u, { mode: 'no-cors', cache: 'no-store', signal: timeoutSignal(10000) }); return 'no-cors'; } catch { return null; }
   }
 
-  $('#saveGo').addEventListener('click', async () => {
+  $('#saveGo').addEventListener('click', () => {
     if (busy) { cancel = true; return; }
-    const a = currentArea(), L0 = LAYERS[a.layer], total = countTiles(a);
+    download(currentArea());
+  });
+  /* Download the tiles of a: what the screen shows, or a saved map being finished (old: its record, kept and updated; tiles it
+     already has are skipped). */
+  async function download(a, old) {
+    const L0 = LAYERS[a.layer], total = countTiles(a);
     if (!L0.offline || total > MAX_TILES) return;
     if (!navigator.onLine) { $('#saveStatus').textContent = 'You’re offline. Connect to download maps.'; return; }
     busy = true; cancel = false;
     $('#saveGo').textContent = 'Cancel';
     $('#saveStatus').textContent = 'Checking the map server…';
+    renderAreaList();   // no second Finish while this runs
     const mode = await probe(a.layer);
     if (!mode) { done('Couldn’t reach the map server. Check your connection and try again.'); return; }
     // Without CORS, Chrome counts each stored tile as much larger than it is, so keep areas small.
@@ -9155,17 +9241,21 @@ const BALS = (() => {
     update();
     if (lock) lock.release().catch(() => {});
 
-    const name = $('#saveName').value.trim() || `Saved map ${areas.length + 1}`;
-    if (finished > 0) {
+    const name = old ? old.name : $('#saveName').value.trim() || `Saved map ${areas.length + 1}`;
+    const partial = cancel || failed > 0;
+    if (old) {
+      Object.assign(old, { bytes: old.bytes + bytes, partial });
+      store.set('areas', areas);
+    } else if (finished > 0) {
       areas.push({ id: Date.now().toString(36), name, layer: a.layer, s: a.s, w: a.w, n: a.n, e: a.e, zMin: a.zMin, zMax: a.zMax,
-        tiles: total, bytes, partial: cancel || failed > 0, date: Date.now() });
+        tiles: total, bytes, partial, date: Date.now() });
       store.set('areas', areas); renderAreas();
     }
-    done(full ? `Phone storage is full, so the download stopped. ${name} is incomplete. Delete a saved map you don’t need or free space on the phone, then download again to finish.`
-      : cancel ? `Stopped. Kept the ${finished.toLocaleString()} tiles already saved.`
-      : failed ? `Saved ${name}, but ${failed} tiles failed. Download it again to fill the gaps.`
+    done(full ? `Phone storage is full, so the download stopped. ${name} is incomplete. Delete a saved map you don’t need or free space on the phone, then press Finish beside it.`
+      : cancel ? `Stopped. Kept the ${finished.toLocaleString()} tiles already saved.${old || finished > 0 ? ' Press Finish beside the map’s name to get the rest.' : ''}`
+      : failed ? `Saved ${name}, but ${failed} ${failed === 1 ? 'tile' : 'tiles'} failed. Press Finish beside it to fill the gaps.`
       : `Saved ${name}. It works offline now.`);
-  });
+  }
   function done(msg) {
     busy = false; cancel = false;
     $('#saveGo').textContent = 'Download';
@@ -9176,6 +9266,7 @@ const BALS = (() => {
   $('#areaList').addEventListener('click', async e => {
     const b = e.target.closest('[data-area]'); if (!b) return;
     const id = b.closest('li').dataset.id, a = areas.find(x => x.id === id); if (!a) return;
+    if (b.dataset.area === 'finish') { if (!busy) download(a, a); return; }
     if (b.dataset.area === 'show') { $('#dlgSave').close(); map.fitBounds([[a.s, a.w], [a.n, a.e]]); setFollow(false); return; }
     if (!await FK.sheet.confirm({ title: 'Delete the saved map?', text: `Delete the saved map ${a.name}? You’ll need internet to download it again.`, ok: 'Delete saved map', danger: true })) return;
     b.disabled = true;
@@ -9326,8 +9417,8 @@ const BALS = (() => {
 
   function defaultName(kind) {
     const all = FK.tac.markers();
-    if (!isAffil(kind)) return `WP ${all.length + 1}`;
-    return `${KIND(kind).label} ${all.filter(w => w.kind === kind).length + 1}`;
+    if (!isAffil(kind)) return FK.tac.freeMarkerName('WP', all.length + 1);
+    return FK.tac.freeMarkerName(KIND(kind).label, all.filter(w => w.kind === kind).length + 1);
   }
   function setKind(kind) {
     cur.kind = kind;
@@ -9423,6 +9514,12 @@ const BALS = (() => {
     $('#mkAge').hidden = !show;
     $('#mkAge').textContent = show ? markedText(cur.t, cur.rx ? 'Received' : 'Marked') : '';
   }
+  /* What leaving with unsaved changes asks. Read when asked: a teammate's delete can turn an open marker into a new one (orphan). */
+  const guard = {
+    dirty: () => changed(),
+    get title() { return cur && cur.id ? 'Discard your changes?' : 'Discard this marker?'; },
+    get text() { return cur && cur.id ? 'The marker stays as it was.' : 'The name, note and kind are not kept.'; }
+  };
   function fill(o) {
     cur = o;
     $('#mkTitle').textContent = o.id ? 'Marker' : 'New marker';
@@ -9443,7 +9540,7 @@ const BALS = (() => {
     FK.sheet.open(dlg, { onClose: () => { cur = null; deleting = false; dlg.inert = false; opened = null; conflict = ''; refused = false;
                                             if (FK.mesh.enabled() && FK.share && FK.share.sweep) setTimeout(FK.share.sweep, 0); },   // what was spared while open (expiry, the cap) catches up
                          onOpen: () => { $('#mkTitle').focus(); snap(); renderShare(); },   // no keyboard popping up on a phone
-      guard: { dirty: changed, title: 'Discard this marker?', text: 'The name, note and kind are not kept.' } });
+      guard });
   }
   /* What the sheet showed when it opened, so Back, Escape or a backdrop tap can ask before losing what was typed. */
   let opened = null;
@@ -9693,6 +9790,8 @@ const BALS = (() => {
     $('#mkGo').textContent = 'Go to';
     shareEl.checked = false;
     if (opened) opened.share = false;
+    // "The marker stays as it was" is no longer true: a question already on screen says what Discard does now.
+    if ($('#dlgConfirm').open) { $('#cfTitle').textContent = guard.title; $('#cfText').textContent = guard.text; }
     conflict = `${name} deleted this marker for everyone. Save keeps what you typed as a private marker of your own.`;
     renderAge();
     renderShare();
@@ -9715,10 +9814,22 @@ const BALS = (() => {
     const f = FK.getFix();
     const all = FK.tac.markers().map(w => ({ kind: w.kind, t: w.t, at: [w.lat, w.lon], w }))
       .concat(FK.tac.shapes().map(s => ({ kind: s.type, t: s.t, at: s.pts[0], s })));
-    const d = r => GEO.distance(f.lat, f.lon, r.at[0], r.at[1]);
-    return f ? all.sort((a, b) => d(a) - d(b)) : all.sort((a, b) => b.t - a.t);
+    if (f) all.forEach(r => { r.d = GEO.distance(f.lat, f.lon, r.at[0], r.at[1]); });   // once a row, not once a comparison
+    return f ? all.sort((a, b) => a.d - b.d) : all.sort((a, b) => b.t - a.t);
   }
-  function renderList() {
+  /* While a finger is on the sheet the rows stay as they are: a row replaced between touch and lift loses its tap. A redraw
+     due meanwhile runs once the tap has been delivered. */
+  let held = false, due = false, liftTimer = 0;
+  ldlg.addEventListener('pointerdown', () => { clearTimeout(liftTimer); held = true; });
+  const lift = () => {
+    if (!held) return;
+    clearTimeout(liftTimer);
+    liftTimer = setTimeout(() => { held = false; if (due && ldlg.open) renderList(); due = false; }, 100);
+  };
+  ['pointerup', 'pointercancel'].forEach(ev => addEventListener(ev, lift, true));
+  function renderList(now) {
+    if (held && !now) { due = true; return; }
+    due = false;
     const body = ldlg.querySelector('.mk-body'), top = body.scrollTop, left = $('#lsChips').scrollLeft;
     fillList();
     body.scrollTop = top; $('#lsChips').scrollLeft = left;
@@ -9750,7 +9861,7 @@ const BALS = (() => {
         <span><span class="mk-name">${esc(w.name)}</span>${w.id === tid ? ' <span class="mk-tag">Going to</span>' : ''}<br><span class="hint">${meta}</span></span></button></li>`;
     }).join('');
   }
-  $('#lsChips').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (b) { filter = b.dataset.kind; renderList(); } });
+  $('#lsChips').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (b) { filter = b.dataset.kind; renderList(true); } });
   /* A row centres the map and opens its sheet; while a tool mode is on it only centres the map (a point can then be placed there). */
   $('#lsList').addEventListener('click', e => {
     const sb = e.target.closest('[data-shape]');
@@ -10303,7 +10414,7 @@ const BALS = (() => {
     if (leg < 1) { const p = pts[pts.length - 2]; leg = dist(p, last); b = brg(p, last); total = placed; }
     // An area's outline closes: its figure is the perimeter, with the side from the crosshair (or the last point) back to the first.
     if (mode === 'area') return `Leg ${fd(leg)} at ${deg(b)}° true. Perimeter ${fd(total + dist(total === placed ? last : c, pts[0]))}.` +
-      (pts.length >= 3 ? ` Area ${TGEOM.fmtArea(TGEOM.areaM2(pts), FK.tac.unit())}` : '');
+      (pts.length < 3 ? '' : TGEOM.crosses(pts) ? ' Area not shown: lines cross' : ` Area ${TGEOM.fmtArea(TGEOM.areaM2(pts), FK.tac.unit())}`);
     let t = `Leg ${fd(leg)} at ${deg(b)}° true. Total ${fd(total)}.`;
     return t;
   }
@@ -10397,12 +10508,24 @@ const BALS = (() => {
     $('#gtInput').value = ''; $('#gtMsg').textContent = '';
     FK.sheet.open(gdlg, { onOpen: () => $('#gtInput').focus() });
   }
+  /* Where a short grid is measured from: the crosshair once the map shows an area, else the phone's position. On a map of the
+     whole country with no position any answer would be a guess, so there is none. */
+  function shortRef() {
+    const m = map(), f = FK.getFix();
+    if (m && m.getZoom() >= 8) { const c = m.getCenter().wrap(); return { lat: c.lat, lon: c.lng }; }
+    return f ? { lat: f.lat, lon: f.lon } : null;
+  }
   $('#gtForm').addEventListener('submit', e => {
     e.preventDefault();
-    const p = GEO.parseAny($('#gtInput').value);
+    const typed = $('#gtInput').value, ref = shortRef(), near = GEO.parseShort(typed, ref ? ref.lat : 43, ref ? ref.lon : -76);
+    if (near && !ref) { $('#gtMsg').textContent = 'Zoom in to your area first, or type the full grid.'; return; }
+    const p = near || GEO.parseAny(typed);
     if (!p) { $('#gtMsg').textContent = FK.GRID_HELP; return; }
     FK.sheet.close(gdlg);
-    FK.sheet.afterStep(() => goTo(p.lat, p.lon));
+    FK.sheet.afterStep(() => {
+      goTo(p.lat, p.lon);
+      if (near) toast(`Nearest match: ${GEO.toMGRS(p.lat, p.lon).text}`);   // the whole grid, so a wrong guess shows
+    });
   });
   $('#gtInput').addEventListener('input', () => { $('#gtMsg').textContent = ''; });
   $('#gtCancel').addEventListener('click', () => FK.sheet.close(gdlg));
@@ -10472,7 +10595,7 @@ const BALS = (() => {
   const radii = s => s.r.map(fd).join(', ');
   function summary(s) {
     if (s.type === 'route') return fd(TGEOM.pathLength(s.pts));
-    if (s.type === 'area') return TGEOM.fmtArea(TGEOM.areaM2(s.pts), FK.tac.unit());
+    if (s.type === 'area') return TGEOM.crosses(s.pts) ? 'Outline crosses itself' : TGEOM.fmtArea(TGEOM.areaM2(s.pts), FK.tac.unit());
     return radii(s);
   }
   const SVG = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -10565,7 +10688,7 @@ const BALS = (() => {
     $('#shType').textContent = s.type === 'ring' ? `Ring, ${n} ${n === 1 ? 'circle' : 'circles'}` : `${TYPE[s.type]}, ${n} points`;
     const info = $('#shInfo'), legs = $('#shLegs');
     if (s.type === 'route') info.textContent = `Length ${fd(TGEOM.pathLength(s.pts))}`;
-    else if (s.type === 'area') info.innerHTML = `Perimeter ${esc(fd(closedLen(s.pts)))}<br>Area ${esc(TGEOM.fmtArea(TGEOM.areaM2(s.pts), FK.tac.unit()))}`;
+    else if (s.type === 'area') info.innerHTML = `Perimeter ${esc(fd(closedLen(s.pts)))}<br>${TGEOM.crosses(s.pts) ? 'Area not shown: the outline crosses itself' : 'Area ' + esc(TGEOM.fmtArea(TGEOM.areaM2(s.pts), FK.tac.unit()))}`;
     else info.textContent = `${s.r.length === 1 ? 'Radius' : 'Radii'} ${radii(s)}`;
     legs.innerHTML = s.type !== 'route' ? '' : s.pts.slice(1).map((p, i) => {
       const a = s.pts[i];
@@ -10599,12 +10722,27 @@ const BALS = (() => {
     dlg.inert = true;
     FK.sheet.afterStep(() => FK.sheet.close(dlg));   // after the confirm's own step back
   });
+  /* The point a walk begins at: the one nearest a live position. Point 1 when there is no live position, when the walker is
+     already at point 1 (an out-and-back route ends there too), or when the nearest is the last point (nothing would be left
+     to walk). Points about as near as the nearest count as equal and the earliest wins: the way out, not the way back. */
+  const NEAR_M = 50;
+  function startAt(s) {
+    const f = FK.getFix();
+    if (!f || !FK.fixLive()) return 0;
+    const d = s.pts.map(p => GEO.distance(f.lat, f.lon, p[0], p[1])), slack = Math.max(NEAR_M, f.acc || 0);
+    if (d[0] <= slack) return 0;
+    const near = Math.min(...d), i = d.findIndex(x => x <= near + slack);
+    return d[d.length - 1] === near || i === d.length - 1 ? 0 : i;
+  }
   $('#shWalk').addEventListener('click', () => {
     if (blocked()) return;
     const s = cur();
     if (s.type !== 'route') return;
     if (routeTarget() === s.id) { FK.tac.setTarget(null); toast(`Stopped walking ${s.name}`); }
-    else if (FK.tac.setTarget({ type: 'route', id: s.id, i: 0 })) toast(`Walking ${s.name}. Open Position for the arrow.`);
+    else {
+      const i = startAt(s);
+      if (FK.tac.setTarget({ type: 'route', id: s.id, i })) toast(`Walking ${s.name}${i ? ` from point ${i + 1}, the nearest` : ''}. Open Position for the arrow.`);
+    }
     FK.sheet.close(dlg);
   });
 

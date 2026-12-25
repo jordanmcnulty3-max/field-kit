@@ -33,7 +33,7 @@
   const radii = s => s.r.map(fd).join(', ');
   function summary(s) {
     if (s.type === 'route') return fd(TGEOM.pathLength(s.pts));
-    if (s.type === 'area') return TGEOM.fmtArea(TGEOM.areaM2(s.pts), FK.tac.unit());
+    if (s.type === 'area') return TGEOM.crosses(s.pts) ? 'Outline crosses itself' : TGEOM.fmtArea(TGEOM.areaM2(s.pts), FK.tac.unit());
     return radii(s);
   }
   const SVG = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -126,7 +126,7 @@
     $('#shType').textContent = s.type === 'ring' ? `Ring, ${n} ${n === 1 ? 'circle' : 'circles'}` : `${TYPE[s.type]}, ${n} points`;
     const info = $('#shInfo'), legs = $('#shLegs');
     if (s.type === 'route') info.textContent = `Length ${fd(TGEOM.pathLength(s.pts))}`;
-    else if (s.type === 'area') info.innerHTML = `Perimeter ${esc(fd(closedLen(s.pts)))}<br>Area ${esc(TGEOM.fmtArea(TGEOM.areaM2(s.pts), FK.tac.unit()))}`;
+    else if (s.type === 'area') info.innerHTML = `Perimeter ${esc(fd(closedLen(s.pts)))}<br>${TGEOM.crosses(s.pts) ? 'Area not shown: the outline crosses itself' : 'Area ' + esc(TGEOM.fmtArea(TGEOM.areaM2(s.pts), FK.tac.unit()))}`;
     else info.textContent = `${s.r.length === 1 ? 'Radius' : 'Radii'} ${radii(s)}`;
     legs.innerHTML = s.type !== 'route' ? '' : s.pts.slice(1).map((p, i) => {
       const a = s.pts[i];
@@ -160,12 +160,27 @@
     dlg.inert = true;
     FK.sheet.afterStep(() => FK.sheet.close(dlg));   // after the confirm's own step back
   });
+  /* The point a walk begins at: the one nearest a live position. Point 1 when there is no live position, when the walker is
+     already at point 1 (an out-and-back route ends there too), or when the nearest is the last point (nothing would be left
+     to walk). Points about as near as the nearest count as equal and the earliest wins: the way out, not the way back. */
+  const NEAR_M = 50;
+  function startAt(s) {
+    const f = FK.getFix();
+    if (!f || !FK.fixLive()) return 0;
+    const d = s.pts.map(p => GEO.distance(f.lat, f.lon, p[0], p[1])), slack = Math.max(NEAR_M, f.acc || 0);
+    if (d[0] <= slack) return 0;
+    const near = Math.min(...d), i = d.findIndex(x => x <= near + slack);
+    return d[d.length - 1] === near || i === d.length - 1 ? 0 : i;
+  }
   $('#shWalk').addEventListener('click', () => {
     if (blocked()) return;
     const s = cur();
     if (s.type !== 'route') return;
     if (routeTarget() === s.id) { FK.tac.setTarget(null); toast(`Stopped walking ${s.name}`); }
-    else if (FK.tac.setTarget({ type: 'route', id: s.id, i: 0 })) toast(`Walking ${s.name}. Open Position for the arrow.`);
+    else {
+      const i = startAt(s);
+      if (FK.tac.setTarget({ type: 'route', id: s.id, i })) toast(`Walking ${s.name}${i ? ` from point ${i + 1}, the nearest` : ''}. Open Position for the arrow.`);
+    }
     FK.sheet.close(dlg);
   });
 

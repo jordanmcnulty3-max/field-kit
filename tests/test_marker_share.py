@@ -450,7 +450,7 @@ def test_the_guard_counts_the_share_switch(page, app_url):
     open_marker(page, 'w1')
     page.click('#mkShare')
     page.go_back()
-    expect(page.locator('#cfTitle')).to_have_text('Discard this marker?')
+    expect(page.locator('#cfTitle')).to_have_text('Discard your changes?')
     page.click('#cfCancel')                                    # Keep editing
     expect(page.locator('#dlgConfirm')).to_be_hidden()
     expect(sheet(page)).to_be_visible()
@@ -688,10 +688,12 @@ def test_an_incoming_delete_while_discard_is_asked_keeps_the_draft_under_it(page
     page.evaluate(SLOW_GO)
     open_marker(page, 's1')
     retype(page, '#mkNote', 'typing')
-    page.go_back()                                             # Back with typing: "Discard this marker?"
-    expect(page.locator('#cfTitle')).to_have_text('Discard this marker?')
+    page.go_back()                                             # Back with typing: "Discard your changes?"
+    expect(page.locator('#cfTitle')).to_have_text('Discard your changes?')
     incoming(page, BRAVO, id=64, lat=43.0, lon=-76.0, name='Rally', expire=1, icon=ICON['point'])
     expect(page.locator('#dlgConfirm')).to_be_visible()        # the question stays; the sheet under it is now a draft
+    expect(page.locator('#cfTitle')).to_have_text('Discard this marker?')      # and the question says what Discard now does
+    expect(page.locator('#cfText')).to_have_text('The name, note and kind are not kept.')
     expect(page.locator('#mkTitle')).to_have_text('New marker')
     page.click('#cfOk')                                        # Discard
     expect(page.locator('#dlgConfirm')).to_be_hidden()

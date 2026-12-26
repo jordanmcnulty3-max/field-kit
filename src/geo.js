@@ -103,6 +103,37 @@ const GEO = (() => {
     return fromUTM(zone, hemi, E, N);
   }
 
+  /* A grid said the short way: the digits alone (3 to 5 a side), or the two square letters and the digits (1 to 5 a side),
+     read as the nearest place to (lat0, lon0) with that grid. The digits repeat every 100 km, so every square around the
+     reference is tried, in the neighbouring zones too, and kept only if it reads back as the same grid. Fewer than 3 digits a
+     side with no letters is left alone: "43 76" is a latitude and longitude. null when it is not a short grid. */
+  function parseShort(str, lat0, lon0) {
+    const s = String(str).toUpperCase().trim();
+    const m = s.match(/^([A-HJ-NP-Z][A-HJ-NP-V])?\s*(\d+)(?:\s+(\d+))?$/);
+    if (!m || !(lat0 >= -80 && lat0 < 84) || !Number.isFinite(lon0)) return null;
+    const sq = m[1] || '', half = m[3] === undefined ? m[2].length / 2 : m[2].length;
+    if (!Number.isInteger(half) || half > 5 || half < (sq ? 1 : 3) || (m[3] !== undefined && m[3].length !== half)) return null;
+    const e = m[2].slice(0, half), n = m[3] === undefined ? m[2].slice(half) : m[3];
+    const scale = Math.pow(10, 5 - half), mid = half < 5 ? scale / 2 : 0;
+    const z0 = zoneFor(lat0, lon0), reach = sq ? 10 : 1;
+    let best = null, bestD = Infinity;
+    for (const dz of [0, -1, 1, -2, 2]) {      // two away: zones 31 to 37 skip numbers in the far north
+      const zone = (z0 + dz + 59) % 60 + 1, u = toUTM(lat0, lon0, zone);
+      if (Math.abs(((lon0 - (zone * 6 - 183) + 540) % 360) - 180) > 12) continue;   // too far from that zone for the projection
+      const cE = Math.floor(u.easting / 1e5), cN = Math.floor(u.northing / 1e5);
+      for (let i = Math.max(1, cE - reach); i <= Math.min(8, cE + reach); i++) for (let j = cN - reach; j <= cN + reach; j++) {
+        const p = fromUTM(zone, u.hemi, i * 1e5 + e * scale + mid, j * 1e5 + n * scale + mid);
+        const g = toMGRS(p.lat, p.lon, half);
+        // The projection's rounding can move the last digit of a full grid by one near a zone's edge.
+        const off = half === 5 ? 1 : 0;
+        if (!g || Math.abs(g.e - e) > off || Math.abs(g.n - n) > off || parseInt(g.gzd, 10) !== zone || (sq && g.sq !== sq)) continue;
+        const d = distance(lat0, lon0, p.lat, p.lon);
+        if (d < bestD) { bestD = d; best = { lat: p.lat, lon: ((p.lon + 540) % 360) - 180 }; }
+      }
+    }
+    return best;
+  }
+
   /* Degrees with hemisphere letters, in any of the usual shapes:
      38°53′51.6″N 77°02′11.4″W · 38 53 51.6 N, 77 2 11.4 W · 38.8977N 77.0365W · N38.8977 W77.0365 · 38°53.86'N */
   function parseHemi(str) {
@@ -165,5 +196,5 @@ const GEO = (() => {
   const CARD = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
   const cardinal = deg => CARD[Math.round(((deg % 360) + 360) % 360 / 22.5) % 16];
 
-  return { toUTM, fromUTM, toMGRS, parseMGRS, parseAny, distance, bearing, dms, cardinal };
+  return { toUTM, fromUTM, toMGRS, parseMGRS, parseShort, parseAny, distance, bearing, dms, cardinal };
 })();

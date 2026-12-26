@@ -230,8 +230,8 @@
     const d = trackDist();
     $('#recChip').hidden = !recording;
     const blocked = recording && FK.gpsBlocked();   // it can record nothing: say why instead of a distance that never grows
-    $('#recChip').textContent = blocked ? FK.BLOCKED_MSG : `Recording, ${fmtDist(d)}`;
-    $('#recChip').setAttribute('aria-label', `Recording, ${blocked ? FK.BLOCKED_MSG : fmtDist(d) + '.'} Open Track recording.`);
+    $('#recChip').textContent = blocked ? 'Recording paused: location is blocked' : `Recording, ${fmtDist(d)}`;   // the map says how to allow it
+    $('#recChip').setAttribute('aria-label', blocked ? 'Recording paused: location is blocked. Open Track recording.' : `Recording, ${fmtDist(d)}. Open Track recording.`);
     if (track.length) {
       $('#trkInfo').textContent = trackText();
     } else $('#trkInfo').textContent = 'No track recorded yet.';
@@ -246,8 +246,21 @@
      (Once is not enough: 30 min of correlated scatter at 1 x read as 30 min moving.) The last point's accuracy is kept for
      this session only; after a reload the new fix's own stands in for it. */
   let lastAcc = null;
+  /* One wild fix must not add its distance twice (out and back). A fix the phone could not have reached at 12 m/s (TGEOM.jumps)
+     is held until the next one: if that is nearer the held fix than the place before it, the phone really is moving fast (a
+     car) and both are recorded; if not, the held one is dropped. Two wild fixes in a row still get through. */
+  let seen = null, held = null;   // the last fix believed; the one waiting
   function onFixTrack(f) {
     if (!recording || f.acc == null || f.acc > 50) return;
+    const d = (a, b) => GEO.distance(a.lat, a.lon, b.lat, b.lon);
+    const h = held;
+    held = null;
+    if (h && d(h, f) <= d(seen, f)) { seen = h; record(h); }
+    if (seen && TGEOM.jumps(seen, f)) { held = f; return; }
+    seen = f;
+    record(f);
+  }
+  function record(f) {
     const last = track[track.length - 1];
     if (last && GEO.distance(last[0], last[1], f.lat, f.lon) < Math.max(5, 2 * f.acc, 2 * (lastAcc ?? f.acc))) return;
     lastAcc = f.acc;
@@ -268,7 +281,7 @@
     const kept = s || FK.tac.shapes().find(x => x.name === name && x.pts.length === n);   // not saved, but on screen this session
     FK.sheet.close($('#dlgTrack'));
     if (s) toast(`Saved as route ${s.name}`);
-    if (kept && map) map.fitBounds(pts, { padding: [40, 40], maxZoom: 16 });
+    if (kept) fit(pts);   // follow off, or the next fix would pan away from it
   });
   /* Starting again after a break of over 30 min: the old track is kept only if the person says so (never cleared without it). */
   const OLD_MS = 30 * 60000;
@@ -288,6 +301,7 @@
   function startRec(fresh) {
     if (recording) return;
     if (fresh) { track = []; lastAcc = null; store.set('track', track); }
+    seen = held = null;
     recording = true; store.set('recording', true);
     FK.setWake(true); toast('Recording. The screen stays on so GPS keeps running.');
     FK.sensors(); renderTrack();
@@ -367,7 +381,7 @@
   async function renderAreaList() {
     $('#areaList').innerHTML = areas.length ? areas.map(a => `<li data-id="${a.id}">
       <span><b>${esc(a.name)}</b><br><span class="hint">${LAYERS[a.layer] ? LAYERS[a.layer].name : a.layer}, zoom ${a.zMax}, ${a.tiles.toLocaleString()} tiles, ${fmtMB(a.bytes)}${a.partial ? ', incomplete' : ''}</span></span>
-      <span class="wact"><button class="btn small ghost" data-area="show">Show</button><button class="btn small ghost" data-area="del">Delete</button></span></li>`).join('')
+      <span class="wact">${a.partial && LAYERS[a.layer].offline ? `<button class="btn small" data-area="finish"${busy ? ' disabled' : ''}>Finish</button>` : ''}<button class="btn small ghost" data-area="show">Show</button><button class="btn small ghost" data-area="del"${busy ? ' disabled' : ''}>Delete</button></span></li>`).join('')
       : '<li><span class="hint">No saved maps yet. Frame the map on what you need, then download it here.</span></li>';
     if (navigator.storage && navigator.storage.estimate) {
       const e = await navigator.storage.estimate();
@@ -405,14 +419,20 @@
     try { await fetch(u, { mode: 'no-cors', cache: 'no-store', signal: timeoutSignal(10000) }); return 'no-cors'; } catch { return null; }
   }
 
-  $('#saveGo').addEventListener('click', async () => {
+  $('#saveGo').addEventListener('click', () => {
     if (busy) { cancel = true; return; }
-    const a = currentArea(), L0 = LAYERS[a.layer], total = countTiles(a);
+    download(currentArea());
+  });
+  /* Download the tiles of a: what the screen shows, or a saved map being finished (old: its record, kept and updated; tiles it
+     already has are skipped). */
+  async function download(a, old) {
+    const L0 = LAYERS[a.layer], total = countTiles(a);
     if (!L0.offline || total > MAX_TILES) return;
     if (!navigator.onLine) { $('#saveStatus').textContent = 'You’re offline. Connect to download maps.'; return; }
     busy = true; cancel = false;
     $('#saveGo').textContent = 'Cancel';
     $('#saveStatus').textContent = 'Checking the map server…';
+    renderAreaList();   // no second Finish while this runs
     const mode = await probe(a.layer);
     if (!mode) { done('Couldn’t reach the map server. Check your connection and try again.'); return; }
     // Without CORS, Chrome counts each stored tile as much larger than it is, so keep areas small.
@@ -455,17 +475,21 @@
     update();
     if (lock) lock.release().catch(() => {});
 
-    const name = $('#saveName').value.trim() || `Saved map ${areas.length + 1}`;
-    if (finished > 0) {
+    const name = old ? old.name : $('#saveName').value.trim() || `Saved map ${areas.length + 1}`;
+    const partial = cancel || failed > 0;
+    if (old) {
+      Object.assign(old, { bytes: old.bytes + bytes, partial });
+      store.set('areas', areas);
+    } else if (finished > 0) {
       areas.push({ id: Date.now().toString(36), name, layer: a.layer, s: a.s, w: a.w, n: a.n, e: a.e, zMin: a.zMin, zMax: a.zMax,
-        tiles: total, bytes, partial: cancel || failed > 0, date: Date.now() });
+        tiles: total, bytes, partial, date: Date.now() });
       store.set('areas', areas); renderAreas();
     }
-    done(full ? `Phone storage is full, so the download stopped. ${name} is incomplete. Delete a saved map you don’t need or free space on the phone, then download again to finish.`
-      : cancel ? `Stopped. Kept the ${finished.toLocaleString()} tiles already saved.`
-      : failed ? `Saved ${name}, but ${failed} tiles failed. Download it again to fill the gaps.`
+    done(full ? `Phone storage is full, so the download stopped. ${name} is incomplete. Delete a saved map you don’t need or free space on the phone, then press Finish beside it.`
+      : cancel ? `Stopped. Kept the ${finished.toLocaleString()} tiles already saved.${old || finished > 0 ? ' Press Finish beside the map’s name to get the rest.' : ''}`
+      : failed ? `Saved ${name}, but ${failed} ${failed === 1 ? 'tile' : 'tiles'} failed. Press Finish beside it to fill the gaps.`
       : `Saved ${name}. It works offline now.`);
-  });
+  }
   function done(msg) {
     busy = false; cancel = false;
     $('#saveGo').textContent = 'Download';
@@ -476,6 +500,7 @@
   $('#areaList').addEventListener('click', async e => {
     const b = e.target.closest('[data-area]'); if (!b) return;
     const id = b.closest('li').dataset.id, a = areas.find(x => x.id === id); if (!a) return;
+    if (b.dataset.area === 'finish') { if (!busy) download(a, a); return; }
     if (b.dataset.area === 'show') { $('#dlgSave').close(); map.fitBounds([[a.s, a.w], [a.n, a.e]]); setFollow(false); return; }
     if (!await FK.sheet.confirm({ title: 'Delete the saved map?', text: `Delete the saved map ${a.name}? You’ll need internet to download it again.`, ok: 'Delete saved map', danger: true })) return;
     b.disabled = true;

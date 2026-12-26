@@ -146,11 +146,13 @@ def test_stored_declination_applies_after_reload(page, app_url):
 
 # ---------- Track ----------
 
+T0 = 1_800_000_000_000
+
 def test_recording_adds_points_and_shows_distance(page, app_url):
     open_map(page, app_url)
     start_recording(page)
     for i in range(3):
-        set_fix(page, HOME[0] + i * M100, HOME[1])
+        set_fix(page, HOME[0] + i * M100, HOME[1], t=T0 + i * 60000)      # a minute's walk apart
     info = page.locator('#trkInfo')
     expect(info).to_contain_text('3 points')
     text = info.inner_text()
@@ -163,12 +165,12 @@ def test_recording_adds_points_and_shows_distance(page, app_url):
 def test_poor_accuracy_and_tiny_moves_are_ignored(page, app_url):
     open_map(page, app_url)
     start_recording(page)
-    set_fix(page, *HOME)
-    set_fix(page, HOME[0] + M100, HOME[1], acc=80)           # too inaccurate
-    set_fix(page, HOME[0] + 0.00002, HOME[1])                # about 2 m from the last point
+    set_fix(page, *HOME, t=T0)
+    set_fix(page, HOME[0] + M100, HOME[1], acc=80, t=T0 + 1000)   # too inaccurate
+    set_fix(page, HOME[0] + 0.00002, HOME[1], t=T0 + 2000)                # about 2 m from the last point
     expect(page.locator('#trkInfo')).to_have_text(re.compile(r', 1 points?\.$'))   # the wording (point/points) is not what this pins
     assert len(stored(page, 'track')) == 1
-    set_fix(page, HOME[0] + M100, HOME[1], acc=50)           # 50 m is still accepted
+    set_fix(page, HOME[0] + M100, HOME[1], acc=50, t=T0 + 60000)   # 50 m is still accepted
     expect(page.locator('#trkInfo')).to_contain_text('2 points')
 
 
@@ -184,8 +186,8 @@ def test_nothing_is_recorded_unless_recording(page, app_url):
 def test_clear_is_refused_while_recording_then_confirmed_after(page, app_url):
     open_map(page, app_url)
     start_recording(page)
-    set_fix(page, *HOME)
-    set_fix(page, HOME[0] + M100, HOME[1])
+    set_fix(page, *HOME, t=T0)
+    set_fix(page, HOME[0] + M100, HOME[1], t=T0 + 60000)
     expect(page.locator('#trkClear')).to_be_disabled()
     page.click('#trkToggle')
     expect(page.locator('#trkClear')).to_be_enabled()

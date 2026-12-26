@@ -410,7 +410,7 @@ def test_a_tile_that_never_answers_is_counted_failed_not_hung(page, app_url):
             break
         page.clock.run_for(1000)
         page.wait_for_timeout(20)
-    expect(status).to_have_text('Saved Test area, but 1 tiles failed. Download it again to fill the gaps.')
+    expect(status).to_have_text('Saved Test area, but 1 tile failed. Press Finish beside it to fill the gaps.')
     assert len(held) == 3
     expect(page.locator('#areaList')).to_contain_text('Test area')
 

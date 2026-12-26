@@ -1,5 +1,5 @@
 """Tactical clean-up: a wild GPS fix in a track, short grids, where a walked route starts, list taps during redraws, free
-marker names, outlines that cross themselves, finishing an incomplete saved map, and wording (docs/tactical-cleanup-rulings.md)."""
+marker names, outlines that cross themselves, finishing an incomplete saved map, and wording (docs/v7.16-rulings.md)."""
 import pytest
 from playwright.sync_api import expect
 
